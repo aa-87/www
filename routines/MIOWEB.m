@@ -1,0 +1,41 @@
+MIOWEB ; MUMPS.IO developer portal
+ DO start^MIO(9080,"REG^MIOWEB")
+ QUIT
+serve
+ DO serve^MIO(9080,"REG^MIOWEB")
+ QUIT
+REG(CONF)
+ SET CONF("templates","root")="templates/"
+ SET CONF("templates","ext")=".html"
+ SET CONF("server","templateDir")="templates"
+ SET CONF("server","static","enabled")=1
+ SET CONF("server","static","mount")="/public"
+ SET CONF("server","static","root")="public"
+ DO REG^MIOSTATIC(.CONF)
+ DO GET^MIO("/","HOME^MIOWEB")
+ DO GET^MIO("/start","START^MIOWEB")
+ DO GET^MIO("/guide","GUIDE^MIOWEB")
+ DO GET^MIO("/examples","EXAMPLES^MIOWEB")
+ DO GET^MIO("/about","ABOUT^MIOWEB")
+ QUIT
+HOME(DEV,CONF,REQ,CTX)
+ DO PAGE(.DEV,.CONF,.CTX,"home","Modern web development. Native MUMPS.","Build web applications directly in M.")
+ QUIT
+START(DEV,CONF,REQ,CTX)
+ DO PAGE(.DEV,.CONF,.CTX,"start","Getting started","Run your first native web application.")
+ QUIT
+GUIDE(DEV,CONF,REQ,CTX)
+ DO PAGE(.DEV,.CONF,.CTX,"guide","Developer guide","Explore the MIOWS technical documentation.")
+ QUIT
+EXAMPLES(DEV,CONF,REQ,CTX)
+ DO PAGE(.DEV,.CONF,.CTX,"examples","Example applications","Learn from runnable MIOWS applications.")
+ QUIT
+ABOUT(DEV,CONF,REQ,CTX)
+ DO PAGE(.DEV,.CONF,.CTX,"about","About MUMPS.IO","A developer portal for MIOWS.")
+ QUIT
+PAGE(DEV,CONF,CTX,NAME,TITLE,DESC)
+ NEW DATA,ERR
+ SET DATA("title")=TITLE,DATA("description")=DESC
+ SET DATA("version")="0.1"
+ DO RENDER^MIO(.DEV,.CONF,.CTX,NAME,.DATA,.ERR)
+ QUIT

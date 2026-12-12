@@ -1,0 +1,7 @@
+{{> head}}
+<section class="section prose"><p class="eyebrow">GETTING STARTED / 01</p><h1>{{title}}</h1><p class="lead">{{description}}</p><p>Use a dedicated YottaDB development database and a private network. The native listener binds by port, not interface.</p><h2>Install the source</h2><pre><code>git clone https://github.com/aa-87/MIOWS.git
+cd MIOWS
+source /opt/yottadb/current/ydb_env_set
+export ydb_routines="$PWD/routines $ydb_routines"
+yottadb -direct</code></pre><h2>Start the server</h2><pre><code>D ^MIO</code></pre><p>Open http://127.0.0.1:9080/ in your local browser. To stop the listener, use <code>D stop^MIO</code>.</p><h2>Build an application</h2><p>Use the trusted registration hook in the starter example to keep your application separate from server routines.</p><a href="https://github.com/aa-87/MIOWS/tree/main/examples/starter">Open the starter source →</a><p><a href="https://github.com/aa-87/MIOWS/blob/main/docs/GETTING_STARTED.md">Full installation guide</a> · <a href="/guide">Next: developer guide</a></p></section>
+{{> foot}}
