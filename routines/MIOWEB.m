@@ -17,6 +17,8 @@ REG(CONF)
  DO GET^MIO("/guide","GUIDE^MIOWEB")
  DO GET^MIO("/examples","EXAMPLES^MIOWEB")
  DO GET^MIO("/about","ABOUT^MIOWEB")
+ DO GET^MIO("/docs/:slug","DOC^MIOWEBD")
+ DO GET^MIO("/search","SEARCH^MIOWEBD")
  QUIT
 HOME(DEV,CONF,REQ,CTX)
  DO PAGE(.DEV,.CONF,.CTX,"home","Modern web development. Native MUMPS.","Build web applications directly in M.")
@@ -36,6 +38,6 @@ ABOUT(DEV,CONF,REQ,CTX)
 PAGE(DEV,CONF,CTX,NAME,TITLE,DESC)
  NEW DATA,ERR
  SET DATA("title")=TITLE,DATA("description")=DESC
- SET DATA("version")="0.1"
+ SET DATA("version")="0.2"
  DO RENDER^MIO(.DEV,.CONF,.CTX,NAME,.DATA,.ERR)
  QUIT

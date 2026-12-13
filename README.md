@@ -1,6 +1,6 @@
 # MUMPS.IO — developer portal
 
-Milestone 0.1. A native MIOWS SSR website for intermediate and advanced M developers. Maintained by Ahmed Abdelrazek.
+Milestone 0.2. A native MIOWS SSR website for intermediate and advanced M developers. Maintained by Ahmed Abdelrazek.
 
 ## Run locally
 
@@ -27,10 +27,10 @@ With the server running: `bash scripts/smoke.sh`. With it stopped, in a disposab
 
 ## Architecture
 
-MIOWEB registers five fixed GET routes via the trusted application hook. MIOTPL renders pages with shared head and footer partials. The static mount is /public, rooted in public. No user input enters template contexts; no visitor code execution, accounts, or third-party assets. Theme preference is local to the browser. The guide and example catalog link to existing upstream resources; full local docs and laboratories are later milestones.
+MIOWEB registers seven GET routes via the trusted application hook. MIOTPL renders pages with shared head and footer partials. The static mount is /public, rooted in public. Search input is bounded and never inserted into template contexts; no visitor code execution, accounts, or third-party assets. Theme preference is local to the browser. The guide serves 16 local SSR documentation pages from the pinned upstream source. Original Markdown and MIT license are preserved in content/upstream. Generated templates encode literal Mustache braces as HTML entities; native search uses a bounded case-insensitive phrase scan of a generated M catalog. No external search service or runtime is needed. The documentation is a curated snapshot; update the Markdown, templates and catalog together when changing the upstream pin.
 
 For deployment, use a dedicated unprivileged account/database, firewall the native port and terminate TLS at a trusted reverse proxy. Review [upstream deployment guidance](https://github.com/aa-87/MIOWS/blob/main/docs/DEPLOYMENT.md). This foundation is not a production security audit.
 
 ## Next milestone
 
-0.2: integrated documentation, navigation and search. Keep upstream documentation versioned and avoid modifying server internals.
+0.3: indexed public API reference with signatures, contracts and source links.

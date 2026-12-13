@@ -1,0 +1,17 @@
+{{> head}}
+<div class="docshell">{{> docnav}}<article class="docbody"><p class="eyebrow">DOCUMENTATION / PINNED EDITION</p><h1>Architecture</h1><p class="note">MIOWS source <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/docs/ARCHITECTURE.md">89eddb3</a> · <a href="/guide">Documentation index</a></p><form class="docsearch" action="/search" method="get"><label for="q">Search documentation</label><div><input id="q" name="q" maxlength="80" placeholder="e.g. WebSocket, MIOTPL, JWT" required><button type="submit">Search</button></div></form><nav class="toc" aria-label="On this page"><strong>On this page</strong><a class="toc-2" href="#convenience-interface">Convenience interface</a></nav><pre><code>HTTP / WebSocket client
+        |
+MIOSOCK -&gt; MIOD -&gt; MIOHTTP / MIOHTTPMPU
+                         |
+                      MIOROUTE
+                         |
+                   MIOMW / MIOAUTH
+                         |
+          application / MIOSTATIC / MIOTPL / MIOWS
+                         |
+                   MIOLOG / MIOMET</code></pre>
+<div class="table-scroll"><table><thead><tr><th>Module</th><th>Responsibility</th></tr></thead><tbody><tr><td>MIO</td><td>Native M configuration (BOOTCONF), application route registration (REG) and startup</td></tr><tr><td>MIOD / MIOSOCK</td><td>Listening, connection jobs and socket I/O</td></tr><tr><td>MIOHTTP / MIOHTTPMPU</td><td>HTTP handling, streaming and multipart parsing</td></tr><tr><td>MIOROUTE / MIOMW</td><td>Route compilation and middleware</td></tr><tr><td>MIOWS</td><td>WebSocket transport</td></tr><tr><td>MIOTPL / MIOTPLB / MIOTPLW</td><td>Templating and supporting utilities</td></tr><tr><td>MIOSTATIC</td><td>Static files</td></tr><tr><td>MIOAUTH* / MIOJWT / MIOSJWT</td><td>Authentication and authorization</td></tr><tr><td>MIOSHA1 / MIOSHA256</td><td>Cryptographic helpers</td></tr><tr><td>MIOCONF / MIOCONFV</td><td>Configuration</td></tr><tr><td>MIOHEALTH / MIOMET / MIOLOG / MIOERRC</td><td>Health, metrics, logging and diagnostics</td></tr><tr><td>MIORATE / MIODOS / MIODRAIN</td><td>Rate, connection protection and shutdown utilities</td></tr><tr><td>MIOPACK / MIOPERF</td><td>Preset and performance tooling</td></tr></tbody></table></div>
+<p>Startup uses an empty router; MIO explicitly registers its routes. No desktop routes, terminal transport, playground or registry web application is registered. The inherited daemon is job-per-connection; worker settings are not proof of a fixed worker pool. Audit integration of controls before relying on them.</p>
+<h2 id="convenience-interface">Convenience interface <a class="anchor" href="#convenience-interface" aria-label="Link to section">#</a></h2>
+<p>MIO.m exposes thin route, request and response wrappers. Advanced modules remain the implementation and streaming interfaces. See <a href="/docs/api">public API</a>.</p><p class="note">Adapted presentation of upstream documentation. <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/LICENSE">MIT license</a>.</p></article></div>
+{{> foot}}

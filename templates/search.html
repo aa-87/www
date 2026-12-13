@@ -1,0 +1,3 @@
+{{> head}}
+<div class="docshell">{{> docnav}}<article class="docbody"><h1>Search documentation</h1><form class="docsearch" action="/search" method="get"><label for="q">Search documentation</label><div><input id="q" name="q" maxlength="80" placeholder="e.g. WebSocket, MIOTPL, JWT" required><button type="submit">Search</button></div></form><p>{{message}}</p><div class="resource">{{#results}}<a href="/docs/{{slug}}">{{title}} <span>Open documentation →</span></a>{{/results}}</div></article></div>
+{{> foot}}

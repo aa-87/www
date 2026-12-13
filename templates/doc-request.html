@@ -1,0 +1,16 @@
+{{> head}}
+<div class="docshell">{{> docnav}}<article class="docbody"><p class="eyebrow">DOCUMENTATION / PINNED EDITION</p><h1>Requests</h1><p class="note">MIOWS source <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/docs/REQUEST.md">89eddb3</a> · <a href="/guide">Documentation index</a></p><form class="docsearch" action="/search" method="get"><label for="q">Search documentation</label><div><input id="q" name="q" maxlength="80" placeholder="e.g. WebSocket, MIOTPL, JWT" required><button type="submit">Search</button></div></form><p>Handlers receive REQ and CTX by reference. Use the request helpers rather than guessing internal storage keys.</p>
+<pre><code><span class="syn-key">N</span> ID,<span class="syn-key">Q</span>,CT,RAW,ERR
+<span class="syn-key">S</span> ID=$$PARAM^MIO(.REQ,<span class="syn-str">&quot;id&quot;</span>)
+<span class="syn-key">S</span> <span class="syn-key">Q</span>=$$QUERY^MIO(.REQ,<span class="syn-str">&quot;q&quot;</span>,<span class="syn-str">&quot;&quot;</span>)
+<span class="syn-key">S</span> CT=$$HEADER^MIO(.REQ,<span class="syn-str">&quot;Content-Type&quot;</span>)
+<span class="syn-key">I</span> '$$BODY^MIO(.REQ,.RAW,.ERR,65536) <span class="syn-key">D</span>  <span class="syn-key">Q</span>
+. <span class="syn-key">D</span> RESPERR^MIOHTTP(.DEV,.CONF,413,<span class="syn-str">&quot;body_too_large&quot;</span>,<span class="syn-str">&quot;&quot;</span>,$G(CTX(<span class="syn-str">&quot;request_id&quot;</span>)),.CTX)</code></pre>
+<p>REQ(&quot;method&quot;) and REQ(&quot;path&quot;) describe the request; REQ(&quot;params&quot;,name), REQ(&quot;query&quot;,name) and REQ(&quot;hdr&quot;,lowercase-name) are parsed values. Duplicate query keys follow the existing parser's last-value behavior. Treat all incoming values as untrusted. Validate identifiers and lengths before using them as global subscripts or in business logic.</p>
+<p>For large bodies, iterate without concatenation:</p>
+<pre><code><span class="syn-key">N</span> CUR,CH
+<span class="syn-key">D</span> BODYOPEN^MIOHTTP(.REQ,.CUR)
+<span class="syn-key">F</span>  <span class="syn-key">Q</span>:'$$BODYNEXT^MIOHTTP(.REQ,.CUR,.CH)  <span class="syn-key">D</span>
+. <span class="syn-comment">; Process one bounded chunk here.</span></code></pre>
+<p>The server frees request body storage after dispatch. Do not free it yourself or retain references beyond the request. Form decoding is available via DECODEFORM^MIOFNC for bounded form strings. No automatic JSON or form decoding is implied by BODY^MIO.</p><p class="note">Adapted presentation of upstream documentation. <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/LICENSE">MIT license</a>.</p></article></div>
+{{> foot}}

@@ -1,0 +1,14 @@
+{{> head}}
+<div class="docshell">{{> docnav}}<article class="docbody"><p class="eyebrow">DOCUMENTATION / PINNED EDITION</p><h1>Routing</h1><p class="note">MIOWS source <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/docs/ROUTING.md">89eddb3</a> · <a href="/guide">Documentation index</a></p><form class="docsearch" action="/search" method="get"><label for="q">Search documentation</label><div><input id="q" name="q" maxlength="80" placeholder="e.g. WebSocket, MIOTPL, JWT" required><button type="submit">Search</button></div></form><p>Register routes inside REG^MIO before compilation:</p>
+<pre><code><span class="syn-key">D</span> GET(<span class="syn-str">&quot;/&quot;</span>,<span class="syn-str">&quot;HOME^MYAPP&quot;</span>)
+<span class="syn-key">D</span> GET(<span class="syn-str">&quot;/users/:id&quot;</span>,<span class="syn-str">&quot;USER^MYAPP&quot;</span>)
+<span class="syn-key">D</span> POST(<span class="syn-str">&quot;/users&quot;</span>,<span class="syn-str">&quot;SAVE^MYAPP&quot;</span>)</code></pre>
+<p>From another routine qualify with ^MIO. Literal paths, named parameters and wildcard paths delegate to MIOROUTE; literal routes take precedence over parameter and wildcard matches subject to existing router rules. Duplicate method/path registrations are last-wins. The handler receives decoded request data according to the existing parser; do not assume arbitrary route parameters have been validated.</p>
+<p>Metadata is optional:</p>
+<pre><code><span class="syn-key">N</span> META
+<span class="syn-key">S</span> META(<span class="syn-str">&quot;authRequired&quot;</span>)=1
+<span class="syn-key">D</span> GET^MIO(<span class="syn-str">&quot;/api/private&quot;</span>,<span class="syn-str">&quot;PRIVATE^MYAPP&quot;</span>,.META)</code></pre>
+<p>The authRequired flag is used by route-based authentication when CONF(&quot;auth&quot;,&quot;protectMode&quot;)=&quot;route&quot;. Default prefix protection is separate and covers /api/, /admin/, /debug/ and /metrics subject to exemptions. Registration alone is not an authorization policy. Configure credentials and access rules explicitly; verify them with tests.</p>
+<p>WS^MIO registers a message handler, not an HTTP handler. For persistent connections set META(&quot;wsPersistent&quot;)=1 or CTX(&quot;ws&quot;,&quot;keep_open&quot;)=1 within a trusted message handler. Authentication is checked at upgrade; application-level authorization and origin checks remain necessary. Use SENDTEXT^MIOWS for messages, not HTTP response helpers.</p>
+<p>Restart after changing routes. No hot-reload guarantee is made.</p><p class="note">Adapted presentation of upstream documentation. <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/LICENSE">MIT license</a>.</p></article></div>
+{{> foot}}

@@ -1,0 +1,17 @@
+{{> head}}
+<div class="docshell">{{> docnav}}<article class="docbody"><p class="eyebrow">DOCUMENTATION / PINNED EDITION</p><h1>Getting started</h1><p class="note">MIOWS source <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/docs/GETTING_STARTED.md">89eddb3</a> · <a href="/guide">Documentation index</a></p><form class="docsearch" action="/search" method="get"><label for="q">Search documentation</label><div><input id="q" name="q" maxlength="80" placeholder="e.g. WebSocket, MIOTPL, JWT" required><button type="submit">Search</button></div></form><nav class="toc" aria-label="On this page"><strong>On this page</strong><a class="toc-2" href="#configure-and-register-in-m">Configure and register in M</a></nav><p>Use Linux and YottaDB with a dedicated development database. From the repository root:</p>
+<pre><code>source /opt/yottadb/current/ydb_env_set
+export ydb_routines=&quot;$PWD/routines $ydb_routines&quot;
+yottadb -direct</code></pre>
+<pre><code><span class="syn-key">D</span> ^MIO</code></pre>
+<p>Visit http://127.0.0.1:9080/. To stop use D stop^MIO. To select another port use D start^MIO(9858). Foreground execution: yottadb -run serve^MIO. The port-only socket binding requires firewall or network isolation.</p>
+<h2 id="configure-and-register-in-m">Configure and register in M <a class="anchor" href="#configure-and-register-in-m" aria-label="Link to section">#</a></h2>
+<p>Edit BOOTCONF^MIO to set limits, port, static and template options. Edit REG^MIO to add routes. No JSON file or MWS_CONF is required. The effective M array is copied to ^MIO(&quot;CONF&quot;) for connection jobs. The optional MIO_API_KEY environment variable supplies an API key; without one, protected API-key routes deny access.</p>
+<p>For example, in REG^MIO add:</p>
+<pre><code><span class="syn-key">D</span> GET^MIO(<span class="syn-str">&quot;/hello&quot;</span>,<span class="syn-str">&quot;HELLO^MIOHELLO&quot;</span>)</code></pre>
+<p>The example routine is available under examples/minimal; add this folder to ydb_routines before starting. Alternatively, write your own handler with the same signature. The old trusted application registration hook remains supported for callers that already use it, but is not necessary.</p>
+<p>Static serving and diagnostics are off by default. To enable static serving, create your own public directory and set CONF(&quot;server&quot;,&quot;static&quot;,&quot;enabled&quot;)=1 in BOOTCONF. Set template paths there too. See <a href="/docs/miotpl">MIOTPL</a> for SSR and <a href="/docs/deployment">deployment</a> for constraints.</p>
+<p>Do not run the test suite in a live database.</p>
+<p>For a complete application, see the <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/examples/starter/README.md">starter</a>. The <a href="/docs/api">public API</a> documents route and response wrappers.</p>
+<p>After the starter, explore the <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/examples/README.md">six example applications</a> in increasing complexity. Each includes its own registration hook, test and guide.</p><p class="note">Adapted presentation of upstream documentation. <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/LICENSE">MIT license</a>.</p></article></div>
+{{> foot}}

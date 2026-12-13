@@ -1,0 +1,32 @@
+{{> head}}
+<div class="docshell">{{> docnav}}<article class="docbody"><p class="eyebrow">DOCUMENTATION / PINNED EDITION</p><h1>Recipes</h1><p class="note">MIOWS source <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/docs/RECIPES.md">89eddb3</a> · <a href="/guide">Documentation index</a></p><form class="docsearch" action="/search" method="get"><label for="q">Search documentation</label><div><input id="q" name="q" maxlength="80" placeholder="e.g. WebSocket, MIOTPL, JWT" required><button type="submit">Search</button></div></form><nav class="toc" aria-label="On this page"><strong>On this page</strong><a class="toc-2" href="#plain-text-route">Plain text route</a><a class="toc-2" href="#read-a-route-parameter">Read a route parameter</a><a class="toc-2" href="#json-endpoint">JSON endpoint</a><a class="toc-2" href="#validate-a-bounded-post-body">Validate a bounded POST body</a></nav><h2 id="plain-text-route">Plain text route <a class="anchor" href="#plain-text-route" aria-label="Link to section">#</a></h2>
+<pre><code><span class="syn-key">D</span> GET^MIO(<span class="syn-str">&quot;/hello&quot;</span>,<span class="syn-str">&quot;HELLO^MYAPP&quot;</span>)</code></pre>
+<pre><code>HELLO(DEV,CONF,REQ,CTX)
+    <span class="syn-key">D</span> TEXT^MIO(.DEV,.CONF,.CTX,<span class="syn-str">&quot;Hello&quot;</span>)
+    <span class="syn-key">Q</span></code></pre>
+<h2 id="read-a-route-parameter">Read a route parameter <a class="anchor" href="#read-a-route-parameter" aria-label="Link to section">#</a></h2>
+<pre><code><span class="syn-key">D</span> GET^MIO(<span class="syn-str">&quot;/hello/:name&quot;</span>,<span class="syn-str">&quot;NAME^MYAPP&quot;</span>)</code></pre>
+<pre><code>NAME(DEV,CONF,REQ,CTX)
+    <span class="syn-key">N</span> DATA,ERR
+    <span class="syn-key">S</span> DATA(<span class="syn-str">&quot;name&quot;</span>)=$$PARAM^MIO(.REQ,<span class="syn-str">&quot;name&quot;</span>,<span class="syn-str">&quot;World&quot;</span>)
+    <span class="syn-key">D</span> RENDER^MIO(.DEV,.CONF,.CTX,<span class="syn-str">&quot;hello&quot;</span>,.DATA,.ERR)
+    <span class="syn-key">Q</span></code></pre>
+<p>Save templates/hello.html containing:</p>
+<pre><code>&lt;h1&gt;Hello &#123;&#123;name&#125;&#125;&lt;/h1&gt;</code></pre>
+<h2 id="json-endpoint">JSON endpoint <a class="anchor" href="#json-endpoint" aria-label="Link to section">#</a></h2>
+<pre><code>STATUS(DEV,CONF,REQ,CTX)
+    <span class="syn-key">N</span> OBJ
+    <span class="syn-key">S</span> OBJ(<span class="syn-str">&quot;status&quot;</span>)=<span class="syn-str">&quot;ok&quot;</span>
+    <span class="syn-key">D</span> JSON^MIO(.DEV,.CONF,.CTX,.OBJ)
+    <span class="syn-key">Q</span></code></pre>
+<h2 id="validate-a-bounded-post-body">Validate a bounded POST body <a class="anchor" href="#validate-a-bounded-post-body" aria-label="Link to section">#</a></h2>
+<pre><code>SAVE(DEV,CONF,REQ,CTX)
+    <span class="syn-key">N</span> RAW,ERR
+    <span class="syn-key">I</span> '$$BODY^MIO(.REQ,.RAW,.ERR,65536) <span class="syn-key">D</span>  <span class="syn-key">Q</span>
+    . <span class="syn-key">D</span> RESPERR^MIOHTTP(.DEV,.CONF,413,<span class="syn-str">&quot;body_too_large&quot;</span>,<span class="syn-str">&quot;&quot;</span>,$G(CTX(<span class="syn-str">&quot;request_id&quot;</span>)),.CTX)
+    <span class="syn-comment">; Validate and persist only after authorization and application checks.</span>
+    <span class="syn-key">D</span> REDIRECT^MIO(.DEV,.CONF,.CTX,<span class="syn-str">&quot;/done&quot;</span>)
+    <span class="syn-key">Q</span></code></pre>
+<p>This is a response pattern, not a complete persistence handler. Do not deploy it as a save endpoint until validation, authorization and storage are implemented.</p>
+<p>See the <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/examples/starter/README.md">starter</a> for complete files and <a href="/docs/api">API</a> for signatures.</p><p class="note">Adapted presentation of upstream documentation. <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/LICENSE">MIT license</a>.</p></article></div>
+{{> foot}}
