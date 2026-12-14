@@ -70,8 +70,7 @@ curl -fsS --max-time 10 "$base/lab/run?demo=route&case=literal" | grep -F 'Patte
 curl -fsS --max-time 10 "$base/lab/run?demo=route&case=wildcard" | grep -F 'Pattern: /lab/sample/*rest' >/dev/null
 curl -fsS --max-time 10 "$base/lab/run?demo=tree&case=both" | grep -F ' = 11' >/dev/null
 curl -fsS --max-time 10 "$base/lab/run?demo=json&case=nested" | grep -F 'Alex' >/dev/null
-curl -fsS --max-time 10 "$base/lab/run?demo=ws&case=status" | grep -E '^(enabled|disabled)
- >/dev/null
+curl -fsS --max-time 10 "$base/lab/run?demo=ws&case=status" | grep -Exq "enabled|disabled"
 for pair in ok:200 missing:404 invalid:400; do
   status=$(curl -sS --max-time 10 -o "$tmp/body" -w '%{http_code}' "$base/lab/run?demo=http&case=${pair%:*}")
   test "$status" = "${pair#*:}"
@@ -79,4 +78,28 @@ done
 status=$(curl -sS --max-time 10 --get --data-urlencode 'demo=template' --data-urlencode 'case=$UNTRUSTED^BAD' -o "$tmp/body" -w '%{http_code}' "$base/lab/run")
 test "$status" = 400
 grep -Fxq 'Unknown laboratory case' "$tmp/body"
+grep -Fq 'id="application-showcase"' "$tmp/home"
+curl -fsS --max-time 10 "$base/examples" > "$tmp/showcase"
+grep -Fq '/public/downloads/miows-starter.zip' "$tmp/showcase"
+for slug in hello rest blog contacts realtime secure starter mioos pocket-transfer; do
+  curl -fsS --max-time 10 "$base/examples/$slug" > "$tmp/page"
+  grep -Fq 'id="main"' "$tmp/page"
+done
+curl -fsS --max-time 10 "$base/examples/live/hello" | grep -F 'Hello from MUMPS!' >/dev/null
+curl -fsS --max-time 10 "$base/examples/live/rest" | grep -F 'Notebook' >/dev/null
+curl -fsS --max-time 10 "$base/examples/live/blog" > "$tmp/blog"
+grep -Fq 'MUMPS on the web' "$tmp/blog"
+grep -Fq 'Templates and business logic' "$tmp/blog"
+curl -fsS --max-time 10 "$base/examples/live/blog?post=2" | grep -F 'A trusted context array' >/dev/null
+curl -fsS --max-time 10 "$base/examples/live/contacts?team=engineering" > "$tmp/contacts"
+grep -Fq 'Alex Rowan' "$tmp/contacts"
+if grep -Fq 'Sam Vale' "$tmp/contacts"; then exit 1; fi
+curl -fsS --max-time 10 "$base/examples/live/contacts?page=2" | grep -F 'Taylor Ash' >/dev/null
+for pair in 'examples/unknown:404' 'examples/live/secure:404' 'examples/live/blog?post=3:404' 'examples/live/contacts?team=unknown:400'; do
+  status=$(curl -sS --max-time 10 -o "$tmp/body" -w '%{http_code}' "$base/${pair%:*}")
+  test "$status" = "${pair##*:}"
+done
+curl -fsS --max-time 10 "$base/public/downloads/miows-starter.zip" > "$tmp/starter.zip"
+cmp "$tmp/starter.zip" public/downloads/miows-starter.zip
+if command -v unzip >/dev/null 2>&1; then unzip -tq "$tmp/starter.zip"; fi
 echo 'Portal HTTP smoke checks passed'

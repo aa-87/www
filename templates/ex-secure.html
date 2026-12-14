@@ -1,0 +1,18 @@
+{{> head}}
+<section class="section showcase-detail"><p class="eyebrow">EXAMPLES / AUTH / RBAC</p><a href="/examples">← All applications</a><h1>Protected API</h1><p class="lead">API-key authentication and role-based route access.</p><div class="actions"><a class="primary" href="https://github.com/aa-87/MIOWS/tree/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/examples/secure">Pinned source ↗</a><a class="secondary" href="https://github.com/aa-87/MIOWS/archive/89eddb3a664b3e3e8f6f957beb4a71d4b0511555.zip">Download source ZIP</a></div><p class="note">Local only. Public walkthrough does not accept credentials or change portal authentication.</p>
+<h2>Architecture</h2><svg class="show-diagram" viewBox="0 0 600 88" role="img" aria-label="Browser / client to EXSECURE to Auth / response"><rect x="5" y="18" width="180" height="52" rx="5" fill="none" stroke="currentColor"/><text x="95" y="48" text-anchor="middle" fill="currentColor" font-size="14">Browser / client</text><path d="M185 44h20m-6 -4 6 4-6 4" stroke="currentColor" fill="none"/><rect x="205" y="18" width="180" height="52" rx="5" fill="none" stroke="currentColor"/><text x="295" y="48" text-anchor="middle" fill="currentColor" font-size="14">EXSECURE</text><path d="M385 44h20m-6 -4 6 4-6 4" stroke="currentColor" fill="none"/><rect x="405" y="18" width="180" height="52" rx="5" fill="none" stroke="currentColor"/><text x="495" y="48" text-anchor="middle" fill="currentColor" font-size="14">Auth / response</text></svg><p>Route protection metadata, viewer/admin roles and denial outcomes.</p>
+<h2>Walkthrough</h2><ol><li>Configure distinct strong environment keys.</li><li>Require authentication using route metadata.</li><li>Require admin role on the administrative route and verify denial cases.</li></ol><h3>Annotated source fragment</h3><pre><code>S CONF(&quot;auth&quot;,&quot;protectMode&quot;)=&quot;route&quot;
+S META(&quot;authRequired&quot;)=1
+D GET^MIO(&quot;/private/profile&quot;,&quot;PROFILE^EXSECURE&quot;,.META)
+S META(&quot;roles&quot;)=&quot;admin&quot;
+D GET^MIO(&quot;/private/admin&quot;,&quot;ADMIN^EXSECURE&quot;,.META)</code></pre><p><a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/examples/secure/routines/EXSECURE.m">Read the complete routine ↗</a></p>
+<h2>Run the complete example locally</h2><p>Use a disposable database, firewall and isolated network. From a fresh checkout:</p><pre><code>git clone https://github.com/aa-87/MIOWS.git
+cd MIOWS
+git checkout 89eddb3a664b3e3e8f6f957beb4a71d4b0511555
+source /opt/yottadb/current/ydb_env_set
+cd examples/secure
+export ydb_routines="$PWD/routines $PWD/../common/routines $PWD/../../routines $ydb_routines"
+# Set distinct MIO_VIEWER_KEY and MIO_ADMIN_KEY securely (32+ characters).
+yottadb -run serve^EXSECURE</code></pre><p>Open <code>http://127.0.0.1:9080/</code>. With the instance stopped, run <code>yottadb -run EXSECURET</code> against the disposable database. See <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/examples/secure/README.md">upstream instructions</a> for full commands and limitations.</p>
+<h2>Related API reference</h2><div class="resource"><a href="/reference/mio-get"><code>GET^MIO</code></a><a href="/reference/mio-json"><code>JSON^MIO</code></a></div></section>
+{{> foot}}

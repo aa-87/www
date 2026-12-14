@@ -1,0 +1,19 @@
+{{> head}}
+<section class="section showcase-detail"><p class="eyebrow">EXAMPLES / HTTP / JSON / GLOBALS</p><a href="/examples">← All applications</a><h1>REST API</h1><p class="lead">A global-backed CRUD service with JSON responses.</p><div class="actions"><a class="primary" href="/examples/live/rest">Try the live adaptation →</a><a class="secondary" href="https://github.com/aa-87/MIOWS/tree/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/examples/rest">Pinned source ↗</a><a class="secondary" href="https://github.com/aa-87/MIOWS/archive/89eddb3a664b3e3e8f6f957beb4a71d4b0511555.zip">Download source ZIP</a></div><p class="note">Hosted adaptation: read-only JSON from synthetic local arrays. Full CRUD requires a private database and API key.</p>
+<h2>Architecture</h2><svg class="show-diagram" viewBox="0 0 600 88" role="img" aria-label="Browser / client to EXREST to Example globals"><rect x="5" y="18" width="180" height="52" rx="5" fill="none" stroke="currentColor"/><text x="95" y="48" text-anchor="middle" fill="currentColor" font-size="14">Browser / client</text><path d="M185 44h20m-6 -4 6 4-6 4" stroke="currentColor" fill="none"/><rect x="205" y="18" width="180" height="52" rx="5" fill="none" stroke="currentColor"/><text x="295" y="48" text-anchor="middle" fill="currentColor" font-size="14">EXREST</text><path d="M385 44h20m-6 -4 6 4-6 4" stroke="currentColor" fill="none"/><rect x="405" y="18" width="180" height="52" rx="5" fill="none" stroke="currentColor"/><text x="495" y="48" text-anchor="middle" fill="currentColor" font-size="14">Example globals</text></svg><p>GET, POST, PUT, DELETE, bounded form bodies and API-key protection.</p>
+<h2>Walkthrough</h2><ol><li>Register collection and item routes.</li><li>Use EXHELP to validate and persist records.</li><li>Encode bounded response objects using JSON^MIO.</li></ol><h3>Annotated source fragment</h3><pre><code>D GET^MIO(&quot;/api/items&quot;,&quot;LIST^EXREST&quot;)
+D POST^MIO(&quot;/api/items&quot;,&quot;CREATE^EXREST&quot;)
+; Within LIST:
+S ROOT=$$ROOT^EXREST()
+D LIST^EXHELP(ROOT,&quot;&quot;,.OBJ)
+D JSON^MIO(.DEV,.CONF,.CTX,.OBJ)</code></pre><p><a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/examples/rest/routines/EXREST.m">Read the complete routine ↗</a></p>
+<h2>Run the complete example locally</h2><p>Use a disposable database, firewall and isolated network. From a fresh checkout:</p><pre><code>git clone https://github.com/aa-87/MIOWS.git
+cd MIOWS
+git checkout 89eddb3a664b3e3e8f6f957beb4a71d4b0511555
+source /opt/yottadb/current/ydb_env_set
+cd examples/rest
+export ydb_routines="$PWD/routines $PWD/../common/routines $PWD/../../routines $ydb_routines"
+# Set MIO_API_KEY securely before startup.
+yottadb -run serve^EXREST</code></pre><p>Open <code>http://127.0.0.1:9080/</code>. With the instance stopped, run <code>yottadb -run EXRESTT</code> against the disposable database. See <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/examples/rest/README.md">upstream instructions</a> for full commands and limitations.</p>
+<h2>Related API reference</h2><div class="resource"><a href="/reference/mio-post"><code>POST^MIO</code></a><a href="/reference/mio-body"><code>BODY^MIO</code></a><a href="/reference/mio-json"><code>JSON^MIO</code></a></div></section>
+{{> foot}}

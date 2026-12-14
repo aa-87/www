@@ -1,0 +1,3 @@
+{{> head}}
+<section class="section showcase-detail"><p class="eyebrow">LIVE ADAPTATION / MIOTPL SSR</p><a href="/examples/blog">← Blog walkthrough</a><h1>{{title}}</h1><p class="note">Native SSR. Two fixed articles; no visitor-controlled templates.</p>{{#posts}}<article class="showcase-card"><h2><a href="/examples/live/blog?post={{id}}">{{title}}</a></h2><p>{{summary}}</p></article>{{/posts}}{{#article}}<article><p class="lead">{{summary}}</p><p>{{body}}</p><a href="/examples/live/blog">← All posts</a></article>{{/article}}</section>
+{{> foot}}

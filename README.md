@@ -1,6 +1,6 @@
 # MUMPS.IO — developer portal
 
-Milestone 0.4. A native MIOWS SSR website for intermediate and advanced M developers. Maintained by Ahmed Abdelrazek.
+Milestone 0.5. A native MIOWS SSR website for intermediate and advanced M developers. Maintained by Ahmed Abdelrazek.
 
 ## Run locally
 
@@ -27,7 +27,7 @@ With the server running: `bash scripts/smoke.sh`. With it stopped, in a disposab
 
 ## Architecture
 
-MIOWEB registers fourteen GET routes (plus optional laboratory WebSocket) via the trusted application hook. MIOTPL renders pages with shared head and footer partials. The static mount is /public, rooted in public. Search input is bounded and never inserted into template contexts; no visitor code execution, accounts, or third-party assets. Theme preference is local to the browser. The guide serves 16 local SSR documentation pages from the pinned upstream source. Original Markdown and MIT license are preserved in content/upstream. Generated templates encode literal Mustache braces as HTML entities; native search uses a bounded case-insensitive phrase scan of a generated M catalog. No external search service or runtime is needed. The documentation is a curated snapshot; update the Markdown, templates and catalog together when changing the upstream pin.
+MIOWEB registers sixteen GET routes (plus optional laboratory WebSocket) via the trusted application hook. MIOTPL renders pages with shared head and footer partials. The static mount is /public, rooted in public. Search input is bounded and never inserted into template contexts; no visitor code execution, accounts, or third-party assets. Theme preference is local to the browser. The guide serves 16 local SSR documentation pages from the pinned upstream source. Original Markdown and MIT license are preserved in content/upstream. Generated templates encode literal Mustache braces as HTML entities; native search uses a bounded case-insensitive phrase scan of a generated M catalog. No external search service or runtime is needed. The documentation is a curated snapshot; update the Markdown, templates and catalog together when changing the upstream pin.
 
 For deployment, use a dedicated unprivileged account/database, firewall the native port and terminate TLS at a trusted reverse proxy. Review [upstream deployment guidance](https://github.com/aa-87/MIOWS/blob/main/docs/DEPLOYMENT.md). This foundation is not a production security audit.
 
@@ -51,6 +51,12 @@ Disabled by default. For a private local test only, start with `MIO_LAB_WS_ORIGI
 
 Existing native and HTTP suites now exercise the lab. The optional WebSocket round trip requires a manual browser check with the explicitly enabled local instance. Inspect the seven panels on mobile and desktop. Stop the server and invalidate the dedicated MIOTPL cache when upgrading. Do not run tests on production data.
 
+## Application showcase (0.5)
+
+Visit /examples for six upstream walkthroughs, a starter and two related project showcases (MIOOS and Pocket Transfer). Four public read-only adaptations at /examples/live/:slug use fixed synthetic data: plain text, JSON, SSR blog and category/pagination contact views. No global records, uploads, credentials or public CRUD actions. Local-only upstream examples retain their original run/test instructions. Full source downloads point to the pinned upstream archive; the compact SSR starter ZIP is served from public/downloads and includes source, templates, tests, license, notices and an independent setup guide. Unpacked archive sources live in downloads/starter. The server is not bundled in that compact archive.
+
+Native and HTTP regression tests cover all walkthroughs, fixed data, invalid inputs, route matching, static archive byte equality and optional unzip integrity. The two related project pages link to inspected pinned source, not hosted applications. The MIOOS project has separate server history; no shared runtime compatibility is implied.
+
 ## Next milestone
 
-0.5: application showcase, live examples and downloadable starters.
+0.6: structured intermediate and advanced developer academy.

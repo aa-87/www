@@ -1,0 +1,8 @@
+{{> head}}
+<section class="section showcase-detail"><p class="eyebrow">EXAMPLES / STARTER KIT</p><a href="/examples">← All applications</a><h1>SSR starter</h1><p class="lead">A small native M application with shared Mustache layout, static CSS and a status route.</p><div class="actions"><a class="primary" href="/public/downloads/miows-starter.zip" download>Download starter ZIP ↓</a><a class="secondary" href="https://github.com/aa-87/MIOWS/tree/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/examples/starter">Pinned source ↗</a></div><h2>Run locally</h2><p>Extract the archive, enter the starter directory, and prepare an isolated disposable YottaDB environment. The server is a separate dependency.</p><pre><code>mkdir -p vendor tmp
+git clone https://github.com/aa-87/MIOWS.git vendor/MIOWS
+git -C vendor/MIOWS checkout 89eddb3a664b3e3e8f6f957beb4a71d4b0511555
+source /opt/yottadb/current/ydb_env_set
+export ydb_routines="$PWD/routines $PWD/vendor/MIOWS/routines $ydb_routines"
+yottadb -run serve^MYAPP</code></pre><p>Try /, /hello/World and /status. Stop with <code>yottadb -run stop^MIO</code> using the same environment. Test with <code>yottadb -run MYAPPT</code> while stopped. Do not expose the native listener publicly.</p><h2>Registration hook</h2><pre><code>D serve^MIO(9080,"REG^MYAPP")</code></pre><p>Keep application routes outside server routines. Read <a href="/reference/mio-serve">serve^MIO</a> and the <a href="/docs/miotpl">MIOTPL guide</a>.</p></section>
+{{> foot}}
