@@ -121,7 +121,20 @@ test -s "$tmp/academy-js"
 status=$(curl -sS --max-time 10 -o "$tmp/body" -w '%{http_code}' "$base/academy/not-a-lesson")
 test "$status" = 404
 grep -Fxq 'Lesson not found' "$tmp/body"
-grep -Fq 'id="engineering-center"' "$tmp/home"
+# Engineering discovery: highlighted nav, hero and all eight resource shortcuts.
+grep -Fq 'class="nav-engineering" href="/engineering">Engineering' "$tmp/home"
+grep -Fq 'class="primary" href="/engineering">Engineering Center' "$tmp/home"
+grep -Fq 'class="reference-feature engineering-feature" id="engineering-center"' "$tmp/home"
+grep -Fq 'id="engineering-heading"' "$tmp/home"
+grep -Fq 'href="https://github.com/aa-87/MIOWS/actions/runs/46293890534"' "$tmp/home"
+for slug in tests compatibility performance security architecture releases llm readiness; do
+  grep -Fq "href=\"/engineering/$slug\"" "$tmp/home"
+done
+# Ensure the feature occurs ahead of the academy and laboratory, once only.
+test "$(grep -o 'id="engineering-center"' "$tmp/home" | wc -l)" -eq 1
+eng_line=$(grep -nF 'id="engineering-center"' "$tmp/home" | cut -d: -f1)
+academy_line=$(grep -nF 'id="developer-academy"' "$tmp/home" | cut -d: -f1)
+test "$eng_line" -lt "$academy_line"
 curl -fsS --max-time 10 "$base/engineering" > "$tmp/eng"
 grep -Fq '46293890534' "$tmp/eng"
 for slug in tests compatibility performance security architecture releases llm readiness; do

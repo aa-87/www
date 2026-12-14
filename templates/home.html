@@ -1,5 +1,5 @@
 {{> head}}
-<section class="hero"><div><p class="eyebrow">01 / THE NATIVE M WEB STACK</p><h1>Modern web development.<br>Native MUMPS.</h1><p class="lead">Build APIs, server-rendered websites and real-time applications in M, close to your data. No Node.js or Python application runtime required.</p><div class="actions"><a class="primary" href="/reference">API reference →</a><a class="secondary" href="/start">Start building</a><a class="secondary" href="/guide">Read the guide</a></div></div>
+<section class="hero"><div><p class="eyebrow">01 / THE NATIVE M WEB STACK</p><h1>Modern web development.<br>Native MUMPS.</h1><p class="lead">Build APIs, server-rendered websites and real-time applications in M, close to your data. No Node.js or Python application runtime required.</p><div class="actions"><a class="primary" href="/reference">API reference →</a><a class="primary" href="/engineering">Engineering Center →</a><a class="secondary" href="/start">Start building</a><a class="secondary" href="/guide">Read the guide</a></div></div>
 <div class="terminal"><div class="terminalbar"><span>● ● ●</span><span>YottaDB / MIOWS</span></div><pre><code><span class="muted">; Start the server</span>
 YDB&gt; D ^MIO
 
@@ -10,9 +10,36 @@ D GET("/hello","HELLO^MYAPP")
 HELLO(DEV,CONF,REQ,CTX)
  D TEXT^MIO(.DEV,.CONF,.CTX,"Hello")
  Q</code></pre><div class="terminalbar">HTTP/1.1 · WebSocket · SSR</div></div></section>
+<section class="reference-feature engineering-feature" id="engineering-center" aria-labelledby="engineering-heading">
+  <div class="reference-intro">
+    <p class="eyebrow">02 / ENGINEERING CENTER</p>
+    <h2 id="engineering-heading">Evidence over claims.</h2>
+    <p class="lead">Explore the engineering behind MIOWS. Inspect recorded regression results, compatibility, performance methodology, security architecture and production readiness.</p>
+    <div class="eng-facts" aria-label="Recorded upstream evidence">
+      <div><strong>7 / 7</strong><span>CI jobs passed</span></div>
+      <div><strong>29</strong><span>Aggregate native suites</span></div>
+      <div><strong>184</strong><span>Mustache fixtures</span></div>
+    </div>
+    <p class="note">Upstream CI snapshot · <time datetime="2026-11-29T18:14:00Z">November 29, 2026</time> · <code>89eddb3</code> · <a href="https://github.com/aa-87/MIOWS/actions/runs/46293890534">View evidence ↗</a>. Not a live deployment check or security certification.</p>
+    <div class="actions"><a class="primary" href="/engineering">Explore the Engineering Center →</a><a class="secondary" href="/engineering/tests">View test results</a></div>
+  </div>
+  <div class="engineering-lookup">
+    <p class="eyebrow">ENGINEERING RESOURCES</p>
+    <ul class="reference-quick engineering-quick">
+      <li><a href="/engineering/tests"><span><strong>Test results</strong><small>Recorded CI results and native regression suites</small></span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/engineering/compatibility"><span><strong>Compatibility</strong><small>Mustache fixture coverage and platform boundaries</small></span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/engineering/performance"><span><strong>Performance</strong><small>Reproducible benchmark workloads</small></span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/engineering/security"><span><strong>Security</strong><small>Trust boundaries and deployment hardening</small></span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/engineering/architecture"><span><strong>Architecture</strong><small>Native subsystem and data ownership</small></span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/engineering/releases"><span><strong>Releases</strong><small>Source revisions and verification history</small></span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/engineering/llm"><span><strong>LLM development</strong><small>Pinned context and AI development contracts</small></span><span aria-hidden="true">→</span></a></li>
+      <li><a href="/engineering/readiness"><span><strong>Production readiness</strong><small>Interactive deployment checklist</small></span><span aria-hidden="true">→</span></a></li>
+    </ul>
+  </div>
+</section>
 <section class="reference-feature" id="api-reference" aria-labelledby="reference-heading">
   <div class="reference-intro">
-    <p class="eyebrow">02 / DEVELOPER REFERENCE</p>
+    <p class="eyebrow">03 / DEVELOPER REFERENCE</p>
     <h2 id="reference-heading">MIOWS API reference.</h2>
     <p class="lead">Your everyday companion for building in M. Look up signatures, parameters, return values, error contracts and code examples without leaving MUMPS.IO.</p>
     <p class="reference-count"><strong>35</strong> documented entry points <span aria-hidden="true">·</span> <strong>6</strong> routines</p>
@@ -35,16 +62,15 @@ HELLO(DEV,CONF,REQ,CTX)
     <p class="reference-browse"><a href="/reference?q=MIO">MIO</a> · <a href="/reference?q=MIOTPL">MIOTPL</a> · <a href="/reference?q=MIOHTTP">MIOHTTP</a> · <a href="/reference">All routines →</a></p>
   </div>
 </section>
-<section class="academy-feature" id="developer-academy" aria-labelledby="academy-heading"><div><p class="eyebrow">03 / DEVELOPER ACADEMY</p><h2 id="academy-heading">Master MIOWS. One lesson at a time.</h2><p class="lead">A structured path from server startup to deployment, written for developers who already know M. Learn through 50 focused lessons, real code, exercises and knowledge checks.</p><div class="actions"><a class="primary" href="/academy">Open the academy →</a><a class="secondary" href="/academy/install">Start first lesson</a></div></div><div class="academy-feature-map"><p class="eyebrow">8 MODULES / 50 LESSONS</p><a href="/academy#module-foundations"><span>Foundations</span><span>5</span></a><a href="/academy#module-http-routing"><span>HTTP and routing</span><span>7</span></a><a href="/academy#module-ssr"><span>Server-side rendering</span><span>8</span></a><a href="/academy#module-data-apps"><span>Data-driven applications</span><span>6</span></a><a href="/academy#module-realtime"><span>Real-time applications</span><span>6</span></a><a href="/academy#module-security"><span>Authentication and security</span><span>8</span></a><a href="/academy#module-internals"><span>Server internals</span><span>5</span></a><a href="/academy#module-production"><span>Production deployment</span><span>5</span></a></div></section>
-<section class="lab-feature" id="interactive-lab"><p class="eyebrow">04 / INTERACTIVE LABORATORY</p><h2>See MIOWS in action.</h2><p class="lead">Explore native templates, route matching, HTTP responses, multidimensional arrays and JSON in seven guided experiments.</p><div class="actions"><a class="primary" href="/lab">Open the laboratory →</a><a class="secondary" href="/lab#lab-template">Try MIOTPL</a></div></section>
-<section class="lab-feature" id="application-showcase"><p class="eyebrow">05 / APPLICATION SHOWCASE</p><h2>Build real applications in M.</h2><p class="lead">Explore six educational applications, four live read-only demonstrations, a downloadable SSR starter and the MIOOS and Pocket Transfer projects.</p><div class="actions"><a class="primary" href="/examples">Explore applications →</a><a class="secondary" href="/public/downloads/miows-starter.zip" download>Download starter ZIP</a></div></section>
-<section class="lab-feature" id="engineering-center"><p class="eyebrow">06 / ENGINEERING CENTER</p><h2>Evidence over claims.</h2><p class="lead">Inspect verified CI results for the pinned revision, compatibility boundaries, reproducible performance workloads and deployment guidance.</p><div class="eng-facts"><div><strong>7 / 7</strong><span>Recorded CI jobs passed</span></div><div><strong>29</strong><span>Native aggregate suites</span></div><div><strong>184</strong><span>Bundled Mustache fixtures</span></div></div><p class="note">Upstream run November 29, 2026 · 89eddb3 · <a href="https://github.com/aa-87/MIOWS/actions/runs/46293890534">CI evidence ↗</a>. Not a live deployment check.</p><div class="actions"><a class="primary" href="/engineering">Explore engineering →</a><a class="secondary" href="/engineering/tests">Test results</a><a class="secondary" href="/engineering/readiness">Deployment checklist</a></div></section>
+<section class="academy-feature" id="developer-academy" aria-labelledby="academy-heading"><div><p class="eyebrow">04 / DEVELOPER ACADEMY</p><h2 id="academy-heading">Master MIOWS. One lesson at a time.</h2><p class="lead">A structured path from server startup to deployment, written for developers who already know M. Learn through 50 focused lessons, real code, exercises and knowledge checks.</p><div class="actions"><a class="primary" href="/academy">Open the academy →</a><a class="secondary" href="/academy/install">Start first lesson</a></div></div><div class="academy-feature-map"><p class="eyebrow">8 MODULES / 50 LESSONS</p><a href="/academy#module-foundations"><span>Foundations</span><span>5</span></a><a href="/academy#module-http-routing"><span>HTTP and routing</span><span>7</span></a><a href="/academy#module-ssr"><span>Server-side rendering</span><span>8</span></a><a href="/academy#module-data-apps"><span>Data-driven applications</span><span>6</span></a><a href="/academy#module-realtime"><span>Real-time applications</span><span>6</span></a><a href="/academy#module-security"><span>Authentication and security</span><span>8</span></a><a href="/academy#module-internals"><span>Server internals</span><span>5</span></a><a href="/academy#module-production"><span>Production deployment</span><span>5</span></a></div></section>
+<section class="lab-feature" id="interactive-lab"><p class="eyebrow">05 / INTERACTIVE LABORATORY</p><h2>See MIOWS in action.</h2><p class="lead">Explore native templates, route matching, HTTP responses, multidimensional arrays and JSON in seven guided experiments.</p><div class="actions"><a class="primary" href="/lab">Open the laboratory →</a><a class="secondary" href="/lab#lab-template">Try MIOTPL</a></div></section>
+<section class="lab-feature" id="application-showcase"><p class="eyebrow">06 / APPLICATION SHOWCASE</p><h2>Build real applications in M.</h2><p class="lead">Explore six educational applications, four live read-only demonstrations, a downloadable SSR starter and the MIOOS and Pocket Transfer projects.</p><div class="actions"><a class="primary" href="/examples">Explore applications →</a><a class="secondary" href="/public/downloads/miows-starter.zip" download>Download starter ZIP</a></div></section>
 <section class="stats" aria-label="Repository facts"><div><strong>184</strong><span>Bundled Mustache fixtures</span></div><div><strong>29</strong><span>Aggregate native test suites</span></div><div><strong>MIT</strong><span>Server license</span></div></section>
 <section class="section"><p class="eyebrow">07 / EXPLORE THE STACK</p><h2>One language. A complete web stack.</h2><div class="cards">
 <article><span class="index">01 / HTTP</span><h3>Routes &amp; APIs</h3><p>Request parsing, routing, middleware and JSON responses.</p><a href="/reference">Public API →</a></article>
 <article><span class="index">02 / SSR</span><h3>MIOTPL</h3><p>Native Mustache templates, partials, inheritance and caching.</p><a href="/docs/miotpl">Template engine →</a></article>
 <article><span class="index">03 / REAL TIME</span><h3>WebSockets</h3><p>Persistent connections and interactive applications.</p><a href="/examples">Explore examples →</a></article>
-<article><span class="index">04 / ENGINEERING</span><h3>Security &amp; operations</h3><p>Authentication, authorization, regression tests and deployment guidance.</p><a href="/docs/deployment">Deployment notes →</a></article></div></section>
+<article><span class="index">04 / ENGINEERING</span><h3>Security &amp; operations</h3><p>Authentication, authorization, regression tests and deployment guidance.</p><a href="/engineering">Engineering Center →</a></article></div></section>
 <section class="section split"><div><p class="eyebrow">08 / ARCHITECTURE</p><h2>From browser to globals.</h2><p>Keep presentation separate from application logic while working directly with M routines and YottaDB.</p><a href="/docs/architecture">Explore server internals →</a></div><img class="diagram" src="/public/architecture.svg" alt="Conceptual architecture: browser HTTP or WebSocket requests enter MIOWS, application routines access YottaDB globals and return responses." width="480" height="240"></section>
 <section class="section"><p class="eyebrow">09 / LEARN BY BUILDING</p><h2>For developers who already know M.</h2><p>Start with existing routines and globals. Learn the web stack through working examples and source-level documentation.</p><div class="actions"><a class="primary" href="/examples">Browse applications →</a><a class="secondary" href="/guide">Technical resources</a></div></section>
 <p class="note">Fixture and suite counts describe the pinned repository, not live test results. MIOWS is not independently security-certified.</p>
