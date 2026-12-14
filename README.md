@@ -1,6 +1,6 @@
 # MUMPS.IO — developer portal
 
-Milestone 0.3. A native MIOWS SSR website for intermediate and advanced M developers. Maintained by Ahmed Abdelrazek.
+Milestone 0.4. A native MIOWS SSR website for intermediate and advanced M developers. Maintained by Ahmed Abdelrazek.
 
 ## Run locally
 
@@ -27,7 +27,7 @@ With the server running: `bash scripts/smoke.sh`. With it stopped, in a disposab
 
 ## Architecture
 
-MIOWEB registers nine GET routes via the trusted application hook. MIOTPL renders pages with shared head and footer partials. The static mount is /public, rooted in public. Search input is bounded and never inserted into template contexts; no visitor code execution, accounts, or third-party assets. Theme preference is local to the browser. The guide serves 16 local SSR documentation pages from the pinned upstream source. Original Markdown and MIT license are preserved in content/upstream. Generated templates encode literal Mustache braces as HTML entities; native search uses a bounded case-insensitive phrase scan of a generated M catalog. No external search service or runtime is needed. The documentation is a curated snapshot; update the Markdown, templates and catalog together when changing the upstream pin.
+MIOWEB registers fourteen GET routes (plus optional laboratory WebSocket) via the trusted application hook. MIOTPL renders pages with shared head and footer partials. The static mount is /public, rooted in public. Search input is bounded and never inserted into template contexts; no visitor code execution, accounts, or third-party assets. Theme preference is local to the browser. The guide serves 16 local SSR documentation pages from the pinned upstream source. Original Markdown and MIT license are preserved in content/upstream. Generated templates encode literal Mustache braces as HTML entities; native search uses a bounded case-insensitive phrase scan of a generated M catalog. No external search service or runtime is needed. The documentation is a curated snapshot; update the Markdown, templates and catalog together when changing the upstream pin.
 
 For deployment, use a dedicated unprivileged account/database, firewall the native port and terminate TLS at a trusted reverse proxy. Review [upstream deployment guidance](https://github.com/aa-87/MIOWS/blob/main/docs/DEPLOYMENT.md). This foundation is not a production security audit.
 
@@ -39,6 +39,18 @@ MIOWEBA owns a fixed catalog and resolves only known slugs; search is a bounded,
 
 Native tests render each entry and check catalog, lookup, search and route registration; HTTP smoke tests cover all reference URLs and basic negative cases. Clear only the website's MIOTPL cache after stopping the dedicated instance if old templates remain.
 
+## Interactive laboratory (0.4)
+
+Open /lab. Five native experiments call /lab/run using allowlisted demo and case identifiers: MIOTPL renders trusted preset templates, MIOROUTE matches fixed registered fixtures, HTTP returns real 200/400/404 responses, the tree inspector uses local synthetic arrays, and JSON uses the actual MIO response encoder. The seventh panel is a conceptual request lifecycle walkthrough. The sixth panel is an optional WebSocket one-shot test. Browser code displays output as text, not HTML. No arbitrary code, visitor templates, visitor-selected global names, external URLs or production data are accepted.
+
+### Optional WebSocket
+
+Disabled by default. For a private local test only, start with `MIO_LAB_WS_ORIGIN=http://127.0.0.1:9080 yottadb -run serve^MIOWEB` and open that exact origin. The server accepts only a fixed text command ping and returns a fixed response then closes. Enabling it sets the instance WebSocket idle timeout to 5 seconds, max frame/message bytes to 1024. Do not enable publicly without a TLS reverse proxy that rejects unauthorized Origin headers before upgrade, restricts connections and applies timeouts/rate limits; the native message-time check is not a handshake defense. These instance-wide limits may affect other WebSocket apps. No persistent user state is stored.
+
+### Testing
+
+Existing native and HTTP suites now exercise the lab. The optional WebSocket round trip requires a manual browser check with the explicitly enabled local instance. Inspect the seven panels on mobile and desktop. Stop the server and invalidate the dedicated MIOTPL cache when upgrading. Do not run tests on production data.
+
 ## Next milestone
 
-0.4: interactive laboratory with bounded, predefined demonstrations.
+0.5: application showcase, live examples and downloadable starters.

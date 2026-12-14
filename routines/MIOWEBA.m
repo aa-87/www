@@ -268,7 +268,7 @@ FIND(Q,A,R)
 INDEX(DEV,CONF,REQ,CTX)
  NEW A,Q,DATA,R,ERR
  SET Q=$$QUERY^MIO(.REQ,"q","")
- SET DATA("title")="API reference",DATA("description")="MIOWS entry point reference",DATA("version")="0.3"
+ SET DATA("title")="API reference",DATA("description")="MIOWS entry point reference",DATA("version")="0.4"
  SET DATA("message")="Search terms must be at most 80 bytes."
  IF $ZLENGTH(Q)<81 DO
  . DO CAT(.A),FIND(Q,.A,.R)
