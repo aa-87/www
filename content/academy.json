@@ -1,0 +1,904 @@
+{
+  "version": "0.6",
+  "upstream": "89eddb3a664b3e3e8f6f957beb4a71d4b0511555",
+  "modules": [
+    {
+      "slug": "foundations",
+      "title": "MIOWS foundations",
+      "lessons": [
+        {
+          "module": "foundations",
+          "moduleTitle": "MIOWS foundations",
+          "moduleNo": 1,
+          "lessonNo": 1,
+          "slug": "install",
+          "title": "Prepare an isolated YottaDB environment",
+          "body": "Separate the website routines, upstream server routines and database environment. Run from the application root because template and static paths are relative.",
+          "code": "export ydb_routines=\"$PWD/routines $PWD/vendor/MIOWS/routines $ydb_routines\"\nyottadb -run serve^MIOWEB",
+          "exercise": "In a disposable environment, check the routine path and open the homepage. Stop the listener before changing the database.",
+          "question": "Why must the database be isolated?",
+          "answer": "Initialization publishes route and configuration state under server globals; tests may clear state.",
+          "links": [
+            "/docs/getting-started",
+            "/examples/starter"
+          ]
+        },
+        {
+          "module": "foundations",
+          "moduleTitle": "MIOWS foundations",
+          "moduleNo": 1,
+          "lessonNo": 2,
+          "slug": "startup",
+          "title": "Choose background or foreground startup",
+          "body": "The background entry starts a listener job; serve runs it in the foreground for a supervisor. Both use the trusted application registration hook.",
+          "code": "D start^MIO(9080,\"REG^MYAPP\")\n; Or, in a separate stopped instance:\nD serve^MIO(9080,\"REG^MYAPP\")",
+          "exercise": "Start the starter in foreground mode and stop it from a second terminal using the same environment.",
+          "question": "Which mode is appropriate for a process supervisor?",
+          "answer": "Foreground serve; it keeps the listener attached to the managed process.",
+          "links": [
+            "/reference/mio-serve",
+            "/examples/starter"
+          ]
+        },
+        {
+          "module": "foundations",
+          "moduleTitle": "MIOWS foundations",
+          "moduleNo": 1,
+          "lessonNo": 3,
+          "slug": "configuration",
+          "title": "Inspect native configuration",
+          "body": "BOOTCONF populates a local configuration array. Apply trusted overrides in the registration callback, rather than modifying runtime globals from requests.",
+          "code": "N CONF\nD BOOTCONF^MIO(.CONF)\nW CONF(\"server\",\"listen\",\"port\"),!",
+          "exercise": "Inspect the port in a direct session; compare the static and template settings with your app registration hook.",
+          "question": "Where should application configuration changes be made?",
+          "answer": "In trusted startup code, then restart. Published configuration is not a visitor-editable settings store.",
+          "links": [
+            "/reference/mio-bootconf",
+            "/docs/getting-started"
+          ]
+        },
+        {
+          "module": "foundations",
+          "moduleTitle": "MIOWS foundations",
+          "moduleNo": 1,
+          "lessonNo": 4,
+          "slug": "registration",
+          "title": "Register a separate application",
+          "body": "Keep your application code outside MIOWS. REG receives configuration by reference and adds fixed handlers before compilation.",
+          "code": "REG(CONF)\n D GET^MIO(\"/hello\",\"HELLO^MYAPP\")\n Q",
+          "exercise": "Add a second literal route to a copy of the starter and restart it.",
+          "question": "Why not derive a handler label from a URL?",
+          "answer": "Route handlers are executable trusted entry references; visitor input must never select arbitrary M code.",
+          "links": [
+            "/reference/mio-get",
+            "/examples/hello"
+          ]
+        },
+        {
+          "module": "foundations",
+          "moduleTitle": "MIOWS foundations",
+          "moduleNo": 1,
+          "lessonNo": 5,
+          "slug": "handler",
+          "title": "Understand the handler contract",
+          "body": "An HTTP handler receives DEV, CONF, REQ and CTX by reference. NEW application locals, write exactly one response and QUIT.",
+          "code": "HELLO(DEV,CONF,REQ,CTX)\n D TEXT^MIO(.DEV,.CONF,.CTX,\"Hello\")\n Q",
+          "exercise": "Compare the upstream Hello World handler with the starter SSR handler.",
+          "question": "What happens after sending a response?",
+          "answer": "QUIT the handler; do not attempt a second response.",
+          "links": [
+            "/reference/contracts",
+            "/examples/hello"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "http-routing",
+      "title": "HTTP and routing",
+      "lessons": [
+        {
+          "module": "http-routing",
+          "moduleTitle": "HTTP and routing",
+          "moduleNo": 2,
+          "lessonNo": 1,
+          "slug": "methods",
+          "title": "Choose the HTTP method",
+          "body": "Use GET for safe retrieval and POST, PUT, PATCH or DELETE for explicit mutations according to your application contract. Registration alone does not grant authorization.",
+          "code": "D GET^MIO(\"/items\",\"LIST^MYAPP\")\nD POST^MIO(\"/items\",\"CREATE^MYAPP\")",
+          "exercise": "Sketch collection and item routes before implementing writes.",
+          "question": "Should GET delete a record?",
+          "answer": "No. GET should be safe; authorize and validate mutation methods separately.",
+          "links": [
+            "/reference/mio-route",
+            "/examples/rest"
+          ]
+        },
+        {
+          "module": "http-routing",
+          "moduleTitle": "HTTP and routing",
+          "moduleNo": 2,
+          "lessonNo": 2,
+          "slug": "parameters",
+          "title": "Read path parameters",
+          "body": "A route parameter is a parsed string. Validate the expected shape and existence before using it in a lookup.",
+          "code": "S ID=$$PARAM^MIO(.REQ,\"id\",\"\")\nI ID'?1.N D TEXT^MIO(.DEV,.CONF,.CTX,\"Invalid ID\",400) Q",
+          "exercise": "Run the parameter case in the route explorer and locate the captured ID.",
+          "question": "Is a matched parameter automatically a valid record identifier?",
+          "answer": "No; matching checks routing shape, not your business validation.",
+          "links": [
+            "/reference/mio-param",
+            "/lab#lab-route"
+          ]
+        },
+        {
+          "module": "http-routing",
+          "moduleTitle": "HTTP and routing",
+          "moduleNo": 2,
+          "lessonNo": 3,
+          "slug": "precedence",
+          "title": "Trace route precedence",
+          "body": "The router prefers a literal branch over a parameter and wildcard branch, with fallback when a higher-priority branch cannot finish matching.",
+          "code": "S OK=$$MATCH^MIOROUTE(\"GET\",\"/lab/sample/users/me\",.P,.H,.R)",
+          "exercise": "Compare the literal, parameter and wildcard cases on the lab route explorer.",
+          "question": "Which pattern wins for /lab/sample/users/me in the supplied fixtures?",
+          "answer": "The literal /lab/sample/users/me route.",
+          "links": [
+            "/reference/mioroute-match",
+            "/lab#lab-route"
+          ]
+        },
+        {
+          "module": "http-routing",
+          "moduleTitle": "HTTP and routing",
+          "moduleNo": 2,
+          "lessonNo": 4,
+          "slug": "query",
+          "title": "Read and bound query parameters",
+          "body": "QUERY returns a scalar or fallback. Validate length, allowed values and semantics before searching or selecting records.",
+          "code": "S Q=$$QUERY^MIO(.REQ,\"q\",\"\")\nI $ZLENGTH(Q)>80 D TEXT^MIO(.DEV,.CONF,.CTX,\"Too long\",400) Q",
+          "exercise": "Open the reference search with a known term and an overlong term. Compare the results.",
+          "question": "Does a fallback replace an explicitly empty query value?",
+          "answer": "No; the helper uses the fallback for an absent node.",
+          "links": [
+            "/reference/mio-query",
+            "/reference"
+          ]
+        },
+        {
+          "module": "http-routing",
+          "moduleTitle": "HTTP and routing",
+          "moduleNo": 2,
+          "lessonNo": 5,
+          "slug": "headers",
+          "title": "Inspect headers without trusting them",
+          "body": "HEADER normalizes the lookup name. Header values are client-controlled unless independently authenticated by a trusted boundary.",
+          "code": "S TYPE=$$HEADER^MIO(.REQ,\"Content-Type\",\"\")",
+          "exercise": "Inspect the content type in the HTTP laboratory for the successful JSON response.",
+          "question": "Does an Origin header authenticate a user?",
+          "answer": "No; direct clients can forge headers. Use actual authentication and authorization.",
+          "links": [
+            "/reference/mio-header",
+            "/lab#lab-http"
+          ]
+        },
+        {
+          "module": "http-routing",
+          "moduleTitle": "HTTP and routing",
+          "moduleNo": 2,
+          "lessonNo": 6,
+          "slug": "body",
+          "title": "Handle bounded request bodies",
+          "body": "BODY is a bounded scalar convenience helper. Check its return before parsing; use chunk iteration when the payload is too large for scalar processing.",
+          "code": "N RAW,ERR,OK\nS OK=$$BODY^MIO(.REQ,.RAW,.ERR,65536)\nI 'OK D TEXT^MIO(.DEV,.CONF,.CTX,\"Invalid body\",400) Q",
+          "exercise": "Read the body reference, then identify the bound in the form-encoded REST example.",
+          "question": "Can a failed BODY call be treated as a partial successful read?",
+          "answer": "No; failure returns zero and does not provide partial output.",
+          "links": [
+            "/reference/mio-body",
+            "/examples/rest"
+          ]
+        },
+        {
+          "module": "http-routing",
+          "moduleTitle": "HTTP and routing",
+          "moduleNo": 2,
+          "lessonNo": 7,
+          "slug": "responses",
+          "title": "Select status and response type",
+          "body": "Choose TEXT, HTML or JSON deliberately. Status is part of your application contract; do not encode a failure solely as a successful body.",
+          "code": "S OBJ(\"error\")=\"not_found\"\nD JSON^MIO(.DEV,.CONF,.CTX,.OBJ,404)",
+          "exercise": "Run the 200, 400 and 404 cases in the HTTP inspector and compare status and body.",
+          "question": "What does a missing resource normally return?",
+          "answer": "HTTP 404, with an appropriate safe response body.",
+          "links": [
+            "/docs/response",
+            "/lab#lab-http"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ssr",
+      "title": "Server-side rendering",
+      "lessons": [
+        {
+          "module": "ssr",
+          "moduleTitle": "Server-side rendering",
+          "moduleNo": 3,
+          "lessonNo": 1,
+          "slug": "render",
+          "title": "Render a named page",
+          "body": "RENDER^MIO accepts a trusted template name and application-owned context; it sends HTML or a generic error response. Do not send a second response on failure.",
+          "code": "N DATA,ERR\nS DATA(\"title\")=\"Welcome\"\nD RENDER^MIO(.DEV,.CONF,.CTX,\"home\",.DATA,.ERR)\nQ",
+          "exercise": "Read the starter home routine and identify its template and context.",
+          "question": "Who chooses the template name?",
+          "answer": "Trusted application code, not arbitrary visitor input.",
+          "links": [
+            "/reference/mio-render",
+            "/examples/starter"
+          ]
+        },
+        {
+          "module": "ssr",
+          "moduleTitle": "Server-side rendering",
+          "moduleNo": 3,
+          "lessonNo": 2,
+          "slug": "interpolation",
+          "title": "Interpolate context values",
+          "body": "MIOTPL resolves names against an M context array. Use trusted values and ordinary escaped interpolation by default.",
+          "code": "; Template: {{name}}\nS DATA(\"name\")=\"M Developer\"",
+          "exercise": "Select interpolation in the MIOTPL lab and compare the input array with the rendered result.",
+          "question": "What supplies the value of name?",
+          "answer": "The context node DATA(\"name\"), supplied by application code.",
+          "links": [
+            "/reference/miotpl-renderany",
+            "/lab#lab-template"
+          ]
+        },
+        {
+          "module": "ssr",
+          "moduleTitle": "Server-side rendering",
+          "moduleNo": 3,
+          "lessonNo": 3,
+          "slug": "escaping",
+          "title": "Distinguish escaping and execution safety",
+          "body": "Normal Mustache interpolation escapes HTML. Triple braces are raw markup, and callable-looking context strings have separate execution risks in MIOTPL.",
+          "code": "; Escaped: {{name}}\n; Raw: {{{name}}}\nS DATA(\"name\")=\"<b>Alex</b>\"",
+          "exercise": "Run the HTML escaping fixture; inspect the literal response instead of inserting it into the DOM.",
+          "question": "Is HTML escaping sufficient to make arbitrary context strings safe?",
+          "answer": "No. Callable and reference semantics need their own trusted-data boundary.",
+          "links": [
+            "/docs/template-context",
+            "/lab#lab-template"
+          ]
+        },
+        {
+          "module": "ssr",
+          "moduleTitle": "Server-side rendering",
+          "moduleNo": 3,
+          "lessonNo": 4,
+          "slug": "sections",
+          "title": "Render conditional sections",
+          "body": "A section can render with a child context; inverted sections handle absent or false values. Keep context structure explicit.",
+          "code": "; {{#user}}Hello {{name}}{{/user}}\nS DATA(\"user\",\"name\")=\"Alex\"\n; {{^items}}No items{{/items}}",
+          "exercise": "Compare the section and inverted section lab fixtures.",
+          "question": "What does an inverted section do when its named value is absent?",
+          "answer": "Renders its content.",
+          "links": [
+            "/docs/miotpl",
+            "/lab#lab-template"
+          ]
+        },
+        {
+          "module": "ssr",
+          "moduleTitle": "Server-side rendering",
+          "moduleNo": 3,
+          "lessonNo": 5,
+          "slug": "lists",
+          "title": "Render numeric lists",
+          "body": "Populate sequential numeric children for a list of records or scalar values. Template sections iterate through the list.",
+          "code": "S DATA(\"items\",1)=\"Alpha\",DATA(\"items\",2)=\"Beta\"\n; {{#items}}{{.}}; {{/items}}",
+          "exercise": "Run the list fixture and then inspect the blog article collection.",
+          "question": "How do you address the current scalar item in a section?",
+          "answer": "Use the dot tag, {{.}}.",
+          "links": [
+            "/docs/template-context",
+            "/examples/live/blog"
+          ]
+        },
+        {
+          "module": "ssr",
+          "moduleTitle": "Server-side rendering",
+          "moduleNo": 3,
+          "lessonNo": 6,
+          "slug": "partials",
+          "title": "Share layout fragments",
+          "body": "Use partials for common page components. Partial names should be trusted and resolve within the configured template root.",
+          "code": "; templates/home.html\n; {{> head}}\n; page markup\n; {{> foot}}",
+          "exercise": "Compare the starter layout and shared partials in the SSR guide.",
+          "question": "What is the benefit of a partial?",
+          "answer": "One shared presentation fragment reduces duplication across templates.",
+          "links": [
+            "/docs/miotpl",
+            "/examples/starter"
+          ]
+        },
+        {
+          "module": "ssr",
+          "moduleTitle": "Server-side rendering",
+          "moduleNo": 3,
+          "lessonNo": 7,
+          "slug": "inheritance",
+          "title": "Compose pages with inheritance",
+          "body": "MIOTPL supports Mustache inheritance in the pinned fixture suite. Blocks can override default content in a parent template; do not assume every Handlebars extension exists.",
+          "code": "; {{< layout}}\n; {{$content}}Hello{{/content}}\n; {{/layout}}",
+          "exercise": "Inspect the upstream starter templates and compare the parent and block names.",
+          "question": "Is Mustache fixture compatibility equivalent to the complete Handlebars API?",
+          "answer": "No. The documented compatibility target is the bundled Mustache fixtures.",
+          "links": [
+            "/docs/compatibility",
+            "/examples/starter"
+          ]
+        },
+        {
+          "module": "ssr",
+          "moduleTitle": "Server-side rendering",
+          "moduleNo": 3,
+          "lessonNo": 8,
+          "slug": "cache",
+          "title": "Manage template caching",
+          "body": "Precompilation prepares templates; it does not prove every possible context renders correctly. Invalidate the appropriate dedicated cache after stopped-instance changes and test actual rendering.",
+          "code": "D PRECOMPILE^MIOTPL(.CONF)\n; In a stopped dedicated development instance only:\nK ^MIO(\"TPL\",\"CACHE\")",
+          "exercise": "Change a trusted local template, restart or invalidate cache as documented, and check the rendered result.",
+          "question": "Why not clear template globals on a live shared system?",
+          "answer": "It may interfere with unrelated or active requests; isolate development and follow deployment procedures.",
+          "links": [
+            "/reference/miotpl-precompile",
+            "/docs/testing"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "data-apps",
+      "title": "Data-driven applications",
+      "lessons": [
+        {
+          "module": "data-apps",
+          "moduleTitle": "Data-driven applications",
+          "moduleNo": 4,
+          "lessonNo": 1,
+          "slug": "tree",
+          "title": "Model records in multidimensional arrays",
+          "body": "An M node can have both a scalar value and descendants. $DATA distinguishes these states; $ORDER traverses subscripts.",
+          "code": "S A(\"Alex\")=\"active\",A(\"Alex\",\"age\")=30\nW $D(A(\"Alex\")),!",
+          "exercise": "Compare value-only, descendants-only, both and missing cases in the tree explorer.",
+          "question": "What is $DATA when a node has both value and children?",
+          "answer": "11.",
+          "links": [
+            "/lab#lab-tree",
+            "/reference/contracts"
+          ]
+        },
+        {
+          "module": "data-apps",
+          "moduleTitle": "Data-driven applications",
+          "moduleNo": 4,
+          "lessonNo": 2,
+          "slug": "json",
+          "title": "Serialize bounded response objects",
+          "body": "Populate explicit nested nodes and use JSON^MIO. Inspect the actual encoder output rather than assuming numeric subscript representation.",
+          "code": "S OBJ(\"user\",\"name\")=\"Alex\"\nD JSON^MIO(.DEV,.CONF,.CTX,.OBJ)",
+          "exercise": "Run the flat, nested and numeric-subscript JSON fixtures.",
+          "question": "Is JSON^MIO an unlimited streaming response interface?",
+          "answer": "No; build bounded response objects and use appropriate streaming helpers for large data.",
+          "links": [
+            "/reference/mio-json",
+            "/lab#lab-json"
+          ]
+        },
+        {
+          "module": "data-apps",
+          "moduleTitle": "Data-driven applications",
+          "moduleNo": 4,
+          "lessonNo": 3,
+          "slug": "forms",
+          "title": "Decode and validate form data",
+          "body": "Read a bounded body first, then decode the supported form encoding. Repeated names have indexed values; validate keys, values and multiplicity.",
+          "code": "S OK=$$BODY^MIO(.REQ,.RAW,.ERR,4096)\nI 'OK Q\nD DECODEFORM^MIOFNC(RAW,.FORM)",
+          "exercise": "In a direct disposable session decode a=1&a=2 and inspect FORM(\"a\",0).",
+          "question": "What is the repeated-key count for that input?",
+          "answer": "2; the decoder also keeps indexed values.",
+          "links": [
+            "/reference/miofnc-decodeform",
+            "/examples/rest"
+          ]
+        },
+        {
+          "module": "data-apps",
+          "moduleTitle": "Data-driven applications",
+          "moduleNo": 4,
+          "lessonNo": 4,
+          "slug": "crud",
+          "title": "Design a local CRUD service",
+          "body": "Separate validation, lookup, mutation and response. Bound IDs and record sizes, authorize every write and use explicit locking or transactions where needed.",
+          "code": "; Sketch from the upstream example:\nD POST^MIO(\"/api/items\",\"CREATE^EXREST\")\nD PUT^MIO(\"/api/items/:id\",\"UPDATE^EXREST\")",
+          "exercise": "Run the upstream REST example locally with a securely configured key. Create, retrieve and delete a fictional item.",
+          "question": "Why are writes absent from the hosted adaptation?",
+          "answer": "Public shared mutations would expose state and abuse risk; the public demo is read-only.",
+          "links": [
+            "/examples/rest",
+            "/docs/recipes"
+          ]
+        },
+        {
+          "module": "data-apps",
+          "moduleTitle": "Data-driven applications",
+          "moduleNo": 4,
+          "lessonNo": 5,
+          "slug": "pagination",
+          "title": "Paginate a synthetic collection",
+          "body": "Validate page inputs, count matches and limit rows before rendering. Keep filtering criteria and page state separate from user-controlled template text.",
+          "code": "S N=0,J=0\n; After matching a record:\nS N=N+1\nI N>3,N<7 S J=J+1",
+          "exercise": "Visit the contact demo, compare the first and second pages and filter Engineering.",
+          "question": "What happens when page 2 of the Engineering filter is requested?",
+          "answer": "The hosted adaptation rejects it because only three matching records exist.",
+          "links": [
+            "/examples/contacts",
+            "/examples/live/contacts"
+          ]
+        },
+        {
+          "module": "data-apps",
+          "moduleTitle": "Data-driven applications",
+          "moduleNo": 4,
+          "lessonNo": 6,
+          "slug": "redirects",
+          "title": "Redirect after a successful mutation",
+          "body": "Post/Redirect/Get avoids accidental resubmission on reload. Use an application-owned root-relative location and one response per handler.",
+          "code": "D REDIRECT^MIO(.DEV,.CONF,.CTX,\"/contacts\",303)\nQ",
+          "exercise": "Read the contact manager save handler and identify the redirect after success.",
+          "question": "Why avoid a visitor-supplied redirect destination?",
+          "answer": "It can create unsafe redirects; use fixed or validated application-owned paths.",
+          "links": [
+            "/reference/mio-redirect",
+            "/examples/contacts"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "realtime",
+      "title": "Real-time applications",
+      "lessons": [
+        {
+          "module": "realtime",
+          "moduleTitle": "Real-time applications",
+          "moduleNo": 5,
+          "lessonNo": 1,
+          "slug": "upgrade",
+          "title": "Understand the WebSocket upgrade",
+          "body": "A browser requests a protocol upgrade over HTTP; after acceptance, data travels in WebSocket frames. Authentication and origin policy must be considered before accepting a connection.",
+          "code": "D WS^MIO(\"/events\",\"MESSAGE^MYAPP\")",
+          "exercise": "Inspect the optional WebSocket lab and identify the opening handshake and fixed response.",
+          "question": "Is a WebSocket upgrade itself application authentication?",
+          "answer": "No. The application needs explicit authentication and authorization policies.",
+          "links": [
+            "/reference/mio-ws",
+            "/lab#lab-ws"
+          ]
+        },
+        {
+          "module": "realtime",
+          "moduleTitle": "Real-time applications",
+          "moduleNo": 5,
+          "lessonNo": 2,
+          "slug": "message",
+          "title": "Handle one message",
+          "body": "WebSocket handlers receive message payload and opcode through CTX. Accept a small allowlist of commands and never execute a payload as M code.",
+          "code": "I $G(CTX(\"payload\"))=\"ping\" D SENDTEXT^MIOWS(.DEV,\"pong\")",
+          "exercise": "Read the optional lab handler and identify the accepted command and opcode check.",
+          "question": "What should happen to unexpected commands?",
+          "answer": "Reject them without executing or reflecting arbitrary content.",
+          "links": [
+            "/reference/miows-sendtext",
+            "/lab#lab-ws"
+          ]
+        },
+        {
+          "module": "realtime",
+          "moduleTitle": "Real-time applications",
+          "moduleNo": 5,
+          "lessonNo": 3,
+          "slug": "persistent",
+          "title": "Choose connection lifetime",
+          "body": "Persistent handlers opt in to retaining the connection. A one-shot response is simpler; long-lived connections need bounded lifetimes and resource budgets.",
+          "code": "S META(\"wsPersistent\")=1\nD WS^MIO(\"/live\",\"MESSAGE^EXLIVE\",.META)",
+          "exercise": "Compare the local realtime example with the one-shot laboratory.",
+          "question": "Does persistent metadata provide reconnection or broadcast guarantees?",
+          "answer": "No. Those are application-level behaviors.",
+          "links": [
+            "/reference/mio-ws",
+            "/examples/realtime"
+          ]
+        },
+        {
+          "module": "realtime",
+          "moduleTitle": "Real-time applications",
+          "moduleNo": 5,
+          "lessonNo": 4,
+          "slug": "counter",
+          "title": "Coordinate shared state",
+          "body": "A global-backed counter illustrates shared state between connection jobs. Keep the root application-owned and bound state-changing commands.",
+          "code": "; Local isolated example only:\nS N=$INCREMENT(^MIOEX(\"LIVE\",\"count\"))",
+          "exercise": "Run the full realtime example in a private disposable database and compare two browser tabs.",
+          "question": "Does $INCREMENT automatically enforce user authorization?",
+          "answer": "No; authorize the action before updating state.",
+          "links": [
+            "/examples/realtime",
+            "/docs/architecture"
+          ]
+        },
+        {
+          "module": "realtime",
+          "moduleTitle": "Real-time applications",
+          "moduleNo": 5,
+          "lessonNo": 5,
+          "slug": "limits",
+          "title": "Bound frames and idle time",
+          "body": "Limit message and frame sizes and idle lifetime; proxy controls must also limit connections and enforce policy. These options affect the server instance.",
+          "code": "S CONF(\"websocket\",\"maxFrameBytes\")=1024\nS CONF(\"websocket\",\"maxMessageBytes\")=1024\nS CONF(\"websocket\",\"idleTimeoutSeconds\")=5",
+          "exercise": "Read the laboratory README and compare its opt-in limits with your intended local workload.",
+          "question": "Why keep the public lab WebSocket disabled by default?",
+          "answer": "The pinned origin check is at message time; pre-upgrade policy and resource limits need deployment configuration.",
+          "links": [
+            "/docs/deployment",
+            "/lab#lab-ws"
+          ]
+        },
+        {
+          "module": "realtime",
+          "moduleTitle": "Real-time applications",
+          "moduleNo": 5,
+          "lessonNo": 6,
+          "slug": "client",
+          "title": "Design a resilient client",
+          "body": "Track open, message, error and close events. Use a bounded timeout and explicit reconnection policy; avoid unbounded automatic retries.",
+          "code": "// Browser fragment, after opening a trusted socket:\nsocket.onmessage = function (e) { output.textContent = e.data; };\nsocket.onclose = function () { status.textContent = 'Closed'; };",
+          "exercise": "Inspect the lab's one-shot transcript, then plan what the client should display on timeout.",
+          "question": "Should receiving an arbitrary server string insert it as HTML?",
+          "answer": "No; use textContent unless the content has a separately trusted HTML contract.",
+          "links": [
+            "/examples/realtime",
+            "/lab#lab-ws"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "security",
+      "title": "Authentication and security",
+      "lessons": [
+        {
+          "module": "security",
+          "moduleTitle": "Authentication and security",
+          "moduleNo": 6,
+          "lessonNo": 1,
+          "slug": "trust",
+          "title": "Define trust boundaries",
+          "body": "Incoming path, query, header and body values are untrusted. Validate data before it crosses into storage, templates, handler references or authorization decisions.",
+          "code": "S ID=$$PARAM^MIO(.REQ,\"id\",\"\")\nI ID'?1.N D TEXT^MIO(.DEV,.CONF,.CTX,\"Invalid ID\",400) Q",
+          "exercise": "Trace a request from the route parameter to a hypothetical record lookup and list all validation steps.",
+          "question": "Does route matching make visitor input trusted?",
+          "answer": "No; validate at the boundary appropriate to its intended use.",
+          "links": [
+            "/docs/template-context",
+            "/reference/contracts"
+          ]
+        },
+        {
+          "module": "security",
+          "moduleTitle": "Authentication and security",
+          "moduleNo": 6,
+          "lessonNo": 2,
+          "slug": "api-keys",
+          "title": "Use API keys for service access",
+          "body": "The protected examples use API keys supplied through environment variables, not embedded in source. Use distinct strong secrets and avoid logging them.",
+          "code": "; Local example configuration:\nS CONF(\"auth\",\"mode\")=\"api_key\"\nS CONF(\"auth\",\"apiKey\",\"header\")=\"X-Api-Key\"",
+          "exercise": "Configure distinct random keys for the local protected example and test an unauthenticated request.",
+          "question": "Should a public frontend ship an admin API key?",
+          "answer": "No. Credentials must remain at the appropriate trusted boundary.",
+          "links": [
+            "/docs/mioauth-key-model",
+            "/examples/secure"
+          ]
+        },
+        {
+          "module": "security",
+          "moduleTitle": "Authentication and security",
+          "moduleNo": 6,
+          "lessonNo": 3,
+          "slug": "rbac",
+          "title": "Apply route authorization",
+          "body": "Route-mode authentication metadata identifies protected routes; role requirements distinguish authenticated viewers from administrators. Ownership still needs application checks.",
+          "code": "S META(\"authRequired\")=1,META(\"roles\")=\"admin\"\nD GET^MIO(\"/private/admin\",\"ADMIN^EXSECURE\",.META)",
+          "exercise": "Run the local secure example with viewer and admin keys and compare 403 versus 200.",
+          "question": "What does 403 mean in this example?",
+          "answer": "Authentication may have succeeded, but authorization denied the requested operation.",
+          "links": [
+            "/examples/secure",
+            "/docs/mioauth-key-model"
+          ]
+        },
+        {
+          "module": "security",
+          "moduleTitle": "Authentication and security",
+          "moduleNo": 6,
+          "lessonNo": 4,
+          "slug": "jwt",
+          "title": "Understand JWT verification",
+          "body": "JWT verification must establish signature validity and enforce configured claim constraints; decoding alone is not authentication. Use the documented key model, not homegrown crypto.",
+          "code": "; Inspect the configured auth mode and key policy:\nD BOOTCONF^MIO(.CONF)",
+          "exercise": "Read the JWT key model and identify issuer, audience, expiry and key-selection requirements applicable to your deployment.",
+          "question": "Does Base64 decoding establish trust in a token?",
+          "answer": "No. Verify signature and relevant claims under trusted configuration.",
+          "links": [
+            "/docs/mioauth-key-model",
+            "/docs/deployment"
+          ]
+        },
+        {
+          "module": "security",
+          "moduleTitle": "Authentication and security",
+          "moduleNo": 6,
+          "lessonNo": 5,
+          "slug": "origins",
+          "title": "Separate origin controls from identity",
+          "body": "CORS and Origin checks are browser-boundary controls, not credentials. Protect WebSocket upgrades at the reverse proxy where appropriate and authorize actions on the server.",
+          "code": "S ORIGIN=$$HEADER^MIO(.REQ,\"Origin\",\"\")\n; Compare with a trusted configured origin, not a request-selected value.",
+          "exercise": "Review the upstream contact example's local origin check and list what it cannot establish.",
+          "question": "Can a direct HTTP client forge Origin?",
+          "answer": "Yes; never rely on it as proof of identity.",
+          "links": [
+            "/examples/contacts",
+            "/docs/deployment"
+          ]
+        },
+        {
+          "module": "security",
+          "moduleTitle": "Authentication and security",
+          "moduleNo": 6,
+          "lessonNo": 6,
+          "slug": "template-safety",
+          "title": "Keep MIOTPL input trusted",
+          "body": "MIOTPL supports callable context and reference semantics. Do not send arbitrary visitor strings into the rendering context merely because output escaping exists.",
+          "code": "S CASE=$$QUERY^MIO(.REQ,\"case\",\"\")\nI CASE=\"intro\" S DATA(\"title\")=\"Introduction\"",
+          "exercise": "Compare the lab's allowlisted case mapping with unrestricted template input.",
+          "question": "Why is the public MIOTPL playground preset-only?",
+          "answer": "It avoids exposing callable template/context execution to visitors.",
+          "links": [
+            "/docs/template-context",
+            "/lab#lab-template"
+          ]
+        },
+        {
+          "module": "security",
+          "moduleTitle": "Authentication and security",
+          "moduleNo": 6,
+          "lessonNo": 7,
+          "slug": "resource-limits",
+          "title": "Set resource boundaries",
+          "body": "Bound bodies, output, rate, request lifetime and connection count. Test failure paths under private controlled conditions; no single limit prevents every form of overload.",
+          "code": "S OK=$$BODY^MIO(.REQ,.OUT,.ERR,4096)\nI 'OK D TEXT^MIO(.DEV,.CONF,.CTX,\"Invalid body\",400) Q",
+          "exercise": "Review the deployment guide and identify independent limits for HTTP and WebSocket workloads.",
+          "question": "Why bound a body before decoding it?",
+          "answer": "To avoid excessive allocation and processing before validation.",
+          "links": [
+            "/reference/mio-body",
+            "/docs/deployment"
+          ]
+        },
+        {
+          "module": "security",
+          "moduleTitle": "Authentication and security",
+          "moduleNo": 6,
+          "lessonNo": 8,
+          "slug": "error-disclosure",
+          "title": "Return safe errors",
+          "body": "Use generic external errors and retain appropriate internal diagnostics. Do not disclose secrets, raw stack traces, production data or entire request bodies in logs.",
+          "code": "D TEXT^MIO(.DEV,.CONF,.CTX,\"Invalid request\",400)\nQ",
+          "exercise": "Compare missing-resource and invalid-input cases in the HTTP lab.",
+          "question": "Should the response expose internal ERR details on a template failure?",
+          "answer": "No; return a generic external error and inspect appropriate internal diagnostics.",
+          "links": [
+            "/reference/mio-render",
+            "/lab#lab-http"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "internals",
+      "title": "Server internals",
+      "lessons": [
+        {
+          "module": "internals",
+          "moduleTitle": "Server internals",
+          "moduleNo": 7,
+          "lessonNo": 1,
+          "slug": "lifecycle",
+          "title": "Follow the request lifecycle",
+          "body": "A request crosses listener, parser, routing and middleware before an application handler writes a response. Keep the conceptual flow separate from an actual trace.",
+          "code": "; Trace a known handler from registration:\nD GET^MIO(\"/hello\",\"HELLO^MYAPP\")",
+          "exercise": "Step through the request lifecycle visualizer and match each phase to the architecture guide.",
+          "question": "Is the visualizer an actual network trace?",
+          "answer": "No. It is a conceptual walkthrough.",
+          "links": [
+            "/docs/architecture",
+            "/lab#lab-lifecycle"
+          ]
+        },
+        {
+          "module": "internals",
+          "moduleTitle": "Server internals",
+          "moduleNo": 7,
+          "lessonNo": 2,
+          "slug": "init",
+          "title": "Inspect initialization safely",
+          "body": "INITX initializes configuration and compiles routes without starting the listener. It changes server state; use only an isolated stopped database for tests.",
+          "code": "N CONF,ERR,OK\nS OK=$$INITX^MIO(.CONF,\"REG^MYAPP\",.ERR,9080)\nI 'OK ZWRITE ERR",
+          "exercise": "In a disposable stopped instance, inspect success and failure results for your own trusted registration hook.",
+          "question": "Does INITX leave route globals untouched?",
+          "answer": "No. It initializes and publishes server state.",
+          "links": [
+            "/reference/mio-initx",
+            "/docs/testing"
+          ]
+        },
+        {
+          "module": "internals",
+          "moduleTitle": "Server internals",
+          "moduleNo": 7,
+          "lessonNo": 3,
+          "slug": "trie",
+          "title": "Inspect compiled matching",
+          "body": "MATCH returns a handler, matched pattern and parameters from the compiled route table. Treat internal trie storage as implementation detail.",
+          "code": "S OK=$$MATCH^MIOROUTE(\"GET\",\"/lab/sample/users/42\",.P,.H,.R)",
+          "exercise": "Run the route laboratory and compare its outputs to the matcher contract.",
+          "question": "Does the returned handler prove access is authorized?",
+          "answer": "No; matching and authorization are separate stages.",
+          "links": [
+            "/reference/mioroute-match",
+            "/lab#lab-route"
+          ]
+        },
+        {
+          "module": "internals",
+          "moduleTitle": "Server internals",
+          "moduleNo": 7,
+          "lessonNo": 4,
+          "slug": "streaming",
+          "title": "Iterate request-owned chunks",
+          "body": "BODYOPEN initializes a cursor and BODYNEXT reads bounded chunks. Do not concatenate the entire body or retain server-owned storage beyond dispatch.",
+          "code": "D BODYOPEN^MIOHTTP(.REQ,.CUR)\nF  Q:'$$BODYNEXT^MIOHTTP(.REQ,.CUR,.CH)  D\n. ; Process CH independently.",
+          "exercise": "Sketch a consumer that counts bytes without building a full scalar; compare with BODYLEN metadata.",
+          "question": "Who frees request-owned body storage?",
+          "answer": "The server, after dispatch; the handler should not retain it.",
+          "links": [
+            "/reference/miohttp-bodynext",
+            "/docs/request"
+          ]
+        },
+        {
+          "module": "internals",
+          "moduleTitle": "Server internals",
+          "moduleNo": 7,
+          "lessonNo": 5,
+          "slug": "regression",
+          "title": "Read compatibility and regression contracts",
+          "body": "Distinguish public API guarantees from undocumented internals. Run the native and network test gates in a disposable environment; fixture success is not security certification.",
+          "code": "; In the dedicated stopped test database:\nD ^MIOTESTS",
+          "exercise": "Read the testing guide and identify the test gate relevant to WebSockets versus template rendering.",
+          "question": "Does a passing native suite prove every live network scenario works?",
+          "answer": "No. Network and browser behavior need their own checks.",
+          "links": [
+            "/docs/testing",
+            "/docs/api-stability"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "production",
+      "title": "Production deployment",
+      "lessons": [
+        {
+          "module": "production",
+          "moduleTitle": "Production deployment",
+          "moduleNo": 8,
+          "lessonNo": 1,
+          "slug": "proxy",
+          "title": "Put the listener behind TLS",
+          "body": "The native listener binds by port, not interface. Use a trusted TLS reverse proxy and firewall the native port. Configure forwarding and origin policies explicitly.",
+          "code": "; Foreground listener under a supervisor:\nD serve^MIO(9080,\"REG^MYAPP\")",
+          "exercise": "Write a private deployment diagram with browser, TLS proxy, listener and dedicated database.",
+          "question": "Is choosing port 9080 enough to restrict access to localhost?",
+          "answer": "No. Binding is port-only; enforce network access restrictions separately.",
+          "links": [
+            "/docs/deployment",
+            "/docs/architecture"
+          ]
+        },
+        {
+          "module": "production",
+          "moduleTitle": "Production deployment",
+          "moduleNo": 8,
+          "lessonNo": 2,
+          "slug": "static",
+          "title": "Serve only intended public files",
+          "body": "Mount a specific public directory. Do not expose routines, configuration, secrets or database files as static assets.",
+          "code": "S CONF(\"server\",\"static\",\"enabled\")=1\nS CONF(\"server\",\"static\",\"mount\")=\"/public\"\nS CONF(\"server\",\"static\",\"root\")=\"public\"",
+          "exercise": "Review the portal static mount and confirm that source routines are outside public.",
+          "question": "Where should private credentials be stored?",
+          "answer": "Outside the public directory and source repository, in a trusted secret/configuration boundary.",
+          "links": [
+            "/docs/deployment",
+            "/examples/starter"
+          ]
+        },
+        {
+          "module": "production",
+          "moduleTitle": "Production deployment",
+          "moduleNo": 8,
+          "lessonNo": 3,
+          "slug": "operations",
+          "title": "Observe without oversharing",
+          "body": "Health, readiness, metrics and logs support operations; diagnostics can reveal sensitive internals. Keep diagnostic endpoints restricted and avoid sensitive request values.",
+          "code": "; Inspect trusted configuration defaults before enabling diagnostics:\nD BOOTCONF^MIO(.CONF)",
+          "exercise": "Read the deployment guide and list which observability endpoints you will keep private.",
+          "question": "Should all diagnostics be enabled on the public internet?",
+          "answer": "No; expose only intended checks and restrict sensitive operational endpoints.",
+          "links": [
+            "/docs/deployment",
+            "/docs/architecture"
+          ]
+        },
+        {
+          "module": "production",
+          "moduleTitle": "Production deployment",
+          "moduleNo": 8,
+          "lessonNo": 4,
+          "slug": "release",
+          "title": "Pin, test and roll back releases",
+          "body": "Pin upstream dependencies and validate in an isolated staging instance. Preserve the known-good application revision and matching database backup before deployment.",
+          "code": "git checkout 89eddb3a664b3e3e8f6f957beb4a71d4b0511555\nbash scripts/ci/run-tests.sh all",
+          "exercise": "In the upstream repository, inspect the CI test instructions and write a rollback checklist before updating the pin.",
+          "question": "Why pin the server revision?",
+          "answer": "Reproducibility: documentation, application behavior and tests refer to a known source snapshot.",
+          "links": [
+            "/docs/testing",
+            "/docs/api-stability"
+          ]
+        },
+        {
+          "module": "production",
+          "moduleTitle": "Production deployment",
+          "moduleNo": 8,
+          "lessonNo": 5,
+          "slug": "capstone",
+          "title": "Ship a small read-only application",
+          "body": "Combine fixed route registration, validation, trusted SSR context and bounded JSON responses. Verify normal and negative paths before deployment; use a private staging environment.",
+          "code": "D GET^MIO(\"/\",\"HOME^MYAPP\")\nD GET^MIO(\"/status\",\"STATUS^MYAPP\")",
+          "exercise": "Download the starter, add a fictional read-only catalog, write route and response checks, and review the deployment boundary. Do not use real personal data.",
+          "question": "What must you verify before publishing?",
+          "answer": "Compilation, native and network tests, browser behavior, isolation, access controls and rollback readiness.",
+          "links": [
+            "/examples/starter",
+            "/reference/contracts"
+          ]
+        }
+      ]
+    }
+  ]
+}

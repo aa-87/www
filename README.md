@@ -1,6 +1,6 @@
 # MUMPS.IO — developer portal
 
-Milestone 0.5. A native MIOWS SSR website for intermediate and advanced M developers. Maintained by Ahmed Abdelrazek.
+Milestone 0.6. A native MIOWS SSR website for intermediate and advanced M developers. Maintained by Ahmed Abdelrazek.
 
 ## Run locally
 
@@ -27,7 +27,7 @@ With the server running: `bash scripts/smoke.sh`. With it stopped, in a disposab
 
 ## Architecture
 
-MIOWEB registers sixteen GET routes (plus optional laboratory WebSocket) via the trusted application hook. MIOTPL renders pages with shared head and footer partials. The static mount is /public, rooted in public. Search input is bounded and never inserted into template contexts; no visitor code execution, accounts, or third-party assets. Theme preference is local to the browser. The guide serves 16 local SSR documentation pages from the pinned upstream source. Original Markdown and MIT license are preserved in content/upstream. Generated templates encode literal Mustache braces as HTML entities; native search uses a bounded case-insensitive phrase scan of a generated M catalog. No external search service or runtime is needed. The documentation is a curated snapshot; update the Markdown, templates and catalog together when changing the upstream pin.
+MIOWEB registers eighteen GET routes (plus optional laboratory WebSocket) via the trusted application hook. MIOTPL renders pages with shared head and footer partials. The static mount is /public, rooted in public. Search input is bounded and never inserted into template contexts; no visitor code execution, accounts, or third-party assets. Theme preference is local to the browser. The guide serves 16 local SSR documentation pages from the pinned upstream source. Original Markdown and MIT license are preserved in content/upstream. Generated templates encode literal Mustache braces as HTML entities; native search uses a bounded case-insensitive phrase scan of a generated M catalog. No external search service or runtime is needed. The documentation is a curated snapshot; update the Markdown, templates and catalog together when changing the upstream pin.
 
 For deployment, use a dedicated unprivileged account/database, firewall the native port and terminate TLS at a trusted reverse proxy. Review [upstream deployment guidance](https://github.com/aa-87/MIOWS/blob/main/docs/DEPLOYMENT.md). This foundation is not a production security audit.
 
@@ -57,6 +57,16 @@ Visit /examples for six upstream walkthroughs, a starter and two related project
 
 Native and HTTP regression tests cover all walkthroughs, fixed data, invalid inputs, route matching, static archive byte equality and optional unzip integrity. The two related project pages link to inspected pinned source, not hosted applications. The MIOOS project has separate server history; no shared runtime compatibility is implied.
 
+## MIOWS Developer Academy (0.6)
+
+Open /academy for 50 lessons across eight modules: foundations (5), HTTP and routing (7), SSR (8), data applications (6), real-time (6), authentication and security (8), internals (5), production deployment (5). The material targets existing M developers. Each lesson includes a focused explanation, annotated code fragment, practical exercise, self-check with revealed explanation, two companion links and previous/next navigation.
+
+All lesson content is native MIOTPL SSR with fixed slugs resolved by MIOWEBE. No visitor input is passed to the lesson context or used to select arbitrary files. content/academy.json preserves the curriculum metadata. Keep it, the fixed M catalog, static lesson templates, client manifest and tests synchronized when editing the curriculum. The source examples are illustrative, not certified standalone programs.
+
+Optional JavaScript records completion in localStorage (key mio-academy-progress-v1), with an explicit reset, module counts, next incomplete lesson and cross-tab refresh. No account, telemetry, server-side progress, certification, or arbitrary code execution. All lessons, exercises and answer explanations remain accessible without JavaScript. Storage failures fall back to page-local progress; switching browsers or clearing site data loses progress.
+
+The native suite renders every lesson and verifies the catalog and routes. HTTP smoke tests visit all 50 lessons and check index, section markers and the 404 case. Manually check completion/undo, refresh, reset, cross-tab behavior, unavailable storage, keyboard navigation and mobile layout.
+
 ## Next milestone
 
-0.6: structured intermediate and advanced developer academy.
+0.7: engineering center, test and compatibility reporting, deployment resources and reproducible benchmarks.

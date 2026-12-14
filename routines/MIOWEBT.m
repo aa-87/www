@@ -14,6 +14,7 @@ MIOWEBT ; Run only in a disposable inactive database
  DO APIT(.CONF)
  DO LABT^MIOWEBLT(.CONF)
  DO SHOWT^MIOWEBXT(.CONF)
+ DO ACADT^MIOWEBET(.CONF)
  WRITE "MIOWEBT complete",!
  QUIT
 DOCST
@@ -36,7 +37,7 @@ APIT(CONF)
  . SET N=N+1,SLUG=A(I,"slug")
  . DO EQ^MIOTASSERT($$LOOK^MIOWEBA(SLUG,.A),I,"lookup "_SLUG)
  . KILL OUT,ERR,DATA
- . SET DATA("title")=A(I,"name"),DATA("version")="0.5"
+ . SET DATA("title")=A(I,"name"),DATA("version")="0.6"
  . DO RENDER^MIOTPL("ref-"_SLUG,.CONF,.DATA,.OUT,.ERR)
  . DO EQ^MIOTASSERT($DATA(ERR),0,"render "_SLUG)
  . DO EQ^MIOTASSERT(($GET(OUT)["id=""signature"""),1,"signature "_SLUG)

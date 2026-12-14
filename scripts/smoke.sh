@@ -102,4 +102,23 @@ done
 curl -fsS --max-time 10 "$base/public/downloads/miows-starter.zip" > "$tmp/starter.zip"
 cmp "$tmp/starter.zip" public/downloads/miows-starter.zip
 if command -v unzip >/dev/null 2>&1; then unzip -tq "$tmp/starter.zip"; fi
+grep -Fq 'id="developer-academy"' "$tmp/home"
+curl -fsS --max-time 10 "$base/academy" > "$tmp/academy"
+test "$(grep -o 'data-lesson-link=' "$tmp/academy" | wc -l)" -eq 50
+for module in foundations http-routing ssr data-apps realtime security internals production; do
+  grep -Fq "id=\"module-$module\"" "$tmp/academy"
+done
+for slug in install startup configuration registration handler methods parameters precedence query headers body responses render interpolation escaping sections lists partials inheritance cache tree json forms crud pagination redirects upgrade message persistent counter limits client trust api-keys rbac jwt origins template-safety resource-limits error-disclosure lifecycle init trie streaming regression proxy static operations release capstone; do
+  curl -fsS --max-time 10 "$base/academy/$slug" > "$tmp/lesson"
+  grep -Fq "data-lesson=\"$slug\"" "$tmp/lesson"
+  grep -Fq 'id="code"' "$tmp/lesson"
+  grep -Fq 'id="exercise"' "$tmp/lesson"
+  grep -Fq 'id="knowledge-check"' "$tmp/lesson"
+  grep -Fq 'id="academy-complete"' "$tmp/lesson"
+done
+curl -fsS --max-time 10 "$base/public/academy.js" > "$tmp/academy-js"
+test -s "$tmp/academy-js"
+status=$(curl -sS --max-time 10 -o "$tmp/body" -w '%{http_code}' "$base/academy/not-a-lesson")
+test "$status" = 404
+grep -Fxq 'Lesson not found' "$tmp/body"
 echo 'Portal HTTP smoke checks passed'
