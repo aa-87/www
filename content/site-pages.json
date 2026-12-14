@@ -1,0 +1,522 @@
+{
+  "origin": "https://mumps.io",
+  "version": "1.0",
+  "pages": [
+    {
+      "template": "home",
+      "path": "/"
+    },
+    {
+      "template": "start",
+      "path": "/start"
+    },
+    {
+      "template": "guide",
+      "path": "/guide"
+    },
+    {
+      "template": "examples",
+      "path": "/examples"
+    },
+    {
+      "template": "about",
+      "path": "/about"
+    },
+    {
+      "template": "lab",
+      "path": "/lab"
+    },
+    {
+      "template": "reference",
+      "path": "/reference"
+    },
+    {
+      "template": "academy",
+      "path": "/academy"
+    },
+    {
+      "template": "engineering",
+      "path": "/engineering"
+    },
+    {
+      "template": "privacy",
+      "path": "/privacy"
+    },
+    {
+      "template": "doc-getting-started",
+      "path": "/docs/getting-started"
+    },
+    {
+      "template": "doc-api",
+      "path": "/docs/api"
+    },
+    {
+      "template": "doc-routing",
+      "path": "/docs/routing"
+    },
+    {
+      "template": "doc-request",
+      "path": "/docs/request"
+    },
+    {
+      "template": "doc-response",
+      "path": "/docs/response"
+    },
+    {
+      "template": "doc-miotpl",
+      "path": "/docs/miotpl"
+    },
+    {
+      "template": "doc-template-context",
+      "path": "/docs/template-context"
+    },
+    {
+      "template": "doc-architecture",
+      "path": "/docs/architecture"
+    },
+    {
+      "template": "doc-compatibility",
+      "path": "/docs/compatibility"
+    },
+    {
+      "template": "doc-testing",
+      "path": "/docs/testing"
+    },
+    {
+      "template": "doc-deployment",
+      "path": "/docs/deployment"
+    },
+    {
+      "template": "doc-api-stability",
+      "path": "/docs/api-stability"
+    },
+    {
+      "template": "doc-recipes",
+      "path": "/docs/recipes"
+    },
+    {
+      "template": "doc-llm-guide",
+      "path": "/docs/llm-guide"
+    },
+    {
+      "template": "doc-prompts",
+      "path": "/docs/prompts"
+    },
+    {
+      "template": "doc-mioauth-key-model",
+      "path": "/docs/mioauth-key-model"
+    },
+    {
+      "template": "ref-mio-entry",
+      "path": "/reference/mio-entry"
+    },
+    {
+      "template": "ref-mio-start",
+      "path": "/reference/mio-start"
+    },
+    {
+      "template": "ref-mio-serve",
+      "path": "/reference/mio-serve"
+    },
+    {
+      "template": "ref-mio-stop",
+      "path": "/reference/mio-stop"
+    },
+    {
+      "template": "ref-mio-bootconf",
+      "path": "/reference/mio-bootconf"
+    },
+    {
+      "template": "ref-mio-initx",
+      "path": "/reference/mio-initx"
+    },
+    {
+      "template": "ref-mio-get",
+      "path": "/reference/mio-get"
+    },
+    {
+      "template": "ref-mio-post",
+      "path": "/reference/mio-post"
+    },
+    {
+      "template": "ref-mio-put",
+      "path": "/reference/mio-put"
+    },
+    {
+      "template": "ref-mio-patch",
+      "path": "/reference/mio-patch"
+    },
+    {
+      "template": "ref-mio-delete",
+      "path": "/reference/mio-delete"
+    },
+    {
+      "template": "ref-mio-head",
+      "path": "/reference/mio-head"
+    },
+    {
+      "template": "ref-mio-ws",
+      "path": "/reference/mio-ws"
+    },
+    {
+      "template": "ref-mio-route",
+      "path": "/reference/mio-route"
+    },
+    {
+      "template": "ref-mio-param",
+      "path": "/reference/mio-param"
+    },
+    {
+      "template": "ref-mio-query",
+      "path": "/reference/mio-query"
+    },
+    {
+      "template": "ref-mio-header",
+      "path": "/reference/mio-header"
+    },
+    {
+      "template": "ref-mio-body",
+      "path": "/reference/mio-body"
+    },
+    {
+      "template": "ref-mio-text",
+      "path": "/reference/mio-text"
+    },
+    {
+      "template": "ref-mio-html",
+      "path": "/reference/mio-html"
+    },
+    {
+      "template": "ref-mio-json",
+      "path": "/reference/mio-json"
+    },
+    {
+      "template": "ref-mio-redirect",
+      "path": "/reference/mio-redirect"
+    },
+    {
+      "template": "ref-mio-render",
+      "path": "/reference/mio-render"
+    },
+    {
+      "template": "ref-miotpl-render",
+      "path": "/reference/miotpl-render"
+    },
+    {
+      "template": "ref-miotpl-renderany",
+      "path": "/reference/miotpl-renderany"
+    },
+    {
+      "template": "ref-miotpl-renderpage",
+      "path": "/reference/miotpl-renderpage"
+    },
+    {
+      "template": "ref-miotpl-renderlayout",
+      "path": "/reference/miotpl-renderlayout"
+    },
+    {
+      "template": "ref-miotpl-start",
+      "path": "/reference/miotpl-start"
+    },
+    {
+      "template": "ref-miotpl-precompile",
+      "path": "/reference/miotpl-precompile"
+    },
+    {
+      "template": "ref-miohttp-bodyopen",
+      "path": "/reference/miohttp-bodyopen"
+    },
+    {
+      "template": "ref-miohttp-bodynext",
+      "path": "/reference/miohttp-bodynext"
+    },
+    {
+      "template": "ref-miohttp-bodylen",
+      "path": "/reference/miohttp-bodylen"
+    },
+    {
+      "template": "ref-mioroute-match",
+      "path": "/reference/mioroute-match"
+    },
+    {
+      "template": "ref-miofnc-decodeform",
+      "path": "/reference/miofnc-decodeform"
+    },
+    {
+      "template": "ref-miows-sendtext",
+      "path": "/reference/miows-sendtext"
+    },
+    {
+      "template": "ref-contracts",
+      "path": "/reference/contracts"
+    },
+    {
+      "template": "ex-hello",
+      "path": "/examples/hello"
+    },
+    {
+      "template": "ex-rest",
+      "path": "/examples/rest"
+    },
+    {
+      "template": "ex-blog",
+      "path": "/examples/blog"
+    },
+    {
+      "template": "ex-contacts",
+      "path": "/examples/contacts"
+    },
+    {
+      "template": "ex-realtime",
+      "path": "/examples/realtime"
+    },
+    {
+      "template": "ex-secure",
+      "path": "/examples/secure"
+    },
+    {
+      "template": "ex-starter",
+      "path": "/examples/starter"
+    },
+    {
+      "template": "ex-mioos",
+      "path": "/examples/mioos"
+    },
+    {
+      "template": "ex-pocket-transfer",
+      "path": "/examples/pocket-transfer"
+    },
+    {
+      "template": "ac-install",
+      "path": "/academy/install"
+    },
+    {
+      "template": "ac-startup",
+      "path": "/academy/startup"
+    },
+    {
+      "template": "ac-configuration",
+      "path": "/academy/configuration"
+    },
+    {
+      "template": "ac-registration",
+      "path": "/academy/registration"
+    },
+    {
+      "template": "ac-handler",
+      "path": "/academy/handler"
+    },
+    {
+      "template": "ac-methods",
+      "path": "/academy/methods"
+    },
+    {
+      "template": "ac-parameters",
+      "path": "/academy/parameters"
+    },
+    {
+      "template": "ac-precedence",
+      "path": "/academy/precedence"
+    },
+    {
+      "template": "ac-query",
+      "path": "/academy/query"
+    },
+    {
+      "template": "ac-headers",
+      "path": "/academy/headers"
+    },
+    {
+      "template": "ac-body",
+      "path": "/academy/body"
+    },
+    {
+      "template": "ac-responses",
+      "path": "/academy/responses"
+    },
+    {
+      "template": "ac-render",
+      "path": "/academy/render"
+    },
+    {
+      "template": "ac-interpolation",
+      "path": "/academy/interpolation"
+    },
+    {
+      "template": "ac-escaping",
+      "path": "/academy/escaping"
+    },
+    {
+      "template": "ac-sections",
+      "path": "/academy/sections"
+    },
+    {
+      "template": "ac-lists",
+      "path": "/academy/lists"
+    },
+    {
+      "template": "ac-partials",
+      "path": "/academy/partials"
+    },
+    {
+      "template": "ac-inheritance",
+      "path": "/academy/inheritance"
+    },
+    {
+      "template": "ac-cache",
+      "path": "/academy/cache"
+    },
+    {
+      "template": "ac-tree",
+      "path": "/academy/tree"
+    },
+    {
+      "template": "ac-json",
+      "path": "/academy/json"
+    },
+    {
+      "template": "ac-forms",
+      "path": "/academy/forms"
+    },
+    {
+      "template": "ac-crud",
+      "path": "/academy/crud"
+    },
+    {
+      "template": "ac-pagination",
+      "path": "/academy/pagination"
+    },
+    {
+      "template": "ac-redirects",
+      "path": "/academy/redirects"
+    },
+    {
+      "template": "ac-upgrade",
+      "path": "/academy/upgrade"
+    },
+    {
+      "template": "ac-message",
+      "path": "/academy/message"
+    },
+    {
+      "template": "ac-persistent",
+      "path": "/academy/persistent"
+    },
+    {
+      "template": "ac-counter",
+      "path": "/academy/counter"
+    },
+    {
+      "template": "ac-limits",
+      "path": "/academy/limits"
+    },
+    {
+      "template": "ac-client",
+      "path": "/academy/client"
+    },
+    {
+      "template": "ac-trust",
+      "path": "/academy/trust"
+    },
+    {
+      "template": "ac-api-keys",
+      "path": "/academy/api-keys"
+    },
+    {
+      "template": "ac-rbac",
+      "path": "/academy/rbac"
+    },
+    {
+      "template": "ac-jwt",
+      "path": "/academy/jwt"
+    },
+    {
+      "template": "ac-origins",
+      "path": "/academy/origins"
+    },
+    {
+      "template": "ac-template-safety",
+      "path": "/academy/template-safety"
+    },
+    {
+      "template": "ac-resource-limits",
+      "path": "/academy/resource-limits"
+    },
+    {
+      "template": "ac-error-disclosure",
+      "path": "/academy/error-disclosure"
+    },
+    {
+      "template": "ac-lifecycle",
+      "path": "/academy/lifecycle"
+    },
+    {
+      "template": "ac-init",
+      "path": "/academy/init"
+    },
+    {
+      "template": "ac-trie",
+      "path": "/academy/trie"
+    },
+    {
+      "template": "ac-streaming",
+      "path": "/academy/streaming"
+    },
+    {
+      "template": "ac-regression",
+      "path": "/academy/regression"
+    },
+    {
+      "template": "ac-proxy",
+      "path": "/academy/proxy"
+    },
+    {
+      "template": "ac-static",
+      "path": "/academy/static"
+    },
+    {
+      "template": "ac-operations",
+      "path": "/academy/operations"
+    },
+    {
+      "template": "ac-release",
+      "path": "/academy/release"
+    },
+    {
+      "template": "ac-capstone",
+      "path": "/academy/capstone"
+    },
+    {
+      "template": "eng-tests",
+      "path": "/engineering/tests"
+    },
+    {
+      "template": "eng-compatibility",
+      "path": "/engineering/compatibility"
+    },
+    {
+      "template": "eng-performance",
+      "path": "/engineering/performance"
+    },
+    {
+      "template": "eng-security",
+      "path": "/engineering/security"
+    },
+    {
+      "template": "eng-architecture",
+      "path": "/engineering/architecture"
+    },
+    {
+      "template": "eng-releases",
+      "path": "/engineering/releases"
+    },
+    {
+      "template": "eng-llm",
+      "path": "/engineering/llm"
+    },
+    {
+      "template": "eng-readiness",
+      "path": "/engineering/readiness"
+    }
+  ]
+}

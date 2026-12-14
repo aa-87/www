@@ -11,7 +11,7 @@
       return root.getAttribute('data-theme') === 'dark' ||
         (!root.hasAttribute('data-theme') && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
     }
-    function label() { button.textContent = dark() ? 'Light mode' : 'Dark mode'; }
+    function label() { var night = dark(); button.textContent = night ? 'Light mode' : 'Dark mode'; button.setAttribute('aria-label', night ? 'Switch to light mode' : 'Switch to dark mode'); }
     label();
     button.addEventListener('click', function () {
       var next = dark() ? 'light' : 'dark';

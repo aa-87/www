@@ -53,3 +53,16 @@
 .engineering-quick li a:hover strong{text-decoration:underline}
 @media(max-width:720px){.mast nav{gap:10px 12px}.mast nav .nav-reference,.mast nav .nav-engineering{padding:8px 10px}}
 @media(max-width:420px){.mast nav .nav-reference,.mast nav .nav-engineering{flex:1 1 calc(50% - 12px);text-align:center;padding:8px 5px}.engineering-feature .eng-facts{gap:5px}.engineering-feature .eng-facts div{padding:9px 6px}.engineering-feature .eng-facts strong{font-size:21px}}
+
+/* Launch accessibility and narrow-screen layout */
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.mast nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}
+.mast nav a{min-height:32px;display:inline-flex;align-items:center}
+.mast nav .nav-reference,.mast nav .nav-engineering{justify-content:center}
+#main:focus{outline:none}
+.hero>div,.split>div{min-width:0}
+.docbody h1,.showcase-detail h1{overflow-wrap:anywhere}
+.docbody h2,.docbody h3,[id]{scroll-margin-top:12px}
+@media(max-width:420px){.mast nav a{min-height:44px}.hero .actions a{flex:1 1 100%;text-align:center}.docsearch div{flex-wrap:wrap}.docsearch input{width:100%;flex:1 1 100%}.docsearch button{min-height:44px}.eng-facts strong{font-size:21px}.eng-facts span{overflow-wrap:anywhere}.foot{gap:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:0.01ms!important;transition-duration:0.01ms!important}}

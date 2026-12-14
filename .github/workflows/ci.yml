@@ -1,0 +1,30 @@
+name: Portal release verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portal:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install YottaDB
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y curl ca-certificates file libicu-dev libncurses5-dev libreadline-dev libssl-dev libjansson-dev libconfig-dev libelf-dev tcsh unzip
+          curl --fail --show-error --location https://download.yottadb.com/ydbinstall.sh -o "$RUNNER_TEMP/ydbinstall.sh"
+          sudo bash "$RUNNER_TEMP/ydbinstall.sh" --utf8 default --installdir /opt/yottadb/ci --verbose r2.02
+          test -f /opt/yottadb/ci/ydb_env_set
+          echo "YDB_ENV_SET=/opt/yottadb/ci/ydb_env_set" >> "$GITHUB_ENV"
+      - name: Compile and verify portal
+        run: bash scripts/ci.sh
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portal-verification
+          path: test-results/*.log
+          if-no-files-found: warn

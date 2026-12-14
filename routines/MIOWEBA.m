@@ -268,12 +268,14 @@ FIND(Q,A,R)
 INDEX(DEV,CONF,REQ,CTX)
  NEW A,Q,DATA,R,ERR
  SET Q=$$QUERY^MIO(.REQ,"q","")
- SET DATA("title")="API reference",DATA("description")="MIOWS entry point reference",DATA("version")="0.7"
+ SET DATA("title")="API reference",DATA("description")="MIOWS entry point reference",DATA("version")="1.0"
  SET DATA("message")="Search terms must be at most 80 bytes."
  IF $ZLENGTH(Q)<81 DO
  . DO CAT(.A),FIND(Q,.A,.R)
  . SET DATA("message")="No matching entry points."
  . IF $DATA(R) MERGE DATA("results")=R SET DATA("message")=$SELECT(Q="":"All entry points",1:"Matching entry points")
+ DO META^MIOWEBR("reference",.DATA)
+ IF Q'="" SET DATA("noindex")=1
  DO RENDER^MIO(.DEV,.CONF,.CTX,"reference",.DATA,.ERR)
  QUIT
 DETAIL(DEV,CONF,REQ,CTX)

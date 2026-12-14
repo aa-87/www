@@ -1,0 +1,19 @@
+# MUMPS.IO
+
+> Developer portal for MIOWS, the native HTTP/1.1 and WebSocket server for YottaDB M developers.
+
+Website version: 1.0. Upstream source pin: 89eddb3a664b3e3e8f6f957beb4a71d4b0511555.
+Audience: intermediate and advanced M developers.
+
+## Core resources
+- [Getting started](https://mumps.io/start): installation and first application.
+- [Documentation](https://mumps.io/guide): 16 pinned technical guides.
+- [API reference](https://mumps.io/reference): 35 entries and shared array contracts.
+- [Academy](https://mumps.io/academy): 50 lessons across eight modules.
+- [Laboratory](https://mumps.io/lab): bounded native demonstrations.
+- [Applications](https://mumps.io/examples): examples and downloadable starter.
+- [Engineering](https://mumps.io/engineering): dated CI evidence, compatibility and deployment guidance.
+- [Expanded context](https://mumps.io/llms-full.txt): indexed portal resources.
+- [Pinned upstream LLM bundle](https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/llms-full.txt): authoritative source context.
+
+Use trusted handler references, template names and context; validate visitor data. Do not run tests on production databases. No independent security certification or measured public benchmark is claimed. Verify actual runtime behavior.

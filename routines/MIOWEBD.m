@@ -212,11 +212,12 @@ FIND(Q,A,RESULT)
 SEARCH(DEV,CONF,REQ,CTX)
  NEW A,Q,DATA,ERR,RESULT
  SET Q=$$QUERY^MIO(.REQ,"q","")
- SET DATA("title")="Search documentation",DATA("description")="Search the MIOWS documentation",DATA("version")="0.7"
+ SET DATA("title")="Search documentation",DATA("description")="Search the MIOWS documentation",DATA("version")="1.0"
  SET DATA("message")="Enter a search term of 1 to 80 bytes."
  IF ($ZLENGTH(Q)>0)&($ZLENGTH(Q)<81) DO
  . DO CAT(.A),FIND(Q,.A,.RESULT)
  . SET DATA("message")="No matching documents."
  . IF $DATA(RESULT) MERGE DATA("results")=RESULT SET DATA("message")="Matching documents"
+ DO META^MIOWEBR("search",.DATA)
  DO RENDER^MIO(.DEV,.CONF,.CTX,"search",.DATA,.ERR)
  QUIT

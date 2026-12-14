@@ -3,6 +3,8 @@ set -euo pipefail
 base="${1:-http://127.0.0.1:9080}"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
+# Pace sequential integration checks under the default listener rate limit.
+curl() { sleep 0.08; command curl "$@"; }
 for route in / /start /guide /examples /about /docs/getting-started /docs/api /docs/routing /docs/request /docs/response /docs/miotpl /docs/template-context /docs/architecture /docs/compatibility /docs/testing /docs/deployment /docs/api-stability /docs/recipes /docs/llm-guide /docs/prompts /docs/mioauth-key-model; do
   curl --fail --silent --show-error --max-time 10 "$base$route" > "$tmp/page"
   grep -Fq 'MUMPS.IO' "$tmp/page"
@@ -152,4 +154,13 @@ test -s "$tmp/eng-js"
 status=$(curl -sS --max-time 10 -o "$tmp/body" -w '%{http_code}' "$base/engineering/unknown")
 test "$status" = 404
 grep -Fxq 'Engineering page not found' "$tmp/body"
+grep -Fq 'rel="canonical" href="https://mumps.io/"' "$tmp/home"
+grep -Fq 'property="og:title"' "$tmp/home"
+grep -Fq 'Developer portal / 1.0' "$tmp/home"
+curl -fsS --max-time 10 "$base/sitemap.xml" > "$tmp/sitemap"
+test "$(grep -o '<loc>' "$tmp/sitemap" | wc -l)" -eq 129
+curl -fsS --max-time 10 "$base/robots.txt" | grep -F 'Sitemap: https://mumps.io/sitemap.xml' >/dev/null
+curl -fsS --max-time 10 "$base/llms.txt" | grep -F 'Website version: 1.0' >/dev/null
+curl -fsS --max-time 10 "$base/llms-full.txt" | grep -F '/academy/capstone' >/dev/null
+curl -fsS --max-time 10 "$base/privacy" | grep -F 'Privacy and local preferences' >/dev/null
 echo 'Portal HTTP smoke checks passed'

@@ -4,3 +4,5 @@
 *.mjl
 tmp/
 vendor/
+test-results/
+__pycache__/
