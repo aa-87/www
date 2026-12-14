@@ -45,7 +45,7 @@ BLOG(POST,DATA)
  SET A(1,"body")="A route selects an M entry point. The handler prepares data and the response helper sends the result."
  SET A(2,"id")=2,A(2,"title")="Templates and business logic",A(2,"summary")="Separate presentation from data with Mustache."
  SET A(2,"body")="A trusted context array supplies values to MIOTPL. HTML templates describe presentation while M owns business logic."
- SET DATA("title")="Native SSR blog",DATA("description")="Synthetic MIOWS blog",DATA("version")="0.6"
+ SET DATA("title")="Native SSR blog",DATA("description")="Synthetic MIOWS blog",DATA("version")="0.7"
  IF POST="" MERGE DATA("posts")=A QUIT 1
  IF POST'="1",POST'="2" QUIT 0
  MERGE DATA("article")=A(POST)
@@ -58,7 +58,7 @@ CONTACTS(TEAM,PG,DATA)
  IF PG'="1",PG'="2" QUIT 0
  SET A(1)="Alex Rowan|engineering|Developer",A(2)="Sam Vale|operations|Coordinator",A(3)="Riley Finch|engineering|Tester"
  SET A(4)="Taylor Ash|operations|Analyst",A(5)="Morgan Reed|engineering|Maintainer",A(6)="Jordan Lake|operations|Operator"
- SET DATA("title")="Synthetic contacts",DATA("description")="Read-only M array example",DATA("version")="0.6"
+ SET DATA("title")="Synthetic contacts",DATA("description")="Read-only M array example",DATA("version")="0.7"
  SET DATA("teamKey")=$SELECT(TEAM="engineering":"engineering",TEAM="operations":"operations",1:"all")
  SET DATA("teamLabel")=$SELECT(TEAM="engineering":"Engineering",TEAM="operations":"Operations",1:"All")
  SET DATA("page")=+PG,N=0,J=0

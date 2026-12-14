@@ -24,6 +24,7 @@ REG(CONF)
  DO REG^MIOWEBL(.CONF)
  DO REG^MIOWEBX(.CONF)
  DO REG^MIOWEBE(.CONF)
+ DO REG^MIOWEBG(.CONF)
  QUIT
 HOME(DEV,CONF,REQ,CTX)
  DO PAGE(.DEV,.CONF,.CTX,"home","Modern web development. Native MUMPS.","Build web applications directly in M.")
@@ -43,6 +44,6 @@ ABOUT(DEV,CONF,REQ,CTX)
 PAGE(DEV,CONF,CTX,NAME,TITLE,DESC)
  NEW DATA,ERR
  SET DATA("title")=TITLE,DATA("description")=DESC
- SET DATA("version")="0.6"
+ SET DATA("version")="0.7"
  DO RENDER^MIO(.DEV,.CONF,.CTX,NAME,.DATA,.ERR)
  QUIT

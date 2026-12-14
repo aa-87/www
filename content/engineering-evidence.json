@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "inspected": "2026-12-14",
+  "upstream": "89eddb3a664b3e3e8f6f957beb4a71d4b0511555",
+  "run": {
+    "id": 46293890534,
+    "conclusion": "success",
+    "completed": "2026-11-29T18:14:00Z",
+    "url": "https://github.com/aa-87/MIOWS/actions/runs/46293890534",
+    "jobs": [
+      {
+        "id": "compile",
+        "title": "Compilation",
+        "scope": "All server, starter and example routines",
+        "job": 141443385911,
+        "conclusion": "success",
+        "url": "https://github.com/aa-87/MIOWS/actions/runs/46293890534/job/141443385911"
+      },
+      {
+        "id": "api",
+        "title": "Public API",
+        "scope": "MIOAPIT and starter registration",
+        "job": 141443385859,
+        "conclusion": "success",
+        "url": "https://github.com/aa-87/MIOWS/actions/runs/46293890534/job/141443385859"
+      },
+      {
+        "id": "core",
+        "title": "Native regression",
+        "scope": "29 aggregate suites",
+        "job": 141443385901,
+        "conclusion": "success",
+        "url": "https://github.com/aa-87/MIOWS/actions/runs/46293890534/job/141443385901"
+      },
+      {
+        "id": "template",
+        "title": "Template fixtures",
+        "scope": "Exact counts for eight groups",
+        "job": 141443385861,
+        "conclusion": "success",
+        "url": "https://github.com/aa-87/MIOWS/actions/runs/46293890534/job/141443385861"
+      },
+      {
+        "id": "network",
+        "title": "Network smoke",
+        "scope": "HTTP and WebSocket socket-level checks",
+        "job": 141443385892,
+        "conclusion": "success",
+        "url": "https://github.com/aa-87/MIOWS/actions/runs/46293890534/job/141443385892"
+      },
+      {
+        "id": "examples",
+        "title": "Example applications",
+        "scope": "Six independent educational suites",
+        "job": 141443385556,
+        "conclusion": "success",
+        "url": "https://github.com/aa-87/MIOWS/actions/runs/46293890534/job/141443385556"
+      },
+      {
+        "id": "documentation",
+        "title": "Documentation",
+        "scope": "LLM bundle and signature consistency",
+        "job": 141443385749,
+        "conclusion": "success",
+        "url": "https://github.com/aa-87/MIOWS/actions/runs/46293890534/job/141443385749"
+      }
+    ]
+  },
+  "workflow": {
+    "os": "ubuntu-22.04",
+    "runtime": "YottaDB r2.02",
+    "utf8Install": true
+  },
+  "nativeSuites": [
+    "MIOCONFVT",
+    "MIODRAINT",
+    "MIOETAGT",
+    "MIOROUTET",
+    "MIOMWT",
+    "MIOMWSTDT",
+    "MIOTPLT",
+    "MIOHTTPMPUTT",
+    "MIOHTTPTX",
+    "MIOHTTPT",
+    "MIODKAT",
+    "MIOHTTP1CTT",
+    "MIOSECHT",
+    "MIOSTATICT",
+    "MIOHTTPRESPT",
+    "MIOSTATICZTT",
+    "MIOHTTPHDT",
+    "MIOHEALTHT",
+    "MIORATET",
+    "MIOLOGT",
+    "MIOMETT",
+    "MIOSHA1T",
+    "MIOSHA256T",
+    "MIOAUTHZT",
+    "MIOPACKT",
+    "MIOPERFT",
+    "MIOHTTPP1T",
+    "MIOSTARTT",
+    "MIOAPIT"
+  ],
+  "fixtures": [
+    {
+      "group": "Comments",
+      "count": 12
+    },
+    {
+      "group": "Delimiters",
+      "count": 14
+    },
+    {
+      "group": "Interpolation",
+      "count": 42
+    },
+    {
+      "group": "Inverted sections",
+      "count": 22
+    },
+    {
+      "group": "Partials",
+      "count": 12
+    },
+    {
+      "group": "Sections",
+      "count": 34
+    },
+    {
+      "group": "Inheritance (extension)",
+      "count": 27
+    },
+    {
+      "group": "Dynamic names (extension)",
+      "count": 21
+    }
+  ],
+  "benchmarks": [],
+  "limitations": [
+    "CI job metadata verified; logs not replayed",
+    "No site runtime verification or independent security certification",
+    "No performance baseline recorded"
+  ]
+}

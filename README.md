@@ -1,6 +1,6 @@
 # MUMPS.IO — developer portal
 
-Milestone 0.6. A native MIOWS SSR website for intermediate and advanced M developers. Maintained by Ahmed Abdelrazek.
+Milestone 0.7. A native MIOWS SSR website for intermediate and advanced M developers. Maintained by Ahmed Abdelrazek.
 
 ## Run locally
 
@@ -27,7 +27,7 @@ With the server running: `bash scripts/smoke.sh`. With it stopped, in a disposab
 
 ## Architecture
 
-MIOWEB registers eighteen GET routes (plus optional laboratory WebSocket) via the trusted application hook. MIOTPL renders pages with shared head and footer partials. The static mount is /public, rooted in public. Search input is bounded and never inserted into template contexts; no visitor code execution, accounts, or third-party assets. Theme preference is local to the browser. The guide serves 16 local SSR documentation pages from the pinned upstream source. Original Markdown and MIT license are preserved in content/upstream. Generated templates encode literal Mustache braces as HTML entities; native search uses a bounded case-insensitive phrase scan of a generated M catalog. No external search service or runtime is needed. The documentation is a curated snapshot; update the Markdown, templates and catalog together when changing the upstream pin.
+MIOWEB registers twenty GET routes (plus optional laboratory WebSocket) via the trusted application hook. MIOTPL renders pages with shared head and footer partials. The static mount is /public, rooted in public. Search input is bounded and never inserted into template contexts; no visitor code execution, accounts, or third-party assets. Theme preference is local to the browser. The guide serves 16 local SSR documentation pages from the pinned upstream source. Original Markdown and MIT license are preserved in content/upstream. Generated templates encode literal Mustache braces as HTML entities; native search uses a bounded case-insensitive phrase scan of a generated M catalog. No external search service or runtime is needed. The documentation is a curated snapshot; update the Markdown, templates and catalog together when changing the upstream pin.
 
 For deployment, use a dedicated unprivileged account/database, firewall the native port and terminate TLS at a trusted reverse proxy. Review [upstream deployment guidance](https://github.com/aa-87/MIOWS/blob/main/docs/DEPLOYMENT.md). This foundation is not a production security audit.
 
@@ -67,6 +67,22 @@ Optional JavaScript records completion in localStorage (key mio-academy-progress
 
 The native suite renders every lesson and verifies the catalog and routes. HTTP smoke tests visit all 50 lessons and check index, section markers and the 404 case. Manually check completion/undo, refresh, reset, cross-tab behavior, unavailable storage, keyboard navigation and mobile layout.
 
+## Engineering center (0.7)
+
+Open /engineering for eight sections: test evidence, compatibility, performance, security, architecture, releases, LLM development and production readiness. The evidence snapshot in content/engineering-evidence.json records the exact upstream revision and verified GitHub Actions run 46293890534 (seven successful jobs, November 29, 2026). The upstream job metadata was checked, not the individual logs replayed; this is not live website verification. The template gate requires the eight exact fixture counts (184 total). No broader protocol, platform or security certification is claimed.
+
+The readiness checklist is a local, self-reported assessment (localStorage key mio-readiness-v1); no server-side state or certification. The benchmark client is development-only, Python standard library, fixed loopback and fixed fixtures. It validates responses and reports failures, wall time, successful throughput and p50/p95/p99 latency; it does not publish results automatically. There is no recorded public benchmark baseline. Use only on an isolated private instance, not a public deployment.
+
+```bash
+python3 scripts/benchmark.py --workload text --requests 100 --workers 1
+python3 scripts/benchmark.py --workload ssr --requests 100 --workers 4
+python3 scripts/benchmark.py --workload json --requests 100 --workers 4
+# Optional private lab instance with exact configured origin:
+python3 scripts/benchmark.py --workload websocket --requests 30 --workers 1
+```
+
+The WebSocket workload measures fresh upgrade, one fixed message and normal close, not persistent-session throughput. The HTTP workloads use new connections and one untimed preflight. Record server runtime, hardware, cache state, revision and configuration alongside results. Native and HTTP tests cover all eight engineering routes and readiness markers; manually check browser storage, reset, copy and mobile layout.
+
 ## Next milestone
 
-0.7: engineering center, test and compatibility reporting, deployment resources and reproducible benchmarks.
+1.0: public launch audit, accessibility, SEO, documentation integrity, deployment and release checklist.

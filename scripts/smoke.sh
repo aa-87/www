@@ -121,4 +121,22 @@ test -s "$tmp/academy-js"
 status=$(curl -sS --max-time 10 -o "$tmp/body" -w '%{http_code}' "$base/academy/not-a-lesson")
 test "$status" = 404
 grep -Fxq 'Lesson not found' "$tmp/body"
+grep -Fq 'id="engineering-center"' "$tmp/home"
+curl -fsS --max-time 10 "$base/engineering" > "$tmp/eng"
+grep -Fq '46293890534' "$tmp/eng"
+for slug in tests compatibility performance security architecture releases llm readiness; do
+  curl -fsS --max-time 10 "$base/engineering/$slug" > "$tmp/page"
+  grep -Fq '89eddb3' "$tmp/page"
+  grep -Fq 'id="main"' "$tmp/page"
+done
+curl -fsS --max-time 10 "$base/engineering/tests" > "$tmp/eng-tests"
+grep -Fq '141443385861' "$tmp/eng-tests"
+grep -Fq '29 aggregate native suites' "$tmp/eng-tests"
+curl -fsS --max-time 10 "$base/engineering/readiness" > "$tmp/checks"
+test "$(grep -o 'data-readiness=' "$tmp/checks" | wc -l)" -eq 12
+curl -fsS --max-time 10 "$base/public/engineering.js" > "$tmp/eng-js"
+test -s "$tmp/eng-js"
+status=$(curl -sS --max-time 10 -o "$tmp/body" -w '%{http_code}' "$base/engineering/unknown")
+test "$status" = 404
+grep -Fxq 'Engineering page not found' "$tmp/body"
 echo 'Portal HTTP smoke checks passed'
