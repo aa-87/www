@@ -1,5 +1,5 @@
 {{> head}}
-<section class="hero"><div><p class="eyebrow">01 / THE NATIVE M WEB STACK</p><h1>Modern web development.<br>Native MUMPS.</h1><p class="lead">Build APIs, server-rendered websites and real-time applications in M, close to your data. No Node.js or Python application runtime required.</p><div class="actions"><a class="primary" href="/start">Start building →</a><a class="secondary" href="/guide">Read the guide</a></div></div>
+<section class="hero"><div><p class="eyebrow">01 / THE NATIVE M WEB STACK</p><h1>Modern web development.<br>Native MUMPS.</h1><p class="lead">Build APIs, server-rendered websites and real-time applications in M, close to your data. No Node.js or Python application runtime required.</p><div class="actions"><a class="primary" href="/reference">API reference →</a><a class="secondary" href="/start">Start building</a><a class="secondary" href="/guide">Read the guide</a></div></div>
 <div class="terminal"><div class="terminalbar"><span>● ● ●</span><span>YottaDB / MIOWS</span></div><pre><code><span class="muted">; Start the server</span>
 YDB&gt; D ^MIO
 
@@ -10,13 +10,38 @@ D GET("/hello","HELLO^MYAPP")
 HELLO(DEV,CONF,REQ,CTX)
  D TEXT^MIO(.DEV,.CONF,.CTX,"Hello")
  Q</code></pre><div class="terminalbar">HTTP/1.1 · WebSocket · SSR</div></div></section>
+<section class="reference-feature" id="api-reference" aria-labelledby="reference-heading">
+  <div class="reference-intro">
+    <p class="eyebrow">02 / DEVELOPER REFERENCE</p>
+    <h2 id="reference-heading">MIOWS API reference.</h2>
+    <p class="lead">Your everyday companion for building in M. Look up signatures, parameters, return values, error contracts and code examples without leaving MUMPS.IO.</p>
+    <p class="reference-count"><strong>35</strong> documented entry points <span aria-hidden="true">·</span> <strong>6</strong> routines</p>
+    <div class="actions"><a class="primary" href="/reference">Explore the full API reference →</a><a class="secondary" href="/reference/contracts">Handler &amp; array contracts</a></div>
+  </div>
+  <div class="reference-lookup">
+    <form class="docsearch" action="/reference" method="get" role="search" aria-label="API reference search">
+      <label for="home-api-q">Find an entry point</label>
+      <div><input type="search" id="home-api-q" name="q" maxlength="80" placeholder="RENDER^MIOTPL, BODY, WebSocket"><button type="submit">Search API</button></div>
+    </form>
+    <p class="eyebrow">COMMON ENTRY POINTS</p>
+    <ul class="reference-quick">
+      <li><a href="/reference/mio-get"><span><code>GET^MIO</code><small>Register an HTTP route</small></span><span aria-hidden="true">↗</span></a></li>
+      <li><a href="/reference/mio-render"><span><code>RENDER^MIO</code><small>Send a rendered HTML page</small></span><span aria-hidden="true">↗</span></a></li>
+      <li><a href="/reference/miotpl-render"><span><code>RENDER^MIOTPL</code><small>Render a named template</small></span><span aria-hidden="true">↗</span></a></li>
+      <li><a href="/reference/mio-body"><span><code>BODY^MIO</code><small>Read a bounded request body</small></span><span aria-hidden="true">↗</span></a></li>
+      <li><a href="/reference/mio-initx"><span><code>INITX^MIO</code><small>Initialize and compile routes</small></span><span aria-hidden="true">↗</span></a></li>
+      <li><a href="/reference/miows-sendtext"><span><code>SENDTEXT^MIOWS</code><small>Send a WebSocket message</small></span><span aria-hidden="true">↗</span></a></li>
+    </ul>
+    <p class="reference-browse"><a href="/reference?q=MIO">MIO</a> · <a href="/reference?q=MIOTPL">MIOTPL</a> · <a href="/reference?q=MIOHTTP">MIOHTTP</a> · <a href="/reference">All routines →</a></p>
+  </div>
+</section>
 <section class="stats" aria-label="Repository facts"><div><strong>184</strong><span>Bundled Mustache fixtures</span></div><div><strong>29</strong><span>Aggregate native test suites</span></div><div><strong>MIT</strong><span>Server license</span></div></section>
-<section class="section"><p class="eyebrow">02 / EXPLORE THE STACK</p><h2>One language. A complete web stack.</h2><div class="cards">
+<section class="section"><p class="eyebrow">03 / EXPLORE THE STACK</p><h2>One language. A complete web stack.</h2><div class="cards">
 <article><span class="index">01 / HTTP</span><h3>Routes &amp; APIs</h3><p>Request parsing, routing, middleware and JSON responses.</p><a href="/reference">Public API →</a></article>
 <article><span class="index">02 / SSR</span><h3>MIOTPL</h3><p>Native Mustache templates, partials, inheritance and caching.</p><a href="/docs/miotpl">Template engine →</a></article>
 <article><span class="index">03 / REAL TIME</span><h3>WebSockets</h3><p>Persistent connections and interactive applications.</p><a href="/examples">Explore examples →</a></article>
 <article><span class="index">04 / ENGINEERING</span><h3>Security &amp; operations</h3><p>Authentication, authorization, regression tests and deployment guidance.</p><a href="/docs/deployment">Deployment notes →</a></article></div></section>
-<section class="section split"><div><p class="eyebrow">03 / ARCHITECTURE</p><h2>From browser to globals.</h2><p>Keep presentation separate from application logic while working directly with M routines and YottaDB.</p><a href="/docs/architecture">Explore server internals →</a></div><img class="diagram" src="/public/architecture.svg" alt="Conceptual architecture: browser HTTP or WebSocket requests enter MIOWS, application routines access YottaDB globals and return responses." width="480" height="240"></section>
-<section class="section"><p class="eyebrow">04 / LEARN BY BUILDING</p><h2>For developers who already know M.</h2><p>Start with existing routines and globals. Learn the web stack through working examples and source-level documentation.</p><div class="actions"><a class="primary" href="/examples">Browse applications →</a><a class="secondary" href="/guide">Technical resources</a></div></section>
+<section class="section split"><div><p class="eyebrow">04 / ARCHITECTURE</p><h2>From browser to globals.</h2><p>Keep presentation separate from application logic while working directly with M routines and YottaDB.</p><a href="/docs/architecture">Explore server internals →</a></div><img class="diagram" src="/public/architecture.svg" alt="Conceptual architecture: browser HTTP or WebSocket requests enter MIOWS, application routines access YottaDB globals and return responses." width="480" height="240"></section>
+<section class="section"><p class="eyebrow">05 / LEARN BY BUILDING</p><h2>For developers who already know M.</h2><p>Start with existing routines and globals. Learn the web stack through working examples and source-level documentation.</p><div class="actions"><a class="primary" href="/examples">Browse applications →</a><a class="secondary" href="/guide">Technical resources</a></div></section>
 <p class="note">Fixture and suite counts describe the pinned repository, not live test results. MIOWS is not independently security-certified.</p>
 {{> foot}}

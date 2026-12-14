@@ -43,4 +43,18 @@ curl -fsS --max-time 10 --get --data-urlencode 'q=$BOOM^BAD' "$base/reference" >
 if grep -Fq 'BOOM^BAD' "$tmp/api"; then exit 1; fi
 status=$(curl -sS --max-time 10 -o "$tmp/body" -w '%{http_code}' "$base/reference/not-a-label")
 test "$status" = 404
+# Homepage reference discovery: verify feature, hero and global navigation.
+curl -fsS --max-time 10 "$base/" > "$tmp/home"
+grep -Fq 'id="api-reference"' "$tmp/home"
+grep -Fq 'class="primary" href="/reference">API reference' "$tmp/home"
+grep -Fq 'class="nav-reference" href="/reference">API Reference' "$tmp/home"
+grep -Fq 'action="/reference" method="get"' "$tmp/home"
+grep -Fq 'id="home-api-q" name="q"' "$tmp/home"
+grep -Fq 'href="/reference/mio-get"' "$tmp/home"
+grep -Fq 'href="/reference/mio-render"' "$tmp/home"
+grep -Fq 'href="/reference/miotpl-render"' "$tmp/home"
+grep -Fq 'href="/reference/mio-body"' "$tmp/home"
+grep -Fq 'href="/reference/mio-initx"' "$tmp/home"
+grep -Fq 'href="/reference/miows-sendtext"' "$tmp/home"
+grep -Fq 'href="/reference/contracts"' "$tmp/home"
 echo 'Portal HTTP smoke checks passed'
