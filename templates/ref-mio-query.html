@@ -1,0 +1,10 @@
+{{> head}}
+<div class="docshell">{{> refnav}}<article class="docbody"><p class="eyebrow">MIO / REQUESTS</p><h1><code>QUERY^MIO</code></h1><p class="lead">Read a parsed query parameter.</p><p class="note">Public convenience API · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIO.m#L196">Pinned source / line 196 ↗</a></p>{{> refsearch}}
+<h2 id="signature">Signature</h2><pre><code>S VALUE=$$QUERY^MIO(.REQ,KEY,DEFAULT)</code></pre>
+<h2 id="parameters">Parameters</h2><div class="table-scroll"><table><thead><tr><th scope="col">Argument</th><th scope="col">Contract</th></tr></thead><tbody><tr><td><code>.REQ</code></td><td>Parsed request array, supplied by reference.</td></tr><tr><td><code>KEY</code></td><td>Parameter, query or header name.</td></tr><tr><td><code>DEFAULT</code></td><td>Optional fallback; empty string if omitted.</td></tr></tbody></table></div>
+<h2 id="returns">Return and error contract</h2><p>Extrinsic: scalar value or fallback. An existing empty value is not replaced.</p>
+<h2 id="example">Example</h2><pre><code>S VALUE=$$QUERY^MIO(.REQ,&quot;q&quot;,&quot;&quot;)</code></pre>
+<h2 id="notes">Usage and limitations</h2><p>Reads REQ(&quot;query&quot;,name). Treat all incoming values as untrusted; validate before use. Duplicate query keys follow parser last-value behavior.</p>
+<h2 id="related">Related reference</h2><div class="resource"><a href="/reference/mio-param"><code>PARAM^MIO</code></a><a href="/reference/mio-header"><code>HEADER^MIO</code></a><a href="/reference/mio-body"><code>BODY^MIO</code></a><a href="/docs/request">Developer guide →</a><a href="/reference/contracts">Handler &amp; array contracts →</a></div>
+<p class="note">Examples are illustrative fragments in the appropriate application or development context, not standalone production programs.</p></article></div>
+{{> foot}}

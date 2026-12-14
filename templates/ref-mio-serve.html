@@ -1,0 +1,10 @@
+{{> head}}
+<div class="docshell">{{> refnav}}<article class="docbody"><p class="eyebrow">MIO / STARTUP</p><h1><code>serve^MIO</code></h1><p class="lead">Initialize and run the listener in the foreground.</p><p class="note">Public convenience API · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIO.m#L23">Pinned source / line 23 ↗</a></p>{{> refsearch}}
+<h2 id="signature">Signature</h2><pre><code>D serve^MIO(PORT,APP)</code></pre>
+<h2 id="parameters">Parameters</h2><div class="table-scroll"><table><thead><tr><th scope="col">Argument</th><th scope="col">Contract</th></tr></thead><tbody><tr><td><code>PORT</code></td><td>Optional port; omitted or empty uses configured default.</td></tr><tr><td><code>APP</code></td><td>Optional trusted registration entry reference called with .CONF.</td></tr></tbody></table></div>
+<h2 id="returns">Return and error contract</h2><p>Procedure; runs foreground listener until shutdown or failure.</p>
+<h2 id="example">Example</h2><pre><code>D serve^MIO(9080,&quot;REG^MYAPP&quot;)</code></pre>
+<h2 id="notes">Usage and limitations</h2><p>Use under a process supervisor. Protect the native port and terminate TLS at a trusted proxy.</p>
+<h2 id="related">Related reference</h2><div class="resource"><a href="/reference/mio-start"><code>start^MIO</code></a><a href="/reference/mio-stop"><code>stop^MIO</code></a><a href="/reference/mio-initx"><code>INITX^MIO</code></a><a href="/docs/deployment">Developer guide →</a><a href="/reference/contracts">Handler &amp; array contracts →</a></div>
+<p class="note">Examples are illustrative fragments in the appropriate application or development context, not standalone production programs.</p></article></div>
+{{> foot}}

@@ -1,0 +1,10 @@
+{{> head}}
+<div class="docshell">{{> refnav}}<article class="docbody"><p class="eyebrow">MIO / ROUTING</p><h1><code>WS^MIO</code></h1><p class="lead">Register a WebSocket message handler.</p><p class="note">Public convenience API · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIO.m#L186">Pinned source / line 186 ↗</a></p>{{> refsearch}}
+<h2 id="signature">Signature</h2><pre><code>D WS^MIO(PATH,HANDLER,.META)</code></pre>
+<h2 id="parameters">Parameters</h2><div class="table-scroll"><table><thead><tr><th scope="col">Argument</th><th scope="col">Contract</th></tr></thead><tbody><tr><td><code>PATH</code></td><td>Application-owned URL pattern.</td></tr><tr><td><code>HANDLER</code></td><td>Trusted M entry reference, e.g. SHOW^MYAPP.</td></tr><tr><td><code>.META</code></td><td>Optional route metadata array; by reference.</td></tr></tbody></table></div>
+<h2 id="returns">Return and error contract</h2><p>Procedure; delegates registration and validation to the router.</p>
+<h2 id="example">Example</h2><pre><code>D WS^MIO(&quot;/events&quot;,&quot;MESSAGE^MYAPP&quot;)</code></pre>
+<h2 id="notes">Usage and limitations</h2><p>This is a message handler, not an HTTP handler. Use SENDTEXT^MIOWS; authentication is checked at upgrade, but application authorization and origin checks remain necessary.</p>
+<h2 id="related">Related reference</h2><div class="resource"><a href="/reference/mio-route"><code>ROUTE^MIO</code></a><a href="/reference/miows-sendtext"><code>SENDTEXT^MIOWS</code></a><a href="/docs/routing">Developer guide →</a><a href="/reference/contracts">Handler &amp; array contracts →</a></div>
+<p class="note">Examples are illustrative fragments in the appropriate application or development context, not standalone production programs.</p></article></div>
+{{> foot}}

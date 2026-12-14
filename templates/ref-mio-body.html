@@ -1,0 +1,11 @@
+{{> head}}
+<div class="docshell">{{> refnav}}<article class="docbody"><p class="eyebrow">MIO / REQUESTS</p><h1><code>BODY^MIO</code></h1><p class="lead">Read a bounded scalar request body.</p><p class="note">Public convenience API · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIO.m#L200">Pinned source / line 200 ↗</a></p>{{> refsearch}}
+<h2 id="signature">Signature</h2><pre><code>S OK=$$BODY^MIO(.REQ,.OUT,.ERR,MAX)</code></pre>
+<h2 id="parameters">Parameters</h2><div class="table-scroll"><table><thead><tr><th scope="col">Argument</th><th scope="col">Contract</th></tr></thead><tbody><tr><td><code>.REQ</code></td><td>Parsed request; scalar or request-owned global-backed body.</td></tr><tr><td><code>.OUT</code></td><td>Scalar output, reset at entry.</td></tr><tr><td><code>.ERR</code></td><td>Error array, cleared at entry.</td></tr><tr><td><code>MAX</code></td><td>Optional byte limit, 262144 default; valid range 1 to 900000.</td></tr></tbody></table></div>
+<h2 id="returns">Return and error contract</h2><p>Extrinsic: 1 success; 0 error. ERR(&quot;routine&quot;)=&quot;MIO&quot;; ERR(&quot;error&quot;) is invalid_body_limit or body_too_large.</p>
+<h2 id="example">Example</h2><pre><code>N RAW,ERR,OK
+S OK=$$BODY^MIO(.REQ,.RAW,.ERR,65536)</code></pre>
+<h2 id="notes">Usage and limitations</h2><p>No partial output on failure. Does not free or consume request storage. No automatic JSON or form decoding. Use BODYOPEN/BODYNEXT for larger bodies.</p>
+<h2 id="related">Related reference</h2><div class="resource"><a href="/reference/miohttp-bodyopen"><code>BODYOPEN^MIOHTTP</code></a><a href="/reference/miohttp-bodynext"><code>BODYNEXT^MIOHTTP</code></a><a href="/reference/miofnc-decodeform"><code>DECODEFORM^MIOFNC</code></a><a href="/docs/request">Developer guide →</a><a href="/reference/contracts">Handler &amp; array contracts →</a></div>
+<p class="note">Examples are illustrative fragments in the appropriate application or development context, not standalone production programs.</p></article></div>
+{{> foot}}

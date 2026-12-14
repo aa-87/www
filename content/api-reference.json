@@ -1,0 +1,1206 @@
+{
+  "upstream": "89eddb3a664b3e3e8f6f957beb4a71d4b0511555",
+  "entries": [
+    {
+      "r": "MIO",
+      "l": "",
+      "line": 1,
+      "cat": "Startup",
+      "sig": "D ^MIO",
+      "summary": "Start the background server using the configured defaults.",
+      "params": [],
+      "returns": "Procedure; starts listener or reports startup failure.",
+      "example": "D ^MIO",
+      "notes": "Uses BOOTCONF and REG; no runtime JSON config. Native port binds by port, not interface. Use a dedicated database and firewall.",
+      "doc": "getting-started",
+      "related": [
+        "mio-start",
+        "mio-bootconf",
+        "mio-stop"
+      ],
+      "slug": "mio-entry",
+      "name": "^MIO",
+      "level": "Public convenience API"
+    },
+    {
+      "r": "MIO",
+      "l": "start",
+      "line": 17,
+      "cat": "Startup",
+      "sig": "D start^MIO(PORT,APP)",
+      "summary": "Initialize and start the background listener.",
+      "params": [
+        [
+          "PORT",
+          "Optional port; omitted or empty uses configured default."
+        ],
+        [
+          "APP",
+          "Optional trusted registration entry reference called with .CONF."
+        ]
+      ],
+      "returns": "Procedure; startup failures are printed, not returned as an extrinsic.",
+      "example": "D start^MIO(9080,\"REG^MYAPP\")",
+      "notes": "The registration callback is executable trusted code. Never build it from request data. Use a dedicated database.",
+      "doc": "getting-started",
+      "related": [
+        "mio-serve",
+        "mio-initx",
+        "mio-stop"
+      ],
+      "slug": "mio-start",
+      "name": "start^MIO",
+      "level": "Public convenience API"
+    },
+    {
+      "r": "MIO",
+      "l": "serve",
+      "line": 23,
+      "cat": "Startup",
+      "sig": "D serve^MIO(PORT,APP)",
+      "summary": "Initialize and run the listener in the foreground.",
+      "params": [
+        [
+          "PORT",
+          "Optional port; omitted or empty uses configured default."
+        ],
+        [
+          "APP",
+          "Optional trusted registration entry reference called with .CONF."
+        ]
+      ],
+      "returns": "Procedure; runs foreground listener until shutdown or failure.",
+      "example": "D serve^MIO(9080,\"REG^MYAPP\")",
+      "notes": "Use under a process supervisor. Protect the native port and terminate TLS at a trusted proxy.",
+      "doc": "deployment",
+      "related": [
+        "mio-start",
+        "mio-stop",
+        "mio-initx"
+      ],
+      "slug": "mio-serve",
+      "name": "serve^MIO",
+      "level": "Public convenience API"
+    },
+    {
+      "r": "MIO",
+      "l": "stop",
+      "line": 143,
+      "cat": "Startup",
+      "sig": "D stop^MIO",
+      "summary": "Request listener shutdown.",
+      "params": [],
+      "returns": "Procedure; signals shutdown and prints a message.",
+      "example": "D stop^MIO",
+      "notes": "Does not guarantee all active connection jobs have drained. Use the same dedicated database and verify process exit.",
+      "doc": "deployment",
+      "related": [
+        "mio-start",
+        "mio-serve"
+      ],
+      "slug": "mio-stop",
+      "name": "stop^MIO",
+      "level": "Public convenience API"
+    },
+    {
+      "r": "MIO",
+      "l": "BOOTCONF",
+      "line": 29,
+      "cat": "Startup",
+      "sig": "D BOOTCONF^MIO(.CONF)",
+      "summary": "Populate native server configuration defaults.",
+      "params": [
+        [
+          ".CONF",
+          "Output local configuration array; existing contents are killed."
+        ]
+      ],
+      "returns": "Procedure; writes configuration defaults to CONF.",
+      "example": "N CONF\nD BOOTCONF^MIO(.CONF)\nW CONF(\"server\",\"listen\",\"port\"),!",
+      "notes": "Default port 9080; static serving and exposed diagnostics disabled. Read timeouts named readHeaderMs/readBodyMs are consumed as seconds in this revision.",
+      "doc": "getting-started",
+      "related": [
+        "mio-initx",
+        "mio-start"
+      ],
+      "slug": "mio-bootconf",
+      "name": "BOOTCONF^MIO",
+      "level": "Public convenience API"
+    },
+    {
+      "r": "MIO",
+      "l": "INITX",
+      "line": 119,
+      "cat": "Startup",
+      "sig": "S OK=$$INITX^MIO(.CONF,APP,.ERR,PORT)",
+      "summary": "Initialize, register and compile routes, and publish configuration without listening.",
+      "params": [
+        [
+          ".CONF",
+          "Output effective configuration."
+        ],
+        [
+          "APP",
+          "Optional trusted registration hook."
+        ],
+        [
+          ".ERR",
+          "Output error array, cleared at entry."
+        ],
+        [
+          "PORT",
+          "Optional port override."
+        ]
+      ],
+      "returns": "Extrinsic: 1 on success, 0 on configuration or route compilation failure. Inspect ERR(\"routine\") and ERR(\"error\").",
+      "example": "N CONF,ERR,OK\nS OK=$$INITX^MIO(.CONF,\"REG^MYAPP\",.ERR,9080)",
+      "notes": "Mutates route, configuration and template-related server state. Run only in an isolated inactive database when testing. Route compilation failure is route_compile_failed.",
+      "doc": "architecture",
+      "related": [
+        "mio-bootconf",
+        "mio-route",
+        "mioroute-match"
+      ],
+      "slug": "mio-initx",
+      "name": "INITX^MIO",
+      "level": "Public convenience API"
+    },
+    {
+      "r": "MIO",
+      "l": "GET",
+      "line": 168,
+      "cat": "Routing",
+      "sig": "D GET^MIO(PATH,HANDLER,.META)",
+      "summary": "Read or retrieve a resource.",
+      "params": [
+        [
+          "PATH",
+          "Application-owned URL pattern."
+        ],
+        [
+          "HANDLER",
+          "Trusted M entry reference, e.g. SHOW^MYAPP."
+        ],
+        [
+          ".META",
+          "Optional route metadata array; by reference."
+        ]
+      ],
+      "returns": "Procedure; delegates registration and validation to the router.",
+      "example": "D GET^MIO(\"/customers/:id\",\"HANDLE^MYAPP\")",
+      "notes": "Register during startup, before route compilation. Registration is not an authorization policy. Literal routes take precedence subject to matching rules; duplicate method/path registration is last-wins.",
+      "doc": "routing",
+      "related": [
+        "mio-route",
+        "mio-param",
+        "mioroute-match"
+      ],
+      "slug": "mio-get",
+      "name": "GET^MIO",
+      "level": "Public convenience API"
+    },
+    {
+      "r": "MIO",
+      "l": "POST",
+      "line": 171,
+      "cat": "Routing",
+      "sig": "D POST^MIO(PATH,HANDLER,.META)",
+      "summary": "Submit data or create a resource.",
+      "params": [
+        [
+          "PATH",
+          "Application-owned URL pattern."
+        ],
+        [
+          "HANDLER",
+          "Trusted M entry reference, e.g. SHOW^MYAPP."
+        ],
+        [
+          ".META",
+          "Optional route metadata array; by reference."
+        ]
+      ],
+      "returns": "Procedure; delegates registration and validation to the router.",
+      "example": "D POST^MIO(\"/customers/:id\",\"HANDLE^MYAPP\")",
+      "notes": "Register during startup, before route compilation. Registration is not an authorization policy. Literal routes take precedence subject to matching rules; duplicate method/path registration is last-wins.",
+      "doc": "routing",
+      "related": [
+        "mio-route",
+        "mio-param",
+        "mioroute-match"
+      ],
+      "slug": "mio-post",
+      "name": "POST^MIO",
+      "level": "Public convenience API"
+    },
+    {
+      "r": "MIO",
+      "l": "PUT",
+      "line": 174,
+      "cat": "Routing",
+      "sig": "D PUT^MIO(PATH,HANDLER,.META)",
+      "summary": "Replace a resource.",
+      "params": [
+        [
+          "PATH",
+          "Application-owned URL pattern."
+        ],
+        [
+          "HANDLER",
+          "Trusted M entry reference, e.g. SHOW^MYAPP."
+        ],
+        [
+          ".META",
+          "Optional route metadata array; by reference."
+        ]
+      ],
+      "returns": "Procedure; delegates registration and validation to the router.",
+      "example": "D PUT^MIO(\"/customers/:id\",\"HANDLE^MYAPP\")",
+      "notes": "Register during startup, before route compilation. Registration is not an authorization policy. Literal routes take precedence subject to matching rules; duplicate method/path registration is last-wins.",
+      "doc": "routing",
+      "related": [
+        "mio-route",
+        "mio-param",
+        "mioroute-match"
+      ],
+      "slug": "mio-put",
+      "name": "PUT^MIO",
+      "level": "Public convenience API"
+    },
+    {
+      "r": "MIO",
+      "l": "PATCH",
+      "line": 177,
+      "cat": "Routing",
+      "sig": "D PATCH^MIO(PATH,HANDLER,.META)",
+      "summary": "Apply a partial update.",
+      "params": [
+        [
+          "PATH",
+          "Application-owned URL pattern."
+        ],
+        [
+          "HANDLER",
+          "Trusted M entry reference, e.g. SHOW^MYAPP."
+        ],
+        [
+          ".META",
+          "Optional route metadata array; by reference."
+        ]
+      ],
+      "returns": "Procedure; delegates registration and validation to the router.",
+      "example": "D PATCH^MIO(\"/customers/:id\",\"HANDLE^MYAPP\")",
+      "notes": "Register during startup, before route compilation. Registration is not an authorization policy. Literal routes take precedence subject to matching rules; duplicate method/path registration is last-wins.",
+      "doc": "routing",
+      "related": [
+        "mio-route",
+        "mio-param",
+        "mioroute-match"
+      ],
+      "slug": "mio-patch",
+      "name": "PATCH^MIO",
+      "level": "Public convenience API"
+    },
+    {
+      "r": "MIO",
+      "l": "DELETE",
+      "line": 180,
+      "cat": "Routing",
+      "sig": "D DELETE^MIO(PATH,HANDLER,.META)",
+      "summary": "Delete a resource.",
+      "params": [
+        [
+          "PATH",
+          "Application-owned URL pattern."
+        ],
+        [
+          "HANDLER",
+          "Trusted M entry reference, e.g. SHOW^MYAPP."
+        ],
+        [
+          ".META",
+          "Optional route metadata array; by reference."
+        ]
+      ],
+      "returns": "Procedure; delegates registration and validation to the router.",
+      "example": "D DELETE^MIO(\"/customers/:id\",\"HANDLE^MYAPP\")",
+      "notes": "Register during startup, before route compilation. Registration is not an authorization policy. Literal routes take precedence subject to matching rules; duplicate method/path registration is last-wins.",
+      "doc": "routing",
+      "related": [
+        "mio-route",
+        "mio-param",
+        "mioroute-match"
+      ],
+      "slug": "mio-delete",
+      "name": "DELETE^MIO",
+      "level": "Public convenience API"
+    },
+    {
+      "r": "MIO",
+      "l": "HEAD",
+      "line": 183,
+      "cat": "Routing",
+      "sig": "D HEAD^MIO(PATH,HANDLER,.META)",
+      "summary": "Register a headers-only HTTP method.",
+      "params": [
+        [
+          "PATH",
+          "Application-owned URL pattern."
+        ],
+        [
+          "HANDLER",
+          "Trusted M entry reference, e.g. SHOW^MYAPP."
+        ],
+        [
+          ".META",
+          "Optional route metadata array; by reference."
+        ]
+      ],
+      "returns": "Procedure; delegates registration and validation to the router.",
+      "example": "D HEAD^MIO(\"/customers/:id\",\"HANDLE^MYAPP\")",
+      "notes": "Register during startup, before route compilation. Registration is not an authorization policy. Literal routes take precedence subject to matching rules; duplicate method/path registration is last-wins.",
+      "doc": "routing",
+      "related": [
+        "mio-route",
+        "mio-param",
+        "mioroute-match"
+      ],
+      "slug": "mio-head",
+      "name": "HEAD^MIO",
+      "level": "Public convenience API"
+    },
+    {
+      "r": "MIO",
+      "l": "WS",
+      "line": 186,
+      "cat": "Routing",
+      "sig": "D WS^MIO(PATH,HANDLER,.META)",
+      "summary": "Register a WebSocket message handler.",
+      "params": [
+        [
+          "PATH",
+          "Application-owned URL pattern."
+        ],
+        [
+          "HANDLER",
+          "Trusted M entry reference, e.g. SHOW^MYAPP."
+        ],
+        [
+          ".META",
+          "Optional route metadata array; by reference."
+        ]
+      ],
+      "returns": "Procedure; delegates registration and validation to the router.",
+      "example": "D WS^MIO(\"/events\",\"MESSAGE^MYAPP\")",
+      "notes": "This is a message handler, not an HTTP handler. Use SENDTEXT^MIOWS; authentication is checked at upgrade, but application authorization and origin checks remain necessary.",
+      "doc": "routing",
+      "related": [
+        "mio-route",
+        "miows-sendtext"
+      ],
+      "slug": "mio-ws",
+      "name": "WS^MIO",
+      "level": "Public convenience API"
+    },
+    {
+      "r": "MIO",
+      "l": "ROUTE",
+      "line": 189,
+      "cat": "Routing",
+      "sig": "D ROUTE^MIO(METHOD,PATH,HANDLER,.META)",
+      "summary": "Register an explicit HTTP or WebSocket method.",
+      "params": [
+        [
+          "METHOD",
+          "Router method, e.g. GET or WS."
+        ],
+        [
+          "PATH",
+          "Application-owned URL pattern."
+        ],
+        [
+          "HANDLER",
+          "Trusted M entry reference, e.g. SHOW^MYAPP."
+        ],
+        [
+          ".META",
+          "Optional route metadata array; by reference."
+        ]
+      ],
+      "returns": "Procedure; delegates to ADD or ADDM in MIOROUTE.",
+      "example": "D ROUTE^MIO(\"GET\",\"/customers/:id\",\"SHOW^MYAPP\")",
+      "notes": "Register only trusted handlers before compiling routes. META(\"authRequired\") is meaningful with route-mode authentication; default prefix policy is separate.",
+      "doc": "routing",
+      "related": [
+        "mio-get",
+        "mio-ws",
+        "mioroute-match"
+      ],
+      "slug": "mio-route",
+      "name": "ROUTE^MIO",
+      "level": "Public convenience API"
+    },
+    {
+      "r": "MIO",
+      "l": "PARAM",
+      "line": 194,
+      "cat": "Requests",
+      "sig": "S VALUE=$$PARAM^MIO(.REQ,KEY,DEFAULT)",
+      "summary": "Read a matched route parameter.",
+      "params": [
+        [
+          ".REQ",
+          "Parsed request array, supplied by reference."
+        ],
+        [
+          "KEY",
+          "Parameter, query or header name."
+        ],
+        [
+          "DEFAULT",
+          "Optional fallback; empty string if omitted."
+        ]
+      ],
+      "returns": "Extrinsic: scalar value or fallback. An existing empty value is not replaced.",
+      "example": "S VALUE=$$PARAM^MIO(.REQ,\"id\",\"\")",
+      "notes": "Reads REQ(\"params\",name). Treat all incoming values as untrusted; validate before use. Duplicate query keys follow parser last-value behavior.",
+      "doc": "request",
+      "related": [
+        "mio-query",
+        "mio-header",
+        "mio-body"
+      ],
+      "slug": "mio-param",
+      "name": "PARAM^MIO",
+      "level": "Public convenience API"
+    },
+    {
+      "r": "MIO",
+      "l": "QUERY",
+      "line": 196,
+      "cat": "Requests",
+      "sig": "S VALUE=$$QUERY^MIO(.REQ,KEY,DEFAULT)",
+      "summary": "Read a parsed query parameter.",
+      "params": [
+        [
+          ".REQ",
+          "Parsed request array, supplied by reference."
+        ],
+        [
+          "KEY",
+          "Parameter, query or header name."
+        ],
+        [
+          "DEFAULT",
+          "Optional fallback; empty string if omitted."
+        ]
+      ],
+      "returns": "Extrinsic: scalar value or fallback. An existing empty value is not replaced.",
+      "example": "S VALUE=$$QUERY^MIO(.REQ,\"q\",\"\")",
+      "notes": "Reads REQ(\"query\",name). Treat all incoming values as untrusted; validate before use. Duplicate query keys follow parser last-value behavior.",
+      "doc": "request",
+      "related": [
+        "mio-param",
+        "mio-header",
+        "mio-body"
+      ],
+      "slug": "mio-query",
+      "name": "QUERY^MIO",
+      "level": "Public convenience API"
+    },
+    {
+      "r": "MIO",
+      "l": "HEADER",
+      "line": 198,
+      "cat": "Requests",
+      "sig": "S VALUE=$$HEADER^MIO(.REQ,KEY,DEFAULT)",
+      "summary": "Read a header case-insensitively.",
+      "params": [
+        [
+          ".REQ",
+          "Parsed request array, supplied by reference."
+        ],
+        [
+          "KEY",
+          "Parameter, query or header name."
+        ],
+        [
+          "DEFAULT",
+          "Optional fallback; empty string if omitted."
+        ]
+      ],
+      "returns": "Extrinsic: scalar value or fallback. An existing empty value is not replaced.",
+      "example": "S VALUE=$$HEADER^MIO(.REQ,\"Content-Type\",\"\")",
+      "notes": "Reads REQ(\"hdr\",name) with a lowercase name. Treat all incoming values as untrusted; validate before use. Duplicate query keys follow parser last-value behavior.",
+      "doc": "request",
+      "related": [
+        "mio-param",
+        "mio-query",
+        "mio-body"
+      ],
+      "slug": "mio-header",
+      "name": "HEADER^MIO",
+      "level": "Public convenience API"
+    },
+    {
+      "r": "MIO",
+      "l": "BODY",
+      "line": 200,
+      "cat": "Requests",
+      "sig": "S OK=$$BODY^MIO(.REQ,.OUT,.ERR,MAX)",
+      "summary": "Read a bounded scalar request body.",
+      "params": [
+        [
+          ".REQ",
+          "Parsed request; scalar or request-owned global-backed body."
+        ],
+        [
+          ".OUT",
+          "Scalar output, reset at entry."
+        ],
+        [
+          ".ERR",
+          "Error array, cleared at entry."
+        ],
+        [
+          "MAX",
+          "Optional byte limit, 262144 default; valid range 1 to 900000."
+        ]
+      ],
+      "returns": "Extrinsic: 1 success; 0 error. ERR(\"routine\")=\"MIO\"; ERR(\"error\") is invalid_body_limit or body_too_large.",
+      "example": "N RAW,ERR,OK\nS OK=$$BODY^MIO(.REQ,.RAW,.ERR,65536)",
+      "notes": "No partial output on failure. Does not free or consume request storage. No automatic JSON or form decoding. Use BODYOPEN/BODYNEXT for larger bodies.",
+      "doc": "request",
+      "related": [
+        "miohttp-bodyopen",
+        "miohttp-bodynext",
+        "miofnc-decodeform"
+      ],
+      "slug": "mio-body",
+      "name": "BODY^MIO",
+      "level": "Public convenience API"
+    },
+    {
+      "r": "MIO",
+      "l": "TEXT",
+      "line": 218,
+      "cat": "Responses",
+      "sig": "D TEXT^MIO(.DEV,.CONF,.CTX,OUT,STATUS)",
+      "summary": "Send a plain text scalar.",
+      "params": [
+        [
+          ".DEV",
+          "Connection device; supplied by reference."
+        ],
+        [
+          ".CONF",
+          "Effective server configuration; by reference."
+        ],
+        [
+          ".CTX",
+          "Request execution context; by reference. Response helpers update CTX(\"status\")."
+        ],
+        [
+          "OUT",
+          "Bounded scalar response."
+        ],
+        [
+          "STATUS",
+          "Optional HTTP status, defaults to 200."
+        ]
+      ],
+      "returns": "Procedure; sends the HTTP response and updates request status.",
+      "example": "D TEXT^MIO(.DEV,.CONF,.CTX,\"Hello\")",
+      "notes": "Write exactly one response, then QUIT. Not an unlimited streaming interface.",
+      "doc": "response",
+      "related": [
+        "mio-html",
+        "mio-json",
+        "mio-render"
+      ],
+      "slug": "mio-text",
+      "name": "TEXT^MIO",
+      "level": "Public convenience API"
+    },
+    {
+      "r": "MIO",
+      "l": "HTML",
+      "line": 213,
+      "cat": "Responses",
+      "sig": "D HTML^MIO(.DEV,.CONF,.CTX,OUT,STATUS)",
+      "summary": "Send a raw HTML scalar.",
+      "params": [
+        [
+          ".DEV",
+          "Connection device; supplied by reference."
+        ],
+        [
+          ".CONF",
+          "Effective server configuration; by reference."
+        ],
+        [
+          ".CTX",
+          "Request execution context; by reference. Response helpers update CTX(\"status\")."
+        ],
+        [
+          "OUT",
+          "Bounded scalar response."
+        ],
+        [
+          "STATUS",
+          "Optional HTTP status, defaults to 200."
+        ]
+      ],
+      "returns": "Procedure; sends the HTTP response and updates request status.",
+      "example": "D HTML^MIO(.DEV,.CONF,.CTX,\"<h1>Hello</h1>\")",
+      "notes": "HTML is sent as supplied; do not concatenate untrusted markup. Write exactly one response, then QUIT.",
+      "doc": "response",
+      "related": [
+        "mio-text",
+        "mio-json",
+        "mio-render"
+      ],
+      "slug": "mio-html",
+      "name": "HTML^MIO",
+      "level": "Public convenience API"
+    },
+    {
+      "r": "MIO",
+      "l": "JSON",
+      "line": 221,
+      "cat": "Responses",
+      "sig": "D JSON^MIO(.DEV,.CONF,.CTX,.OBJ,STATUS)",
+      "summary": "Encode a bounded M object as JSON.",
+      "params": [
+        [
+          ".DEV",
+          "Connection device; supplied by reference."
+        ],
+        [
+          ".CONF",
+          "Effective server configuration; by reference."
+        ],
+        [
+          ".CTX",
+          "Request execution context; by reference. Response helpers update CTX(\"status\")."
+        ],
+        [
+          ".OBJ",
+          "Object array by reference; bounded data."
+        ],
+        [
+          "STATUS",
+          "Optional HTTP status, defaults to 200."
+        ]
+      ],
+      "returns": "Procedure; sends the HTTP response and updates request status.",
+      "example": "N OBJ\nS OBJ(\"status\")=\"ok\"\nD JSON^MIO(.DEV,.CONF,.CTX,.OBJ,200)",
+      "notes": "Write exactly one response, then QUIT. Not an unlimited streaming interface.",
+      "doc": "response",
+      "related": [
+        "mio-text",
+        "mio-html",
+        "mio-render"
+      ],
+      "slug": "mio-json",
+      "name": "JSON^MIO",
+      "level": "Public convenience API"
+    },
+    {
+      "r": "MIO",
+      "l": "REDIRECT",
+      "line": 224,
+      "cat": "Responses",
+      "sig": "D REDIRECT^MIO(.DEV,.CONF,.CTX,LOCATION,STATUS)",
+      "summary": "Send an application-owned root-relative redirect.",
+      "params": [
+        [
+          ".DEV",
+          "Connection device; supplied by reference."
+        ],
+        [
+          ".CONF",
+          "Effective server configuration; by reference."
+        ],
+        [
+          ".CTX",
+          "Request execution context; by reference. Response helpers update CTX(\"status\")."
+        ],
+        [
+          "LOCATION",
+          "Trusted root-relative path; no external URL, double leading slash, backslash or control characters."
+        ],
+        [
+          "STATUS",
+          "Optional: 301, 302, 303, 307 or 308; defaults to 303."
+        ]
+      ],
+      "returns": "Procedure; invalid location or status sends HTTP 400 invalid_redirect.",
+      "example": "D REDIRECT^MIO(.DEV,.CONF,.CTX,\"/customers\",303)",
+      "notes": "Do not pass arbitrary user-supplied destinations. Do not send a second response.",
+      "doc": "response",
+      "related": [
+        "mio-text",
+        "mio-render"
+      ],
+      "slug": "mio-redirect",
+      "name": "REDIRECT^MIO",
+      "level": "Public convenience API"
+    },
+    {
+      "r": "MIO",
+      "l": "RENDER",
+      "line": 238,
+      "cat": "Responses",
+      "sig": "D RENDER^MIO(.DEV,.CONF,.CTX,NAME,.DATA,.ERR,STATUS)",
+      "summary": "Render a named MIOTPL template and send bounded HTML.",
+      "params": [
+        [
+          ".DEV",
+          "Connection device; supplied by reference."
+        ],
+        [
+          ".CONF",
+          "Effective server configuration; by reference."
+        ],
+        [
+          ".CTX",
+          "Request execution context; by reference. Response helpers update CTX(\"status\")."
+        ],
+        [
+          "NAME",
+          "Trusted application-owned template name."
+        ],
+        [
+          ".DATA",
+          "Separate trusted template context array."
+        ],
+        [
+          ".ERR",
+          "Optional by-reference error output; inspect internally."
+        ],
+        [
+          "STATUS",
+          "Optional HTTP status, defaults to 200."
+        ]
+      ],
+      "returns": "Procedure; sends HTML or generic HTTP 500 template_failed. ERR is normalized; output limit defaults to 900000 bytes.",
+      "example": "N DATA,ERR\nS DATA(\"title\")=\"Welcome\"\nD RENDER^MIO(.DEV,.CONF,.CTX,\"home\",.DATA,.ERR)\nQ",
+      "notes": "Never send a second response on render failure. MIOTPL callable-looking context strings can execute M; escaping alone is insufficient. Template names and context must be trusted or validated.",
+      "doc": "template-context",
+      "related": [
+        "miotpl-render",
+        "miotpl-renderany",
+        "mio-html"
+      ],
+      "slug": "mio-render",
+      "name": "RENDER^MIO",
+      "level": "Public convenience API"
+    },
+    {
+      "r": "MIOTPL",
+      "l": "RENDER",
+      "line": 130,
+      "cat": "Templates",
+      "sig": "D RENDER^MIOTPL(NAME,.CONF,.CTX,.OUT,.ERR)",
+      "summary": "Render a named template without sending HTTP.",
+      "params": [
+        [
+          "NAME",
+          "Trusted name, resolved beneath the configured template root."
+        ],
+        [
+          ".CONF",
+          "Template configuration; by reference."
+        ],
+        [
+          ".CTX",
+          "Trusted template context; by reference."
+        ],
+        [
+          ".OUT",
+          "Rendered scalar output; by reference."
+        ],
+        [
+          ".ERR",
+          "Engine error array; by reference."
+        ]
+      ],
+      "returns": "Procedure; scalar OUT and engine-specific ERR. Missing uncached file reports TPL_NOFILE.",
+      "example": "N CONF,CTX,OUT,ERR\nD BOOTCONF^MIO(.CONF)\nS CTX(\"name\")=\"World\"\nD RENDER^MIOTPL(\"hello\",.CONF,.CTX,.OUT,.ERR)",
+      "notes": "Requires templates/hello.html with the default root. Inspect ERR before consuming OUT. Cached templates may need invalidation after edits. Never pass callable-looking untrusted context values.",
+      "doc": "miotpl",
+      "related": [
+        "mio-render",
+        "miotpl-renderany",
+        "miotpl-precompile"
+      ],
+      "slug": "miotpl-render",
+      "name": "RENDER^MIOTPL",
+      "level": "Documented advanced helper"
+    },
+    {
+      "r": "MIOTPL",
+      "l": "RENDERANY",
+      "line": 168,
+      "cat": "Templates",
+      "sig": "D RENDERANY^MIOTPL(IN,.CONF,.CTX,.OUT,.ERR)",
+      "summary": "Compile and render trusted inline template text or an accepted reference.",
+      "params": [
+        [
+          "IN",
+          "Trusted template scalar or reference accepted by the engine."
+        ],
+        [
+          ".CONF",
+          "Template configuration; by reference."
+        ],
+        [
+          ".CTX",
+          "Trusted template context; by reference."
+        ],
+        [
+          ".OUT",
+          "Rendered scalar output; by reference."
+        ],
+        [
+          ".ERR",
+          "Engine error array; by reference."
+        ]
+      ],
+      "returns": "Procedure; OUT is rendered scalar on success; inspect ERR on failure.",
+      "example": "N CONF,CTX,OUT,ERR\nD BOOTCONF^MIO(.CONF)\nS CTX(\"name\")=\"World\"\nD RENDERANY^MIOTPL(\"Hello {{name}}\",.CONF,.CTX,.OUT,.ERR)",
+      "notes": "Not a public arbitrary-template execution sandbox. Reference and lambda behavior require trusted input. Do not assume OUT is cleared on every failure.",
+      "doc": "miotpl",
+      "related": [
+        "miotpl-render",
+        "mio-render"
+      ],
+      "slug": "miotpl-renderany",
+      "name": "RENDERANY^MIOTPL",
+      "level": "Documented advanced helper"
+    },
+    {
+      "r": "MIOTPL",
+      "l": "RENDERPAGE",
+      "line": 139,
+      "cat": "Templates",
+      "sig": "D RENDERPAGE^MIOTPL(PAGE,LAYOUT,.CONF,.CTX,.OUT,.ERR)",
+      "summary": "Render a page and compose it with a layout.",
+      "params": [
+        [
+          "PAGE",
+          "Trusted page template name."
+        ],
+        [
+          "LAYOUT",
+          "Trusted layout template name."
+        ],
+        [
+          ".CONF",
+          "Template configuration; by reference."
+        ],
+        [
+          ".CTX",
+          "Trusted template context; by reference."
+        ],
+        [
+          ".OUT",
+          "Rendered scalar output; by reference."
+        ],
+        [
+          ".ERR",
+          "Engine error array; by reference."
+        ]
+      ],
+      "returns": "Procedure form; outputs rendered layout and ERR. The implementation also has an extrinsic return branch; this page documents the procedure form.",
+      "example": "D RENDERPAGE^MIOTPL(\"home\",\"layout\",.CONF,.CTX,.OUT,.ERR)",
+      "notes": "Mutates CTX(\"blocks\"), CTX(\"content\") and capture metadata. Use a dedicated context and inspect errors; layout must exist.",
+      "doc": "miotpl",
+      "related": [
+        "miotpl-renderlayout",
+        "miotpl-render"
+      ],
+      "slug": "miotpl-renderpage",
+      "name": "RENDERPAGE^MIOTPL",
+      "level": "Documented advanced helper"
+    },
+    {
+      "r": "MIOTPL",
+      "l": "RENDERLAYOUT",
+      "line": 155,
+      "cat": "Templates",
+      "sig": "D RENDERLAYOUT^MIOTPL(LAYOUT,.CONF,.CTX,.OUT,.ERR)",
+      "summary": "Render a trusted layout template with its prepared context.",
+      "params": [
+        [
+          "LAYOUT",
+          "Trusted layout name."
+        ],
+        [
+          ".CONF",
+          "Template configuration; by reference."
+        ],
+        [
+          ".CTX",
+          "Trusted template context; by reference."
+        ],
+        [
+          ".OUT",
+          "Rendered scalar output; by reference."
+        ],
+        [
+          ".ERR",
+          "Engine error array; by reference."
+        ]
+      ],
+      "returns": "Procedure; scalar OUT and engine error array.",
+      "example": "D RENDERLAYOUT^MIOTPL(\"layout\",.CONF,.CTX,.OUT,.ERR)",
+      "notes": "This delegates to RENDER; prepare any content or blocks first. Do not pass raw visitor content.",
+      "doc": "miotpl",
+      "related": [
+        "miotpl-renderpage",
+        "miotpl-render"
+      ],
+      "slug": "miotpl-renderlayout",
+      "name": "RENDERLAYOUT^MIOTPL",
+      "level": "Documented advanced helper"
+    },
+    {
+      "r": "MIOTPL",
+      "l": "START",
+      "line": 34,
+      "cat": "Templates",
+      "sig": "D START^MIOTPL(.CONF)",
+      "summary": "Initialize template-engine defaults and optionally precompile.",
+      "params": [
+        [
+          ".CONF",
+          "Configuration array updated with missing engine defaults."
+        ]
+      ],
+      "returns": "Procedure; no explicit error return.",
+      "example": "N CONF\nD BOOTCONF^MIO(.CONF)\nD START^MIOTPL(.CONF)",
+      "notes": "Precompilation runs when configured. Defaults include fileChunk=32768 and output maxString=900000.",
+      "doc": "miotpl",
+      "related": [
+        "miotpl-precompile",
+        "mio-bootconf"
+      ],
+      "slug": "miotpl-start",
+      "name": "START^MIOTPL",
+      "level": "Documented advanced helper"
+    },
+    {
+      "r": "MIOTPL",
+      "l": "PRECOMPILE",
+      "line": 64,
+      "cat": "Templates",
+      "sig": "D PRECOMPILE^MIOTPL(.CONF)",
+      "summary": "Populate template cache for configured paths or discovered templates.",
+      "params": [
+        [
+          ".CONF",
+          "Configuration; server.templateDir or explicit templates.precompile.path entries."
+        ]
+      ],
+      "returns": "Procedure; no aggregate error array returned.",
+      "example": "D PRECOMPILE^MIOTPL(.CONF)",
+      "notes": "Use only trusted filesystem paths. Precompilation is not proof that all templates rendered correctly; test rendering separately.",
+      "doc": "miotpl",
+      "related": [
+        "miotpl-start",
+        "miotpl-render"
+      ],
+      "slug": "miotpl-precompile",
+      "name": "PRECOMPILE^MIOTPL",
+      "level": "Documented advanced helper"
+    },
+    {
+      "r": "MIOHTTP",
+      "l": "BODYOPEN",
+      "line": 875,
+      "cat": "Streaming",
+      "sig": "D BODYOPEN^MIOHTTP(.REQ,.CUR)",
+      "summary": "Initialize a cursor for request body iteration.",
+      "params": [
+        [
+          ".REQ",
+          "Parsed request array."
+        ],
+        [
+          ".CUR",
+          "Output cursor initialized to zero."
+        ]
+      ],
+      "returns": "Procedure; no scalar return.",
+      "example": "N CUR,CH\nD BODYOPEN^MIOHTTP(.REQ,.CUR)\nF  Q:'$$BODYNEXT^MIOHTTP(.REQ,.CUR,.CH)  D\n. ; Process CH without concatenating the full body.",
+      "notes": "Do not retain request-owned references beyond the handler. The server frees body storage after dispatch.",
+      "doc": "request",
+      "related": [
+        "miohttp-bodynext",
+        "miohttp-bodylen",
+        "mio-body"
+      ],
+      "slug": "miohttp-bodyopen",
+      "name": "BODYOPEN^MIOHTTP",
+      "level": "Documented advanced helper"
+    },
+    {
+      "r": "MIOHTTP",
+      "l": "BODYNEXT",
+      "line": 879,
+      "cat": "Streaming",
+      "sig": "S OK=$$BODYNEXT^MIOHTTP(.REQ,.CUR,.CH)",
+      "summary": "Read the next request-owned body chunk.",
+      "params": [
+        [
+          ".REQ",
+          "Parsed request array."
+        ],
+        [
+          ".CUR",
+          "Cursor updated by reference."
+        ],
+        [
+          ".CH",
+          "Next chunk; reset at entry."
+        ]
+      ],
+      "returns": "Extrinsic: 1 for a chunk, 0 at end or absent body.",
+      "example": "S OK=$$BODYNEXT^MIOHTTP(.REQ,.CUR,.CH)",
+      "notes": "Initialize CUR with BODYOPEN. A scalar body is returned once when nonempty. Do not free body storage manually.",
+      "doc": "request",
+      "related": [
+        "miohttp-bodyopen",
+        "miohttp-bodylen"
+      ],
+      "slug": "miohttp-bodynext",
+      "name": "BODYNEXT^MIOHTTP",
+      "level": "Documented advanced helper"
+    },
+    {
+      "r": "MIOHTTP",
+      "l": "BODYLEN",
+      "line": 895,
+      "cat": "Streaming",
+      "sig": "S BYTES=$$BODYLEN^MIOHTTP(.REQ)",
+      "summary": "Read the recorded body byte length.",
+      "params": [
+        [
+          ".REQ",
+          "Parsed request array."
+        ]
+      ],
+      "returns": "Extrinsic: numeric REQ(\"body\",\"len\"), defaults to zero.",
+      "example": "S BYTES=$$BODYLEN^MIOHTTP(.REQ)",
+      "notes": "This is parsed length metadata, not a substitute for limits when processing data.",
+      "doc": "request",
+      "related": [
+        "mio-body",
+        "miohttp-bodyopen"
+      ],
+      "slug": "miohttp-bodylen",
+      "name": "BODYLEN^MIOHTTP",
+      "level": "Documented advanced helper"
+    },
+    {
+      "r": "MIOROUTE",
+      "l": "MATCH",
+      "line": 270,
+      "cat": "Routing internals",
+      "sig": "S OK=$$MATCH^MIOROUTE(METHOD,PATH,.PARAMS,.HANDLER,.ROUTEPAT)",
+      "summary": "Resolve a route from the compiled router.",
+      "params": [
+        [
+          "METHOD",
+          "HTTP method or router method."
+        ],
+        [
+          "PATH",
+          "Request path."
+        ],
+        [
+          ".PARAMS",
+          "Output matched parameters."
+        ],
+        [
+          ".HANDLER",
+          "Output trusted handler entry reference."
+        ],
+        [
+          ".ROUTEPAT",
+          "Output route pattern."
+        ]
+      ],
+      "returns": "Extrinsic: match result; outputs populated on match.",
+      "example": "N P,H,R,OK\nS OK=$$MATCH^MIOROUTE(\"GET\",\"/customers/42\",.P,.H,.R)",
+      "notes": "Requires initialized, compiled routes. Matching alone does not enforce authorization. This is an advanced router helper, not a substitute for dispatch.",
+      "doc": "routing",
+      "related": [
+        "mio-route",
+        "mio-initx"
+      ],
+      "slug": "mioroute-match",
+      "name": "MATCH^MIOROUTE",
+      "level": "Documented advanced helper"
+    },
+    {
+      "r": "MIOFNC",
+      "l": "DECODEFORM",
+      "line": 14,
+      "cat": "Forms",
+      "sig": "D DECODEFORM^MIOFNC(IN,.OUT)",
+      "summary": "Decode a bounded application/x-www-form-urlencoded string.",
+      "params": [
+        [
+          "IN",
+          "Encoded form string."
+        ],
+        [
+          ".OUT",
+          "Output array, killed at entry. Repeated names preserve first scalar and indexed values."
+        ]
+      ],
+      "returns": "Procedure; no explicit error return.",
+      "example": "N FORM\nD DECODEFORM^MIOFNC(\"a=1&a=2&b=two+words\",.FORM)\nW FORM(\"a\",0),!",
+      "notes": "Repeated key: OUT(name,0) is count, OUT(name,1..n) values. Empty names ignored; validate decoded keys and values. Bound input before decoding.",
+      "doc": "request",
+      "related": [
+        "mio-body",
+        "mio-query"
+      ],
+      "slug": "miofnc-decodeform",
+      "name": "DECODEFORM^MIOFNC",
+      "level": "Documented advanced helper"
+    },
+    {
+      "r": "MIOWS",
+      "l": "SENDTEXT",
+      "line": 219,
+      "cat": "WebSockets",
+      "sig": "D SENDTEXT^MIOWS(.DEV,TXT)",
+      "summary": "Send a WebSocket text frame on an upgraded connection.",
+      "params": [
+        [
+          ".DEV",
+          "Active upgraded connection device."
+        ],
+        [
+          "TXT",
+          "Bounded text payload."
+        ]
+      ],
+      "returns": "Procedure; writes a final text frame.",
+      "example": "D SENDTEXT^MIOWS(.DEV,\"Hello\")",
+      "notes": "Use within a registered WebSocket message handler, not an HTTP response handler. Enforce application authorization and appropriate message size and encoding.",
+      "doc": "routing",
+      "related": [
+        "mio-ws"
+      ],
+      "slug": "miows-sendtext",
+      "name": "SENDTEXT^MIOWS",
+      "level": "Documented advanced helper"
+    }
+  ]
+}

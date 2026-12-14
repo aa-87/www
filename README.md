@@ -1,6 +1,6 @@
 # MUMPS.IO — developer portal
 
-Milestone 0.2. A native MIOWS SSR website for intermediate and advanced M developers. Maintained by Ahmed Abdelrazek.
+Milestone 0.3. A native MIOWS SSR website for intermediate and advanced M developers. Maintained by Ahmed Abdelrazek.
 
 ## Run locally
 
@@ -27,10 +27,18 @@ With the server running: `bash scripts/smoke.sh`. With it stopped, in a disposab
 
 ## Architecture
 
-MIOWEB registers seven GET routes via the trusted application hook. MIOTPL renders pages with shared head and footer partials. The static mount is /public, rooted in public. Search input is bounded and never inserted into template contexts; no visitor code execution, accounts, or third-party assets. Theme preference is local to the browser. The guide serves 16 local SSR documentation pages from the pinned upstream source. Original Markdown and MIT license are preserved in content/upstream. Generated templates encode literal Mustache braces as HTML entities; native search uses a bounded case-insensitive phrase scan of a generated M catalog. No external search service or runtime is needed. The documentation is a curated snapshot; update the Markdown, templates and catalog together when changing the upstream pin.
+MIOWEB registers nine GET routes via the trusted application hook. MIOTPL renders pages with shared head and footer partials. The static mount is /public, rooted in public. Search input is bounded and never inserted into template contexts; no visitor code execution, accounts, or third-party assets. Theme preference is local to the browser. The guide serves 16 local SSR documentation pages from the pinned upstream source. Original Markdown and MIT license are preserved in content/upstream. Generated templates encode literal Mustache braces as HTML entities; native search uses a bounded case-insensitive phrase scan of a generated M catalog. No external search service or runtime is needed. The documentation is a curated snapshot; update the Markdown, templates and catalog together when changing the upstream pin.
 
 For deployment, use a dedicated unprivileged account/database, firewall the native port and terminate TLS at a trusted reverse proxy. Review [upstream deployment guidance](https://github.com/aa-87/MIOWS/blob/main/docs/DEPLOYMENT.md). This foundation is not a production security audit.
 
+## API reference (0.3)
+
+Visit /reference for 35 individually documented entry points (23 MIO convenience API entries and 12 selected advanced helpers). Search by routine, label or capability, or browse /reference/contracts. The public-facing namespace deliberately avoids /api/ because MIOWS protects that prefix by default. Existing /docs/api remains the upstream guide.
+
+MIOWEBA owns a fixed catalog and resolves only known slugs; search is a bounded, case-insensitive phrase scan and never sends the query into MIOTPL. Static entry templates preserve literal M examples, including Mustache braces, without evaluating visitor text. Each entry links to the exact pinned routine and source line. content/api-reference.json preserves the curated metadata used to build the pages and catalog. Update metadata, templates, tests and M catalog together on an upstream revision change. These are reviewed examples, not standalone executable tests. Advanced helper documentation does not imply a new stability promise.
+
+Native tests render each entry and check catalog, lookup, search and route registration; HTTP smoke tests cover all reference URLs and basic negative cases. Clear only the website's MIOTPL cache after stopping the dedicated instance if old templates remain.
+
 ## Next milestone
 
-0.3: indexed public API reference with signatures, contracts and source links.
+0.4: interactive laboratory with bounded, predefined demonstrations.

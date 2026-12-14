@@ -1,0 +1,10 @@
+{{> head}}
+<div class="docshell">{{> refnav}}<article class="docbody"><p class="eyebrow">MIO / RESPONSES</p><h1><code>HTML^MIO</code></h1><p class="lead">Send a raw HTML scalar.</p><p class="note">Public convenience API · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIO.m#L213">Pinned source / line 213 ↗</a></p>{{> refsearch}}
+<h2 id="signature">Signature</h2><pre><code>D HTML^MIO(.DEV,.CONF,.CTX,OUT,STATUS)</code></pre>
+<h2 id="parameters">Parameters</h2><div class="table-scroll"><table><thead><tr><th scope="col">Argument</th><th scope="col">Contract</th></tr></thead><tbody><tr><td><code>.DEV</code></td><td>Connection device; supplied by reference.</td></tr><tr><td><code>.CONF</code></td><td>Effective server configuration; by reference.</td></tr><tr><td><code>.CTX</code></td><td>Request execution context; by reference. Response helpers update CTX(&quot;status&quot;).</td></tr><tr><td><code>OUT</code></td><td>Bounded scalar response.</td></tr><tr><td><code>STATUS</code></td><td>Optional HTTP status, defaults to 200.</td></tr></tbody></table></div>
+<h2 id="returns">Return and error contract</h2><p>Procedure; sends the HTTP response and updates request status.</p>
+<h2 id="example">Example</h2><pre><code>D HTML^MIO(.DEV,.CONF,.CTX,&quot;&lt;h1&gt;Hello&lt;/h1&gt;&quot;)</code></pre>
+<h2 id="notes">Usage and limitations</h2><p>HTML is sent as supplied; do not concatenate untrusted markup. Write exactly one response, then QUIT.</p>
+<h2 id="related">Related reference</h2><div class="resource"><a href="/reference/mio-text"><code>TEXT^MIO</code></a><a href="/reference/mio-json"><code>JSON^MIO</code></a><a href="/reference/mio-render"><code>RENDER^MIO</code></a><a href="/docs/response">Developer guide →</a><a href="/reference/contracts">Handler &amp; array contracts →</a></div>
+<p class="note">Examples are illustrative fragments in the appropriate application or development context, not standalone production programs.</p></article></div>
+{{> foot}}

@@ -1,0 +1,12 @@
+{{> head}}
+<div class="docshell">{{> refnav}}<article class="docbody"><p class="eyebrow">MIOFNC / FORMS</p><h1><code>DECODEFORM^MIOFNC</code></h1><p class="lead">Decode a bounded application/x-www-form-urlencoded string.</p><p class="note">Documented advanced helper · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOFNC.m#L14">Pinned source / line 14 ↗</a></p>{{> refsearch}}
+<h2 id="signature">Signature</h2><pre><code>D DECODEFORM^MIOFNC(IN,.OUT)</code></pre>
+<h2 id="parameters">Parameters</h2><div class="table-scroll"><table><thead><tr><th scope="col">Argument</th><th scope="col">Contract</th></tr></thead><tbody><tr><td><code>IN</code></td><td>Encoded form string.</td></tr><tr><td><code>.OUT</code></td><td>Output array, killed at entry. Repeated names preserve first scalar and indexed values.</td></tr></tbody></table></div>
+<h2 id="returns">Return and error contract</h2><p>Procedure; no explicit error return.</p>
+<h2 id="example">Example</h2><pre><code>N FORM
+D DECODEFORM^MIOFNC(&quot;a=1&amp;a=2&amp;b=two+words&quot;,.FORM)
+W FORM(&quot;a&quot;,0),!</code></pre>
+<h2 id="notes">Usage and limitations</h2><p>Repeated key: OUT(name,0) is count, OUT(name,1..n) values. Empty names ignored; validate decoded keys and values. Bound input before decoding.</p>
+<h2 id="related">Related reference</h2><div class="resource"><a href="/reference/mio-body"><code>BODY^MIO</code></a><a href="/reference/mio-query"><code>QUERY^MIO</code></a><a href="/docs/request">Developer guide →</a><a href="/reference/contracts">Handler &amp; array contracts →</a></div>
+<p class="note">Examples are illustrative fragments in the appropriate application or development context, not standalone production programs.</p></article></div>
+{{> foot}}
