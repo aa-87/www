@@ -11,6 +11,10 @@ args=parser.parse_args()
 os.chdir(Path(__file__).resolve().parents[1])
 def emit(path,content):
     path=Path(path)
+    # MIOTPL's pinned file reader uses byte-mode input but character-mode
+    # $CHAR. ASCII entities preserve the visible text in either runtime mode.
+    if path.suffix==".html":
+        content="".join(c if ord(c)<128 else "&#"+str(ord(c))+";" for c in content)
     if args.check:
         if not path.is_file() or path.read_text()!=content:
             raise SystemExit("Generated file drift: "+str(path))

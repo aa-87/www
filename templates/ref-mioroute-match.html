@@ -1,11 +1,11 @@
 {{> head}}
-<div class="docshell">{{> refnav}}<article class="docbody"><p class="eyebrow">MIOROUTE / ROUTING INTERNALS</p><h1><code>MATCH^MIOROUTE</code></h1><p class="lead">Resolve a route from the compiled router.</p><p class="note">Documented advanced helper · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOROUTE.m#L270">Pinned source / line 270 ↗</a></p>{{> refsearch}}
+<div class="docshell">{{> refnav}}<article class="docbody"><p class="eyebrow">MIOROUTE / ROUTING INTERNALS</p><h1><code>MATCH^MIOROUTE</code></h1><p class="lead">Resolve a route from the compiled router.</p><p class="note">Documented advanced helper &#183; <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOROUTE.m#L270">Pinned source / line 270 &#8599;</a></p>{{> refsearch}}
 <h2 id="signature">Signature</h2><pre><code>S OK=$$MATCH^MIOROUTE(METHOD,PATH,.PARAMS,.HANDLER,.ROUTEPAT)</code></pre>
 <h2 id="parameters">Parameters</h2><div class="table-scroll"><table><thead><tr><th scope="col">Argument</th><th scope="col">Contract</th></tr></thead><tbody><tr><td><code>METHOD</code></td><td>HTTP method or router method.</td></tr><tr><td><code>PATH</code></td><td>Request path.</td></tr><tr><td><code>.PARAMS</code></td><td>Output matched parameters.</td></tr><tr><td><code>.HANDLER</code></td><td>Output trusted handler entry reference.</td></tr><tr><td><code>.ROUTEPAT</code></td><td>Output route pattern.</td></tr></tbody></table></div>
 <h2 id="returns">Return and error contract</h2><p>Extrinsic: match result; outputs populated on match.</p>
 <h2 id="example">Example</h2><pre><code>N P,H,R,OK
 S OK=$$MATCH^MIOROUTE(&quot;GET&quot;,&quot;/customers/42&quot;,.P,.H,.R)</code></pre>
 <h2 id="notes">Usage and limitations</h2><p>Requires initialized, compiled routes. Matching alone does not enforce authorization. This is an advanced router helper, not a substitute for dispatch.</p>
-<h2 id="related">Related reference</h2><div class="resource"><a href="/reference/mio-route"><code>ROUTE^MIO</code></a><a href="/reference/mio-initx"><code>INITX^MIO</code></a><a href="/docs/routing">Developer guide →</a><a href="/reference/contracts">Handler &amp; array contracts →</a></div>
+<h2 id="related">Related reference</h2><div class="resource"><a href="/reference/mio-route"><code>ROUTE^MIO</code></a><a href="/reference/mio-initx"><code>INITX^MIO</code></a><a href="/docs/routing">Developer guide &#8594;</a><a href="/reference/contracts">Handler &amp; array contracts &#8594;</a></div>
 <p class="note">Examples are illustrative fragments in the appropriate application or development context, not standalone production programs.</p></article></div>
 {{> foot}}

@@ -3,7 +3,7 @@
 <p class="eyebrow">Standalone utilities / MIOFNC</p>
 <h1>MIOFNC: decode form and URL data</h1>
 <p class="lead">Decode a query-style or application/x-www-form-urlencoded string into a native M array for a CLI import, stored request fixture, or internal application.</p>
-<p class="note">Source-pinned reference · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOFNC.m">MIOFNC.m @ 89eddb3 ↗</a> · <a href="/utilities#utility-setup">Setup</a></p>
+<p class="note">Source-pinned reference &#183; <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOFNC.m">MIOFNC.m @ 89eddb3 &#8599;</a> &#183; <a href="/utilities#utility-setup">Setup</a></p>
 <h2 id="dependencies">Dependencies and setup</h2><p class="utility-dependency">MIOFNC.m only. No MIOHTTP request or connection object. The URL decoder uses $ZCHAR for percent-decoded bytes.</p>
 <h2 id="signature">Entry points and contracts</h2><div class="table-scroll"><table><thead><tr><th scope="col">Signature</th><th scope="col">Arguments, return values and behavior</th></tr></thead><tbody>
 <tr><td><code>D DECODEFORM^MIOFNC(IN,.OUT)</code></td><td>Clears OUT and splits '&amp;' and legacy ';' pairs. Decodes keys and values, omits empty keys. A first occurrence is OUT(key); repeated keys additionally have OUT(key,0) count and numbered values in order.</td></tr>
@@ -67,8 +67,8 @@ W TEXT,!</code></pre>
 <li>Percent decoding yields bytes. Decide the character encoding at your application boundary and validate UTF-8 if that is your chosen input format. Never accept decoded paths or references without independent validation.</li>
 </ul>
 <h2 id="related">Related resources</h2><div class="resource">
-<a href="/reference/miofnc-decodeform">Form API contract →</a>
-<a href="/utilities/json">JSON utility →</a>
-<a href="/docs/request">Request handling guide →</a>
+<a href="/reference/miofnc-decodeform">Form API contract &#8594;</a>
+<a href="/utilities/json">JSON utility &#8594;</a>
+<a href="/docs/request">Request handling guide &#8594;</a>
 </div></article></div>
 {{> foot}}

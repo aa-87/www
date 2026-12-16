@@ -72,6 +72,7 @@ def main():
     pages = {}
     for path, name in PAGES.items():
         html = expand(name)
+        check(html.isascii(), path+" non-ASCII template source: use HTML entities for pinned MIOTPL byte reader")
         page = Page(html)
         pages[path] = page
         check(page.h1==1, path+" expected one h1")

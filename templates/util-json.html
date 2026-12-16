@@ -3,9 +3,9 @@
 <p class="eyebrow">Standalone utilities / MIOJSON</p>
 <h1>JSON: M arrays in, JSON out</h1>
 <p class="lead">Read and write JSON data directly in a batch process, import script or native M application. These routines are independent of MIO's HTTP response API.</p>
-<p class="note">Source-pinned reference · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOJSON.m">MIOJSON.m @ 89eddb3 ↗</a> · <a href="/utilities#utility-setup">Setup</a></p>
+<p class="note">Source-pinned reference &#183; <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOJSON.m">MIOJSON.m @ 89eddb3 &#8599;</a> &#183; <a href="/utilities#utility-setup">Setup</a></p>
 <h2 id="dependencies">Dependencies and setup</h2><p class="utility-dependency">MIOJSON.m (decode facade), MIOJSON1.m (scalar encode facade), MIOJSON2.m (codec), MIOUTIL.m (escaping helpers), plus the standard YottaDB %DH and %HD conversion routines. No HTTP device or request context.</p>
-<p class="note">Codec source: <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOJSON1.m">MIOJSON1.m</a> · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOJSON2.m">MIOJSON2.m</a> · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOUTIL.m">MIOUTIL.m</a></p>
+<p class="note">Codec source: <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOJSON1.m">MIOJSON1.m</a> &#183; <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOJSON2.m">MIOJSON2.m</a> &#183; <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOUTIL.m">MIOUTIL.m</a></p>
 <h2 id="signature">Entry points and contracts</h2><div class="table-scroll"><table><thead><tr><th scope="col">Signature</th><th scope="col">Arguments, return values and behavior</th></tr></thead><tbody>
 <tr><td><code>S OK=$$DECODE^MIOJSON(JSON,.OUT,.ERR)</code></td><td>Decode a bounded JSON scalar into OUT. 1 on success, 0 on reported error. On success OUT is replaced; on failure an old OUT may remain. Clear OUT and ERR beforehand.</td></tr>
 <tr><td><code>D DECODE^MIOJSON(JSON,.OUT,.ERR)</code></td><td>Same decoder as a procedure; check ERR. ERR("error") holds a message and ERR("pos") is not necessarily a useful position.</td></tr>
@@ -97,8 +97,8 @@ W $D(ERR("error")),!</code></pre>
 <li>Legacy codec behavior is source-pinned, not a claim of complete RFC 8259 conformance. Do not use it as a substitute for strict parsing/validation at a security boundary.</li>
 </ul>
 <h2 id="related">Related resources</h2><div class="resource">
-<a href="/reference/mio-json">JSON response API →</a>
-<a href="/lab#lab-json">JSON laboratory →</a>
-<a href="/reference/contracts">M array contracts →</a>
+<a href="/reference/mio-json">JSON response API &#8594;</a>
+<a href="/lab#lab-json">JSON laboratory &#8594;</a>
+<a href="/reference/contracts">M array contracts &#8594;</a>
 </div></article></div>
 {{> foot}}

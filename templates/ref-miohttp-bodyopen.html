@@ -1,5 +1,5 @@
 {{> head}}
-<div class="docshell">{{> refnav}}<article class="docbody"><p class="eyebrow">MIOHTTP / STREAMING</p><h1><code>BODYOPEN^MIOHTTP</code></h1><p class="lead">Initialize a cursor for request body iteration.</p><p class="note">Documented advanced helper · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOHTTP.m#L875">Pinned source / line 875 ↗</a></p>{{> refsearch}}
+<div class="docshell">{{> refnav}}<article class="docbody"><p class="eyebrow">MIOHTTP / STREAMING</p><h1><code>BODYOPEN^MIOHTTP</code></h1><p class="lead">Initialize a cursor for request body iteration.</p><p class="note">Documented advanced helper &#183; <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOHTTP.m#L875">Pinned source / line 875 &#8599;</a></p>{{> refsearch}}
 <h2 id="signature">Signature</h2><pre><code>D BODYOPEN^MIOHTTP(.REQ,.CUR)</code></pre>
 <h2 id="parameters">Parameters</h2><div class="table-scroll"><table><thead><tr><th scope="col">Argument</th><th scope="col">Contract</th></tr></thead><tbody><tr><td><code>.REQ</code></td><td>Parsed request array.</td></tr><tr><td><code>.CUR</code></td><td>Output cursor initialized to zero.</td></tr></tbody></table></div>
 <h2 id="returns">Return and error contract</h2><p>Procedure; no scalar return.</p>
@@ -8,6 +8,6 @@ D BODYOPEN^MIOHTTP(.REQ,.CUR)
 F  Q:'$$BODYNEXT^MIOHTTP(.REQ,.CUR,.CH)  D
 . ; Process CH without concatenating the full body.</code></pre>
 <h2 id="notes">Usage and limitations</h2><p>Do not retain request-owned references beyond the handler. The server frees body storage after dispatch.</p>
-<h2 id="related">Related reference</h2><div class="resource"><a href="/reference/miohttp-bodynext"><code>BODYNEXT^MIOHTTP</code></a><a href="/reference/miohttp-bodylen"><code>BODYLEN^MIOHTTP</code></a><a href="/reference/mio-body"><code>BODY^MIO</code></a><a href="/docs/request">Developer guide →</a><a href="/reference/contracts">Handler &amp; array contracts →</a></div>
+<h2 id="related">Related reference</h2><div class="resource"><a href="/reference/miohttp-bodynext"><code>BODYNEXT^MIOHTTP</code></a><a href="/reference/miohttp-bodylen"><code>BODYLEN^MIOHTTP</code></a><a href="/reference/mio-body"><code>BODY^MIO</code></a><a href="/docs/request">Developer guide &#8594;</a><a href="/reference/contracts">Handler &amp; array contracts &#8594;</a></div>
 <p class="note">Examples are illustrative fragments in the appropriate application or development context, not standalone production programs.</p></article></div>
 {{> foot}}

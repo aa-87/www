@@ -3,7 +3,7 @@
 <p class="eyebrow">Standalone utilities / MIOSHA256</p>
 <h1>MIOSHA256: SHA-256 and HMAC</h1>
 <p class="lead">Compute reproducible digests for bounded byte strings and ordered chunk trees, as well as keyed HMAC-SHA256 values. This is pure M, with no external hashing program.</p>
-<p class="note">Source-pinned reference · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOSHA256.m">MIOSHA256.m @ 89eddb3 ↗</a> · <a href="/utilities#utility-setup">Setup</a></p>
+<p class="note">Source-pinned reference &#183; <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOSHA256.m">MIOSHA256.m @ 89eddb3 &#8599;</a> &#183; <a href="/utilities#utility-setup">Setup</a></p>
 <h2 id="dependencies">Dependencies and setup</h2><p class="utility-dependency">MIOSHA256.m, YottaDB database, and byte-oriented M character mode for the pinned implementation. First use initializes lookup tables in ^MIO("MIOSHA256",...). Initialize once in a controlled environment before concurrent calls; do not erase tables while in use.</p>
 <h2 id="signature">Entry points and contracts</h2><div class="table-scroll"><table><thead><tr><th scope="col">Signature</th><th scope="col">Arguments, return values and behavior</th></tr></thead><tbody>
 <tr><td><code>$$SHA256^MIOSHA256(DATA) / $$SHA256RAW^MIOSHA256(DATA)</code></td><td>Returns 64 lowercase hex characters or 32 raw digest bytes. DATA is a bounded byte string.</td></tr>
@@ -80,9 +80,9 @@ W $$RAW2HEX^MIOSHA256(RAW),!</code></pre>
 <li>First-use table construction modifies database globals; shared initialization must be coordinated. SHA256REF walks all scalar nodes beneath a trusted root. Never accept an arbitrary global reference from untrusted users. Keep individual chunks comfortably below MAXSTRING; HMACRAW builds a bounded ipad+message string.</li>
 </ul>
 <h2 id="related">Related resources</h2><div class="resource">
-<a href="/utilities/sha1">Legacy SHA-1 →</a>
-<a href="/utilities/base64url">Base64URL →</a>
-<a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOSHA256T.m">Pinned SHA-256 test vectors →</a>
-<a href="/engineering/security">Security engineering →</a>
+<a href="/utilities/sha1">Legacy SHA-1 &#8594;</a>
+<a href="/utilities/base64url">Base64URL &#8594;</a>
+<a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOSHA256T.m">Pinned SHA-256 test vectors &#8594;</a>
+<a href="/engineering/security">Security engineering &#8594;</a>
 </div></article></div>
 {{> foot}}

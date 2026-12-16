@@ -5,9 +5,9 @@
 <h2 id="code">Code and contract</h2><pre><code>// Browser fragment, after opening a trusted socket:
 socket.onmessage = function (e) &#123; output.textContent = e.data; &#125;;
 socket.onclose = function () &#123; status.textContent = 'Closed'; &#125;;</code></pre><p class="note">Illustrative fragment in its stated application or local test context; not a standalone production program. Use fictional data and a dedicated development database.</p>
-<h2 id="exercise">Try it</h2><p>Inspect the lab's one-shot transcript, then plan what the client should display on timeout.</p><div class="resource"><a href="/examples/realtime">Read the supporting reference → <span>/examples/realtime</span></a><a href="/lab#lab-ws">Open the companion resource → <span>/lab#lab-ws</span></a></div>
+<h2 id="exercise">Try it</h2><p>Inspect the lab's one-shot transcript, then plan what the client should display on timeout.</p><div class="resource"><a href="/examples/realtime">Read the supporting reference &#8594; <span>/examples/realtime</span></a><a href="/lab#lab-ws">Open the companion resource &#8594; <span>/lab#lab-ws</span></a></div>
 <h2 id="knowledge-check">Check your understanding</h2><p>Should receiving an arbitrary server string insert it as HTML?</p><details class="academy-answer"><summary>Reveal explanation</summary><p>No; use textContent unless the content has a separately trusted HTML contract.</p></details>
 <div class="academy-complete"><button type="button" id="academy-complete" hidden aria-pressed="false">Mark lesson complete</button><p id="academy-lesson-status" role="status">Self-paced lesson; completion is self-reported.</p></div>
-<nav class="academy-pager" aria-label="Lesson navigation"><a class="secondary" href="/academy/limits">← Bound frames and idle time</a><a class="primary" href="/academy/trust">Define trust boundaries →</a></nav></article></div>
+<nav class="academy-pager" aria-label="Lesson navigation"><a class="secondary" href="/academy/limits">&#8592; Bound frames and idle time</a><a class="primary" href="/academy/trust">Define trust boundaries &#8594;</a></nav></article></div>
 <script src="/public/academy.js" defer></script>
 {{> foot}}

@@ -1,10 +1,10 @@
 {{> head}}
-<div class="docshell">{{> refnav}}<article class="docbody"><p class="eyebrow">MIOWS / WEBSOCKETS</p><h1><code>SENDTEXT^MIOWS</code></h1><p class="lead">Send a WebSocket text frame on an upgraded connection.</p><p class="note">Documented advanced helper · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOWS.m#L219">Pinned source / line 219 ↗</a></p>{{> refsearch}}
+<div class="docshell">{{> refnav}}<article class="docbody"><p class="eyebrow">MIOWS / WEBSOCKETS</p><h1><code>SENDTEXT^MIOWS</code></h1><p class="lead">Send a WebSocket text frame on an upgraded connection.</p><p class="note">Documented advanced helper &#183; <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOWS.m#L219">Pinned source / line 219 &#8599;</a></p>{{> refsearch}}
 <h2 id="signature">Signature</h2><pre><code>D SENDTEXT^MIOWS(.DEV,TXT)</code></pre>
 <h2 id="parameters">Parameters</h2><div class="table-scroll"><table><thead><tr><th scope="col">Argument</th><th scope="col">Contract</th></tr></thead><tbody><tr><td><code>.DEV</code></td><td>Active upgraded connection device.</td></tr><tr><td><code>TXT</code></td><td>Bounded text payload.</td></tr></tbody></table></div>
 <h2 id="returns">Return and error contract</h2><p>Procedure; writes a final text frame.</p>
 <h2 id="example">Example</h2><pre><code>D SENDTEXT^MIOWS(.DEV,&quot;Hello&quot;)</code></pre>
 <h2 id="notes">Usage and limitations</h2><p>Use within a registered WebSocket message handler, not an HTTP response handler. Enforce application authorization and appropriate message size and encoding.</p>
-<h2 id="related">Related reference</h2><div class="resource"><a href="/reference/mio-ws"><code>WS^MIO</code></a><a href="/docs/routing">Developer guide →</a><a href="/reference/contracts">Handler &amp; array contracts →</a></div>
+<h2 id="related">Related reference</h2><div class="resource"><a href="/reference/mio-ws"><code>WS^MIO</code></a><a href="/docs/routing">Developer guide &#8594;</a><a href="/reference/contracts">Handler &amp; array contracts &#8594;</a></div>
 <p class="note">Examples are illustrative fragments in the appropriate application or development context, not standalone production programs.</p></article></div>
 {{> foot}}

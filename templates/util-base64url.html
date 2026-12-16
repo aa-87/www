@@ -3,7 +3,7 @@
 <p class="eyebrow">Standalone utilities / MIOSJWT</p>
 <h1>MIOSJWT: Base64URL encoding</h1>
 <p class="lead">Represent bounded byte strings using URL-safe Base64 without padding. The low-level encoding helpers do not need HTTP, JWT secrets or an authentication configuration.</p>
-<p class="note">Source-pinned reference · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOSJWT.m">MIOSJWT.m @ 89eddb3 ↗</a> · <a href="/utilities#utility-setup">Setup</a></p>
+<p class="note">Source-pinned reference &#183; <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOSJWT.m">MIOSJWT.m @ 89eddb3 &#8599;</a> &#183; <a href="/utilities#utility-setup">Setup</a></p>
 <h2 id="dependencies">Dependencies and setup</h2><p class="utility-dependency">MIOSJWT.m; include MIOSHA256.m for the routine's separate signing helpers. The encoding calls below do not invoke the hash routine. Use M byte mode for binary inputs because the implementation uses character-oriented operations.</p>
 <h2 id="signature">Entry points and contracts</h2><div class="table-scroll"><table><thead><tr><th scope="col">Signature</th><th scope="col">Arguments, return values and behavior</th></tr></thead><tbody>
 <tr><td><code>$$B64URLE^MIOSJWT(RAW)</code></td><td>Encodes bytes using the URL-safe alphabet (- and _) and strips trailing equals signs.</td></tr>
@@ -51,7 +51,7 @@ W $ZLENGTH(RAW),!</code></pre>
 <li>Keep data bounded. The implementation uses character operations with intended byte strings; check runtime character mode before processing binary data.</li>
 </ul>
 <h2 id="related">Related resources</h2><div class="resource">
-<a href="/utilities/sha256">SHA-256 and HMAC →</a>
-<a href="/engineering/security">Authentication architecture →</a>
+<a href="/utilities/sha256">SHA-256 and HMAC &#8594;</a>
+<a href="/engineering/security">Authentication architecture &#8594;</a>
 </div></article></div>
 {{> foot}}

@@ -3,10 +3,10 @@
 <p class="eyebrow">Standalone utilities / MIOTPL</p>
 <h1>MIOTPL: compile, reuse and stream</h1>
 <p class="lead">Compile trusted source once into a token array, then evaluate with different contexts. Separate rendering from delivery: write chunks to a file, a global, or another consumer.</p>
-<p class="note">Source-pinned reference · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOTPL.m">MIOTPL.m @ 89eddb3 ↗</a> · <a href="/utilities#utility-setup">Setup</a></p>
+<p class="note">Source-pinned reference &#183; <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOTPL.m">MIOTPL.m @ 89eddb3 &#8599;</a> &#183; <a href="/utilities#utility-setup">Setup</a></p>
 <h2 id="dependencies">Dependencies and setup</h2><p class="utility-dependency">MIOTPL.m and an initialized YottaDB database. Local token and output arrays are suitable for bounded examples; named-template cache lives in ^MIO; evaluation uses job-private ^TMP. References must be owned by the caller.</p>
 <h2 id="signature">Entry points and contracts</h2><div class="table-scroll"><table><thead><tr><th scope="col">Signature</th><th scope="col">Arguments, return values and behavior</th></tr></thead><tbody>
-<tr><td><code>D COMPILE^MIOTPL(TEXT,.TOK,.ERR)</code></td><td>Trusted inline text → local token array. Check ERR before evaluating; internal token structure is version-specific.</td></tr>
+<tr><td><code>D COMPILE^MIOTPL(TEXT,.TOK,.ERR)</code></td><td>Trusted inline text &#8594; local token array. Check ERR before evaluating; internal token structure is version-specific.</td></tr>
 <tr><td><code>D EVAL^MIOTPL(.TOK,.CONF,.CTX,.OUT,.ERR)</code></td><td>Evaluate the same compiled tokens with a new trusted context into scalar OUT.</td></tr>
 <tr><td><code>D COMPILEA^MIOTPL(.ARR,.TOK,.ERR)</code></td><td>Compile ordered template chunks stored in a local array without concatenating them first.</td></tr>
 <tr><td><code>D COMPREF^MIOTPL(TREF,.TOK,.ERR)</code></td><td>Compile a trusted reference root containing chunks. TREF is a name/reference string, not a dot argument.</td></tr>
@@ -69,9 +69,9 @@ W OUT,!</code></pre>
 <li>Compile/evaluate and reference helpers are advanced source-pinned interfaces; do not mutate token or engine cache internals. Untrusted template inputs and callable-looking context remain unsafe.</li>
 </ul>
 <h2 id="related">Related resources</h2><div class="resource">
-<a href="/utilities/miotpl">Basic rendering →</a>
-<a href="/reference/miotpl-renderany">Public template API →</a>
-<a href="/academy/streaming">Streaming lesson →</a>
-<a href="/engineering/compatibility">Compatibility evidence →</a>
+<a href="/utilities/miotpl">Basic rendering &#8594;</a>
+<a href="/reference/miotpl-renderany">Public template API &#8594;</a>
+<a href="/academy/streaming">Streaming lesson &#8594;</a>
+<a href="/engineering/compatibility">Compatibility evidence &#8594;</a>
 </div></article></div>
 {{> foot}}

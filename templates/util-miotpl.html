@@ -3,7 +3,7 @@
 <p class="eyebrow">Standalone utilities / MIOTPL</p>
 <h1>MIOTPL: render templates anywhere</h1>
 <p class="lead">Generate reports, emails, configuration text or HTML from M arrays without starting MIO. Inline templates take trusted template text; named templates are resolved under your configured directory.</p>
-<p class="note">Source-pinned reference · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOTPL.m">MIOTPL.m @ 89eddb3 ↗</a> · <a href="/utilities#utility-setup">Setup</a></p>
+<p class="note">Source-pinned reference &#183; <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOTPL.m">MIOTPL.m @ 89eddb3 &#8599;</a> &#183; <a href="/utilities#utility-setup">Setup</a></p>
 <h2 id="dependencies">Dependencies and setup</h2><p class="utility-dependency">MIOTPL.m only, plus YottaDB. Rendering uses job-private ^TMP scratch storage; named templates also use ^MIO("TPL","CACHE",...). No HTTP configuration or server startup is required.</p>
 <h2 id="signature">Entry points and contracts</h2><div class="table-scroll"><table><thead><tr><th scope="col">Signature</th><th scope="col">Arguments, return values and behavior</th></tr></thead><tbody>
 <tr><td><code>D START^MIOTPL(.CONF)</code></td><td>Sets defaults for streaming, scalar output and compatibility; optional precompilation if enabled. Not a listener.</td></tr>
@@ -101,9 +101,9 @@ W ERR("code"),!</code></pre>
 <li>Scalar render methods are for small outputs within MAXSTRING. For larger outputs use ordered chunks; see the advanced guide.</li>
 </ul>
 <h2 id="related">Related resources</h2><div class="resource">
-<a href="/utilities/miotpl-advanced">Advanced compilation and streaming →</a>
-<a href="/docs/miotpl">MIOTPL guide →</a>
-<a href="/docs/template-context">Context trust contract →</a>
-<a href="/lab#lab-template">Live template exercises →</a>
+<a href="/utilities/miotpl-advanced">Advanced compilation and streaming &#8594;</a>
+<a href="/docs/miotpl">MIOTPL guide &#8594;</a>
+<a href="/docs/template-context">Context trust contract &#8594;</a>
+<a href="/lab#lab-template">Live template exercises &#8594;</a>
 </div></article></div>
 {{> foot}}

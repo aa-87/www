@@ -5,9 +5,9 @@
 <h2 id="code">Code and contract</h2><pre><code>N RAW,ERR,OK
 S OK=$$BODY^MIO(.REQ,.RAW,.ERR,65536)
 I 'OK D TEXT^MIO(.DEV,.CONF,.CTX,&quot;Invalid body&quot;,400) Q</code></pre><p class="note">Illustrative fragment in its stated application or local test context; not a standalone production program. Use fictional data and a dedicated development database.</p>
-<h2 id="exercise">Try it</h2><p>Read the body reference, then identify the bound in the form-encoded REST example.</p><div class="resource"><a href="/reference/mio-body">Read the supporting reference → <span>/reference/mio-body</span></a><a href="/examples/rest">Open the companion resource → <span>/examples/rest</span></a></div>
+<h2 id="exercise">Try it</h2><p>Read the body reference, then identify the bound in the form-encoded REST example.</p><div class="resource"><a href="/reference/mio-body">Read the supporting reference &#8594; <span>/reference/mio-body</span></a><a href="/examples/rest">Open the companion resource &#8594; <span>/examples/rest</span></a></div>
 <h2 id="knowledge-check">Check your understanding</h2><p>Can a failed BODY call be treated as a partial successful read?</p><details class="academy-answer"><summary>Reveal explanation</summary><p>No; failure returns zero and does not provide partial output.</p></details>
 <div class="academy-complete"><button type="button" id="academy-complete" hidden aria-pressed="false">Mark lesson complete</button><p id="academy-lesson-status" role="status">Self-paced lesson; completion is self-reported.</p></div>
-<nav class="academy-pager" aria-label="Lesson navigation"><a class="secondary" href="/academy/headers">← Inspect headers without trusting them</a><a class="primary" href="/academy/responses">Select status and response type →</a></nav></article></div>
+<nav class="academy-pager" aria-label="Lesson navigation"><a class="secondary" href="/academy/headers">&#8592; Inspect headers without trusting them</a><a class="primary" href="/academy/responses">Select status and response type &#8594;</a></nav></article></div>
 <script src="/public/academy.js" defer></script>
 {{> foot}}
