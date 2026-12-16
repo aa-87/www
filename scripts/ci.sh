@@ -6,7 +6,7 @@ pin=89eddb3a664b3e3e8f6f957beb4a71d4b0511555
 mkdir -p test-results
 python3 scripts/audit.py | tee test-results/audit.log
 python3 scripts/build-utilities.py --check
-bash -n scripts/smoke.sh
+bash -n scripts/smoke.sh scripts/smoke-utilities.sh
 python3 -m py_compile scripts/audit.py scripts/benchmark.py
 for js in public/*.js; do node --check "$js"; done
 work=$(mktemp -d "${TMPDIR:-/tmp}/mioweb-ci.XXXXXXXX")
@@ -60,6 +60,7 @@ for attempt in $(seq 1 30); do
 done
 curl -fsS --max-time 5 http://127.0.0.1:9080/ >/dev/null
 # Rate limits are part of the server; pace full-site checks with a conservative pause.
-bash scripts/smoke.sh 2>&1 | tee "$root/test-results/smoke.log"
+bash scripts/smoke-utilities.sh 2>&1 | tee "$root/test-results/utilities-http.log"
+MIO_UTILITIES_CHECKED=1 bash scripts/smoke.sh 2>&1 | tee "$root/test-results/smoke.log"
 python3 scripts/audit.py --live | tee "$root/test-results/live-audit.log"
 echo "PASS: portal release checks"

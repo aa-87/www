@@ -93,7 +93,7 @@ The examples do not require MIO initialization or a listener. In a disposable Yo
 yottadb -run MIOWEBUT
 ```
 
-The native test exercises 37 fixed examples and verifies their results, plus layout rendering and token reuse. Route/render checks run in MIOWEBT. The fixed examples and guide templates share a development-only generator: edit scripts/build-utilities.py, run it to regenerate, then run it with --check. Documented raw byte operations are intended for M character mode; confirm the runtime before using non-ASCII data. No upstream routine modification is required.
+The native test exercises 37 fixed examples and verifies their results, plus layout rendering and token reuse. Route/render checks run in MIOWEBT; run `bash scripts/smoke-utilities.sh` against the private listener for focused HTTP checks. The fixed examples and guide templates share a development-only generator: edit scripts/build-utilities.py, run it to regenerate, then run it with --check. Documented raw byte operations are intended for M character mode; confirm the runtime before using non-ASCII data. No upstream routine modification is required.
 
 ## Version 1.0 release
 
