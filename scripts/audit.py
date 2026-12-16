@@ -65,7 +65,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true", help="check private loopback server on port 9080")
     args = parser.parse_args()
-    check(len(PAGES)==len(manifest["pages"])==129, "page count or duplicate route")
+    check(len(PAGES)==len(manifest["pages"])==138, "page count or duplicate route")
     catalog = (ROOT/"routines/MIOWEBR.m").read_text()
     actual = re.findall(r'SET A\(\d+,"template"\)="([^"]+)",A\(\d+,"path"\)="([^"]+)"', catalog)
     check(dict((p,t) for t,p in actual)==PAGES and len(actual)==len(PAGES), "M catalog drift")

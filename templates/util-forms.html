@@ -1,0 +1,74 @@
+{{> head}}
+<div class="docshell">{{> utilnav}}<article class="docbody utility-body">
+<p class="eyebrow">Standalone utilities / MIOFNC</p>
+<h1>MIOFNC: decode form and URL data</h1>
+<p class="lead">Decode a query-style or application/x-www-form-urlencoded string into a native M array for a CLI import, stored request fixture, or internal application.</p>
+<p class="note">Source-pinned reference · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOFNC.m">MIOFNC.m @ 89eddb3 ↗</a> · <a href="/utilities#utility-setup">Setup</a></p>
+<h2 id="dependencies">Dependencies and setup</h2><p class="utility-dependency">MIOFNC.m only. No MIOHTTP request or connection object. The URL decoder uses $ZCHAR for percent-decoded bytes.</p>
+<h2 id="signature">Entry points and contracts</h2><div class="table-scroll"><table><thead><tr><th scope="col">Signature</th><th scope="col">Arguments, return values and behavior</th></tr></thead><tbody>
+<tr><td><code>D DECODEFORM^MIOFNC(IN,.OUT)</code></td><td>Clears OUT and splits '&amp;' and legacy ';' pairs. Decodes keys and values, omits empty keys. A first occurrence is OUT(key); repeated keys additionally have OUT(key,0) count and numbered values in order.</td></tr>
+<tr><td><code>$$URLDEC^MIOFNC(X)</code></td><td>Converts plus to space and valid %HH escapes to bytes; malformed percent sequences are preserved as text.</td></tr>
+<tr><td><code>$$ISHEX2^MIOFNC(HH) / $$HEX2DEC^MIOFNC(HH)</code></td><td>Source-pinned validation/conversion for exactly two hexadecimal digits; validate with ISHEX2 before conversion.</td></tr>
+</tbody></table></div>
+<h2 id="examples">Examples and expected output</h2>
+<p>Copy the M commands into an initialized, disposable YottaDB direct-mode session. Each transcript shows the expected result of the fixed commands, not output from a live public shell. A blank line represents an empty string.</p>
+<section class="utility-example" id="example-1"><h3>Decode a form</h3>
+<p>A plus represents a space and %7B%7D decodes to braces.</p>
+<pre class="utility-command"><code>K OUT
+D DECODEFORM^MIOFNC("name=Ada+Lovelace&amp;tag=%7B%7D",.OUT)
+W OUT("name"),!
+W OUT("tag"),!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Decode a form expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W OUT("name"),!</span>
+<span class="utility-result">Ada Lovelace</span>
+<span class="utility-prompt">YDB&gt; W OUT("tag"),!</span>
+<span class="utility-result">&#123;&#125;</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-2"><h3>Preserve duplicate keys</h3>
+<p>The scalar remains the first value. The numbered children preserve every occurrence after duplication starts.</p>
+<pre class="utility-command"><code>K OUT
+D DECODEFORM^MIOFNC("tag=M&amp;tag=JSON&amp;tag=native",.OUT)
+W OUT("tag"),!
+W OUT("tag",0),!
+W OUT("tag",1),!
+W OUT("tag",2),!
+W OUT("tag",3),!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Preserve duplicate keys expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W OUT("tag"),!</span>
+<span class="utility-result">M</span>
+<span class="utility-prompt">YDB&gt; W OUT("tag",0),!</span>
+<span class="utility-result">3</span>
+<span class="utility-prompt">YDB&gt; W OUT("tag",1),!</span>
+<span class="utility-result">M</span>
+<span class="utility-prompt">YDB&gt; W OUT("tag",2),!</span>
+<span class="utility-result">JSON</span>
+<span class="utility-prompt">YDB&gt; W OUT("tag",3),!</span>
+<span class="utility-result">native</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-3"><h3>Decode a component</h3>
+<p>This function decodes form-style components, not an entire URL or arbitrary URI path.</p>
+<pre class="utility-command"><code>S TEXT=$$URLDEC^MIOFNC("two+words%21")
+W TEXT,!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Decode a component expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W TEXT,!</span>
+<span class="utility-result">two words!</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-4"><h3>Malformed percent escape</h3>
+<p>Invalid percent hex is preserved. The helper does not reject malformed input.</p>
+<pre class="utility-command"><code>S TEXT=$$URLDEC^MIOFNC("x%ZZ")
+W TEXT,!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Malformed percent escape expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W TEXT,!</span>
+<span class="utility-result">x%ZZ</span>
+</code></pre></div></section>
+<h2 id="limitations">Usage and limitations</h2><ul>
+<li>For security-sensitive parameters, enforce allowed names, character sets, total size, repeated-key policy and value type. The helper is a decoder rather than a validator.</li>
+<li>Legacy semicolons are separators. Use %3B for a literal semicolon in a value. Empty names are discarded; missing equals means an empty value.</li>
+<li>Percent decoding yields bytes. Decide the character encoding at your application boundary and validate UTF-8 if that is your chosen input format. Never accept decoded paths or references without independent validation.</li>
+</ul>
+<h2 id="related">Related resources</h2><div class="resource">
+<a href="/reference/miofnc-decodeform">Form API contract →</a>
+<a href="/utilities/json">JSON utility →</a>
+<a href="/docs/request">Request handling guide →</a>
+</div></article></div>
+{{> foot}}

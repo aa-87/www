@@ -7,6 +7,7 @@ Status: release implementation; deployment and final acceptance remain operator 
 - [ ] Inspect current website commit and pinned MIOWS revision (89eddb3a664b3e3e8f6f957beb4a71d4b0511555).
 - [ ] Run the Portal release verification workflow and inspect logs.
 - [ ] Run source and live audits and all native/HTTP checks on a private staging instance.
+- [ ] Verify standalone utilities guide transcripts against native MIOWEBUT, setup steps, page copy controls and prominent navigation.
 - [ ] Review mobile layouts at 320, 390, 768 and desktop widths; keyboard focus, skip link, form labels, dark/light contrast, reduced motion and no-JavaScript access.
 - [ ] Verify academy and readiness local storage, reset, clipboard and blocked storage behavior.
 - [ ] Review the security center and the actual reverse proxy, process identity, data directory, secrets, logging and limits.
@@ -19,7 +20,7 @@ Use a dedicated unprivileged identity, database and application root. Keep the n
 
 Stop the existing dedicated instance and verify child processes have exited. Deploy the reviewed website commit, preserving the pinned server dependency. Invalidate only the dedicated MIOTPL cache while stopped. Start under the existing supervisor and inspect logs.
 
-Verify the public homepage, API and Engineering links, all index pages, HTTPS certificate, canonical URLs, /robots.txt, /sitemap.xml, /llms.txt and /llms-full.txt. Submit the sitemap to the search engine consoles after confirming public availability. Check the privacy notice against actual proxy/log retention practices. Run load tests only on private staging.
+Verify the public homepage, API, Engineering and Utilities links, all index pages, HTTPS certificate, canonical URLs, /robots.txt, /sitemap.xml, /llms.txt and /llms-full.txt. Submit the sitemap to the search engine consoles after confirming public availability. Check the privacy notice against actual proxy/log retention practices. Run load tests only on private staging.
 
 ## Roll back
 

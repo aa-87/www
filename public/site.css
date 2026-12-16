@@ -66,3 +66,29 @@ a:hover{text-decoration:underline}
 .docbody h2,.docbody h3,[id]{scroll-margin-top:12px}
 @media(max-width:420px){.mast nav a{min-height:44px}.hero .actions a{flex:1 1 100%;text-align:center}.docsearch div{flex-wrap:wrap}.docsearch input{width:100%;flex:1 1 100%}.docsearch button{min-height:44px}.eng-facts strong{font-size:21px}.eng-facts span{overflow-wrap:anywhere}.foot{gap:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
+
+/* Standalone utility reference */
+.mast nav .nav-utilities{display:inline-flex;align-items:center;justify-content:center;padding:6px 11px;border:1px solid var(--fg);font-weight:700;white-space:nowrap}
+.mast nav .nav-utilities:hover{text-decoration:underline}
+.utility-feature .reference-quick code{font-weight:700}
+.utility-hero{padding-bottom:34px}
+.utility-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.utility-cards article{min-width:0;background:var(--panel);border:1px solid var(--line);padding:clamp(16px,3vw,26px);display:flex;flex-direction:column;align-items:flex-start}
+.utility-cards article .eyebrow{margin:0}
+.utility-cards h3 a{text-decoration:none}
+.utility-cards h3 a:hover{text-decoration:underline}
+.utility-cards article p:not(.eyebrow){color:var(--muted)}
+.utility-cards article code{font-size:12px;overflow-wrap:anywhere}
+.utility-cards article>a{margin-top:auto;padding-top:16px;font-weight:650}
+.utility-nav .eyebrow{margin:18px 0 2px}
+.utility-home{font-size:1rem!important}
+.utility-body .utility-dependency{padding:12px 16px;border-left:3px solid var(--line);background:var(--panel);font-size:14px}
+.utility-body .utility-terminal{margin:12px 0 20px}
+.utility-body .utility-terminal pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+.utility-terminal .utility-prompt{color:#b0cdae}
+.utility-terminal .utility-result{color:#ecf3e9}
+.utility-terminal .terminalbar{flex-wrap:wrap}
+.utility-body .utility-example h3{margin-top:1.6em}
+.utility-body .utility-terminal .copy-code{margin:8px 12px 0 auto;background:#242924;border-color:#738173;color:#ecf3e9}
+@media(max-width:720px){.utility-cards{grid-template-columns:1fr}.mast nav .nav-utilities{padding:8px 10px}.utility-hero{padding-top:32px}.utility-body .utility-terminal pre{padding:12px}}
+@media(max-width:420px){.mast nav .nav-utilities{flex:1 1 100%;text-align:center;padding:8px 5px}}

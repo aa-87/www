@@ -13,6 +13,7 @@ Audience: intermediate and advanced M developers.
 - [Laboratory](https://mumps.io/lab): bounded native demonstrations.
 - [Applications](https://mumps.io/examples): examples and downloadable starter.
 - [Engineering](https://mumps.io/engineering): dated CI evidence, compatibility and deployment guidance.
+- [Standalone utilities](https://mumps.io/utilities): eight source-pinned guides with native examples for templates, JSON, digests, Base64URL and general helpers.
 - [Expanded context](https://mumps.io/llms-full.txt): indexed portal resources.
 - [Pinned upstream LLM bundle](https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/llms-full.txt): authoritative source context.
 

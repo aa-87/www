@@ -4,9 +4,10 @@ RELT(CONF)
  NEW A,I,N,OUT,DATA,ERR,P,H,R,OK,NAME
  DO CAT^MIOWEBR(.A)
  SET N=0,I=0 FOR  SET I=$ORDER(A(I)) QUIT:'I  SET N=N+1
- DO EQ^MIOTASSERT(N,129,"release page count")
+ DO EQ^MIOTASSERT(N,138,"release page count")
  DO XML^MIOWEBR(.OUT)
  DO EQ^MIOTASSERT((OUT["https://mumps.io/engineering"),1,"sitemap engineering")
+ DO EQ^MIOTASSERT((OUT["https://mumps.io/utilities/sha256"),1,"sitemap utilities")
  DO EQ^MIOTASSERT((OUT["/lab/run"),0,"sitemap excludes experiment API")
  DO EQ^MIOTASSERT(($ZLENGTH(OUT)<32768),1,"sitemap bounded")
  DO META^MIOWEBR("home",.DATA)

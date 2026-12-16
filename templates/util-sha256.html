@@ -1,0 +1,88 @@
+{{> head}}
+<div class="docshell">{{> utilnav}}<article class="docbody utility-body">
+<p class="eyebrow">Standalone utilities / MIOSHA256</p>
+<h1>MIOSHA256: SHA-256 and HMAC</h1>
+<p class="lead">Compute reproducible digests for bounded byte strings and ordered chunk trees, as well as keyed HMAC-SHA256 values. This is pure M, with no external hashing program.</p>
+<p class="note">Source-pinned reference · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOSHA256.m">MIOSHA256.m @ 89eddb3 ↗</a> · <a href="/utilities#utility-setup">Setup</a></p>
+<h2 id="dependencies">Dependencies and setup</h2><p class="utility-dependency">MIOSHA256.m, YottaDB database, and byte-oriented M character mode for the pinned implementation. First use initializes lookup tables in ^MIO("MIOSHA256",...). Initialize once in a controlled environment before concurrent calls; do not erase tables while in use.</p>
+<h2 id="signature">Entry points and contracts</h2><div class="table-scroll"><table><thead><tr><th scope="col">Signature</th><th scope="col">Arguments, return values and behavior</th></tr></thead><tbody>
+<tr><td><code>$$SHA256^MIOSHA256(DATA) / $$SHA256RAW^MIOSHA256(DATA)</code></td><td>Returns 64 lowercase hex characters or 32 raw digest bytes. DATA is a bounded byte string.</td></tr>
+<tr><td><code>$$SHA256REF^MIOSHA256(REF) / $$SHA256REFRAW^MIOSHA256(REF)</code></td><td>Hash the value of a trusted reference root and descendant scalar values in $QUERY order, with no separators. Returns hex/raw respectively.</td></tr>
+<tr><td><code>$$HMAC^MIOSHA256(KEY,DATA) / $$HMACRAW^MIOSHA256(KEY,DATA)</code></td><td>Keyed HMAC output as 64 hex or 32 raw bytes. KEY and DATA are byte strings; suitable for bounded input.</td></tr>
+<tr><td><code>$$HMACHEX^MIOSHA256(KEYHEX,DATA)</code></td><td>HMAC with hexadecimal key text. Validate even-length hex before passing it.</td></tr>
+<tr><td><code>D CTXINIT^MIOSHA256(.CTX)</code></td><td>Initialize state. Clears the context and initializes the shared lookup tables if needed.</td></tr>
+<tr><td><code>D UPDATE^MIOSHA256(DATA,.CTX) / S RAW=$$FINAL^MIOSHA256(.CTX)</code></td><td>Feed chunks in order and finalize once. FINAL mutates context and returns the raw digest. Do not reuse a finalized context.</td></tr>
+<tr><td><code>$$HEX2RAW^MIOSHA256(HEX) / $$RAW2HEX^MIOSHA256(BIN)</code></td><td>Convert hex to bytes or bytes to lowercase hex. HEX2RAW pads odd hex lengths and is not strict validation.</td></tr>
+</tbody></table></div>
+<h2 id="examples">Examples and expected output</h2>
+<p>Copy the M commands into an initialized, disposable YottaDB direct-mode session. Each transcript shows the expected result of the fixed commands, not output from a live public shell. A blank line represents an empty string.</p>
+<section class="utility-example" id="example-1"><h3>Standard SHA-256 test vector</h3>
+<p>This is the standard digest of the three ASCII bytes a, b, c.</p>
+<pre class="utility-command"><code>S DIGEST=$$SHA256^MIOSHA256("abc")
+W DIGEST,!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Standard SHA-256 test vector expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W DIGEST,!</span>
+<span class="utility-result">ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-2"><h3>Raw digest length</h3>
+<p>Render hexadecimal in terminals and logs; raw binary may contain control bytes.</p>
+<pre class="utility-command"><code>S RAW=$$SHA256RAW^MIOSHA256("abc")
+W $ZLENGTH(RAW),!
+W $$RAW2HEX^MIOSHA256(RAW),!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Raw digest length expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W $ZLENGTH(RAW),!</span>
+<span class="utility-result">32</span>
+<span class="utility-prompt">YDB&gt; W $$RAW2HEX^MIOSHA256(RAW),!</span>
+<span class="utility-result">ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-3"><h3>HMAC with a published test key</h3>
+<p>Uses RFC 4231 test vector 2. The demonstration key is public, not an application secret.</p>
+<pre class="utility-command"><code>S MAC=$$HMAC^MIOSHA256("Jefe","what do ya want for nothing?")
+W MAC,!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="HMAC with a published test key expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W MAC,!</span>
+<span class="utility-result">5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-4"><h3>HMAC with a hexadecimal key</h3>
+<p>The hex key 4a656665 is the ASCII byte string Jefe; HMAC is identical to the preceding vector.</p>
+<pre class="utility-command"><code>S MAC=$$HMACHEX^MIOSHA256("4a656665","what do ya want for nothing?")
+W MAC,!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="HMAC with a hexadecimal key expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W MAC,!</span>
+<span class="utility-result">5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-5"><h3>Hash ordered chunks</h3>
+<p>A trusted root with ordered numeric children hashes the exact concatenation, without line breaks or delimiters.</p>
+<pre class="utility-command"><code>K CHUNKS
+S CHUNKS(1)="a",CHUNKS(2)="bc"
+S DIGEST=$$SHA256REF^MIOSHA256($NA(CHUNKS))
+W DIGEST,!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Hash ordered chunks expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W DIGEST,!</span>
+<span class="utility-result">ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-6"><h3>Manually stream the same bytes</h3>
+<p>Feed sufficiently small chunks to allow the pending block remainder to be appended. Only finalize once.</p>
+<pre class="utility-command"><code>K HASHCTX
+D CTXINIT^MIOSHA256(.HASHCTX)
+D UPDATE^MIOSHA256("a",.HASHCTX)
+D UPDATE^MIOSHA256("bc",.HASHCTX)
+S RAW=$$FINAL^MIOSHA256(.HASHCTX)
+W $$RAW2HEX^MIOSHA256(RAW),!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Manually stream the same bytes expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W $$RAW2HEX^MIOSHA256(RAW),!</span>
+<span class="utility-result">ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad</span>
+</code></pre></div></section>
+<h2 id="limitations">Usage and limitations</h2><ul>
+<li>A hash is a fingerprint, not encryption, and an unkeyed hash is not proof of authenticity. HMAC requires a secret key and an appropriate verification design; the public test key is for learning only.</li>
+<li>Do not use raw SHA-256, SHA-1 or HMAC alone as a password-storage scheme. Use a maintained password hashing/KDF implementation and a suitable authentication system.</li>
+<li>The pinned SHA-256 uses character-oriented $LENGTH/$ASCII/$CHAR operations internally for intended byte strings. Run binary vectors in YottaDB M mode and verify behavior explicitly before handling non-ASCII or UTF-8 data. Do not claim arbitrary character-mode compatibility.</li>
+<li>First-use table construction modifies database globals; shared initialization must be coordinated. SHA256REF walks all scalar nodes beneath a trusted root. Never accept an arbitrary global reference from untrusted users. Keep individual chunks comfortably below MAXSTRING; HMACRAW builds a bounded ipad+message string.</li>
+</ul>
+<h2 id="related">Related resources</h2><div class="resource">
+<a href="/utilities/sha1">Legacy SHA-1 →</a>
+<a href="/utilities/base64url">Base64URL →</a>
+<a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOSHA256T.m">Pinned SHA-256 test vectors →</a>
+<a href="/engineering/security">Security engineering →</a>
+</div></article></div>
+{{> foot}}

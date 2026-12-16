@@ -1,0 +1,85 @@
+{{> head}}
+<div class="docshell">{{> utilnav}}<article class="docbody utility-body">
+<p class="eyebrow">Standalone utilities / MIOUTIL</p>
+<h1>MIOUTIL: everyday M helpers</h1>
+<p class="lead">Small routines for text, numeric conversions, durations and non-secret request identifiers. Import the routine into a native application without a web server.</p>
+<p class="note">Source-pinned reference · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOUTIL.m">MIOUTIL.m @ 89eddb3 ↗</a> · <a href="/utilities#utility-setup">Setup</a></p>
+<h2 id="dependencies">Dependencies and setup</h2><p class="utility-dependency">MIOUTIL.m; the ESC helper delegates to MIOJSON2.m, which calls REPLACE back in MIOUTIL and uses standard YottaDB conversion routines. The independent examples below require only MIOUTIL.m.</p>
+<h2 id="signature">Entry points and contracts</h2><div class="table-scroll"><table><thead><tr><th scope="col">Signature</th><th scope="col">Arguments, return values and behavior</th></tr></thead><tbody>
+<tr><td><code>$$TRIM^MIOUTIL(S)</code></td><td>Removes leading and trailing ASCII spaces, not arbitrary Unicode whitespace.</td></tr>
+<tr><td><code>$$LOW^MIOUTIL(S) / $$LC^MIOUTIL(S)</code></td><td>YottaDB lowercase conversion. LC applies $GET; LOW expects S.</td></tr>
+<tr><td><code>$$REPLACE^MIOUTIL(S,F,T)</code></td><td>Replace occurrences of substring F with T. Supply a nonempty search string and bound output.</td></tr>
+<tr><td><code>$$DEC2HEX^MIOUTIL(N,W) / $$HEX^MIOUTIL(N,W)</code></td><td>Lowercase hex for nonnegative integer N, padded to at least W places. DEC2HEX width is optional.</td></tr>
+<tr><td><code>$$HEX2DEC^MIOUTIL(HX)</code></td><td>Convert hexadecimal text to decimal, -1 for empty or invalid input.</td></tr>
+<tr><td><code>$$PAD2^MIOUTIL(N) / $$SEC2HMS^MIOUTIL(S)</code></td><td>Zero-pad a nonnegative value below ten; format nonnegative duration seconds as hours:minutes:seconds (can exceed 24 hours).</td></tr>
+<tr><td><code>$$UUID^MIOUTIL()</code></td><td>Pseudo-UUID with 8-4-4-4-12 hex format from $RANDOM. Neither a cryptographic ID nor guaranteed RFC UUID version/variant.</td></tr>
+<tr><td><code>$$NOWISO^MIOUTIL() / $$ISO8601^MIOUTIL()</code></td><td>Local $HOROLOG-derived timestamp formatting. NOWISO adds Z despite not establishing UTC; do not use as authoritative UTC time without timezone handling.</td></tr>
+<tr><td><code>$$NOWMS^MIOUTIL() / $$EPOCHS^MIOUTIL() / $$EPOCHMS^MIOUTIL()</code></td><td>Coarse seconds-derived time helpers; NOWMS is milliseconds since local midnight, not epoch. Epoch-style results depend on $HOROLOG local timezone; not high-resolution or monotonic.</td></tr>
+<tr><td><code>$$URLE^MIOUTIL(S) / $$URLDEC^MIOUTIL(S)</code></td><td>Legacy form-style encode/decode. Use only bounded ASCII inputs; decoder has permissive invalid-hex behavior. Prefer MIOFNC for validated percent pairs.</td></tr>
+<tr><td><code>$$UTF8ENC^MIOUTIL(CP)</code></td><td>Constructs encoded bytes from numeric codepoint, rejecting surrogate/out-of-range values; implementation is character-mode sensitive.</td></tr>
+<tr><td><code>$$READFILE^MIOUTIL(PATH,.OUT,.ERR)</code></td><td>Read lines of a trusted local text file; returns 1/0 for open success/failure. OUT not cleared automatically. Device and file handling must be managed by caller.</td></tr>
+</tbody></table></div>
+<h2 id="examples">Examples and expected output</h2>
+<p>Copy the M commands into an initialized, disposable YottaDB direct-mode session. Each transcript shows the expected result of the fixed commands, not output from a live public shell. A blank line represents an empty string.</p>
+<section class="utility-example" id="example-1"><h3>Trim and lowercase text</h3>
+<p>TRIM removes only spaces, preserving internal whitespace.</p>
+<pre class="utility-command"><code>S TEXT=$$LOW^MIOUTIL($$TRIM^MIOUTIL("  Hello M  "))
+W TEXT,!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Trim and lowercase text expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W TEXT,!</span>
+<span class="utility-result">hello m</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-2"><h3>Replace a substring</h3>
+<p>The source implementation uses piece operations; keep the delimiter nonempty.</p>
+<pre class="utility-command"><code>S TEXT=$$REPLACE^MIOUTIL("a-b-b","b","M")
+W TEXT,!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Replace a substring expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W TEXT,!</span>
+<span class="utility-result">a-M-M</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-3"><h3>Convert hexadecimal</h3>
+<p>Width is a minimum, not truncation. Only use nonnegative integral input for DEC2HEX.</p>
+<pre class="utility-command"><code>S HEX=$$DEC2HEX^MIOUTIL(255,4)
+S VALUE=$$HEX2DEC^MIOUTIL("00ff")
+W HEX,!
+W VALUE,!
+W $$HEX2DEC^MIOUTIL("zz"),!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Convert hexadecimal expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W HEX,!</span>
+<span class="utility-result">00ff</span>
+<span class="utility-prompt">YDB&gt; W VALUE,!</span>
+<span class="utility-result">255</span>
+<span class="utility-prompt">YDB&gt; W $$HEX2DEC^MIOUTIL("zz"),!</span>
+<span class="utility-result">-1</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-4"><h3>Format a duration</h3>
+<p>Suitable for a duration display, not a calendar or UTC timestamp.</p>
+<pre class="utility-command"><code>S TIME=$$SEC2HMS^MIOUTIL(3661)
+W TIME,!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Format a duration expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W TIME,!</span>
+<span class="utility-result">01:01:01</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-5"><h3>Generate a non-secret identifier</h3>
+<p>The actual value changes each call; the output here verifies only the stable shape. Not for sessions, recovery tokens, passwords or secrets.</p>
+<pre class="utility-command"><code>S ID=$$UUID^MIOUTIL()
+W $LENGTH(ID),!
+W $LENGTH(ID,"-"),!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Generate a non-secret identifier expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W $LENGTH(ID),!</span>
+<span class="utility-result">36</span>
+<span class="utility-prompt">YDB&gt; W $LENGTH(ID,"-"),!</span>
+<span class="utility-result">5</span>
+</code></pre></div></section>
+<h2 id="limitations">Usage and limitations</h2><ul>
+<li>The pseudo-UUID uses $RANDOM and does not guarantee uniqueness; use a maintained cryptographically secure generator for sensitive identifiers.</li>
+<li>Time helpers depend on $HOROLOG; avoid treating NOWISO's Z suffix as proof of UTC, or NOWMS/EPOCHMS as precision timing. Use explicit timezone normalization and suitable runtime clocks for those requirements.</li>
+<li>Use fresh output arrays and trusted paths for READFILE. It is a text line reader, not a MAXSTRING-safe binary file stream. Restore the desired I/O device after the call and handle open/read errors.</li>
+<li>Encoding helpers are legacy source-pinned convenience routines. Prefer the dedicated form decoder for percent-encoded form components, and verify binary/UTF-8 behavior in the intended YottaDB mode.</li>
+</ul>
+<h2 id="related">Related resources</h2><div class="resource">
+<a href="/utilities/forms">Form and URL decoding →</a>
+<a href="/utilities/json">JSON codec →</a>
+<a href="/engineering/compatibility">Engineering compatibility →</a>
+</div></article></div>
+{{> foot}}

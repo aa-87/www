@@ -138,6 +138,15 @@ CAT(A)
  SET A(127,"template")="eng-releases",A(127,"path")="/engineering/releases"
  SET A(128,"template")="eng-llm",A(128,"path")="/engineering/llm"
  SET A(129,"template")="eng-readiness",A(129,"path")="/engineering/readiness"
+ SET A(130,"template")="utilities",A(130,"path")="/utilities"
+ SET A(131,"template")="util-miotpl",A(131,"path")="/utilities/miotpl"
+ SET A(132,"template")="util-miotpl-advanced",A(132,"path")="/utilities/miotpl-advanced"
+ SET A(133,"template")="util-json",A(133,"path")="/utilities/json"
+ SET A(134,"template")="util-sha256",A(134,"path")="/utilities/sha256"
+ SET A(135,"template")="util-sha1",A(135,"path")="/utilities/sha1"
+ SET A(136,"template")="util-base64url",A(136,"path")="/utilities/base64url"
+ SET A(137,"template")="util-forms",A(137,"path")="/utilities/forms"
+ SET A(138,"template")="util-helpers",A(138,"path")="/utilities/helpers"
  QUIT
 META(NAME,DATA)
  NEW A,I,P
@@ -207,6 +216,7 @@ CONTEXT(OUT,FULL)
  SET OUT=OUT_"- [Laboratory](https://mumps.io/lab): bounded native demonstrations."_$CHAR(10)
  SET OUT=OUT_"- [Applications](https://mumps.io/examples): examples and downloadable starter."_$CHAR(10)
  SET OUT=OUT_"- [Engineering](https://mumps.io/engineering): dated CI evidence, compatibility and deployment guidance."_$CHAR(10)
+ SET OUT=OUT_"- [Standalone utilities](https://mumps.io/utilities): eight source-pinned guides with native examples for templates, JSON, digests, Base64URL and general helpers."_$CHAR(10)
  SET OUT=OUT_"- [Expanded context](https://mumps.io/llms-full.txt): indexed portal resources."_$CHAR(10)
  SET OUT=OUT_"- [Pinned upstream LLM bundle](https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/llms-full.txt): authoritative source context."_$CHAR(10)
  SET OUT=OUT_""_$CHAR(10)
@@ -353,6 +363,15 @@ CONTEXT(OUT,FULL)
  SET OUT=OUT_"- https://mumps.io/engineering/releases"_$CHAR(10)
  SET OUT=OUT_"- https://mumps.io/engineering/llm"_$CHAR(10)
  SET OUT=OUT_"- https://mumps.io/engineering/readiness"_$CHAR(10)
+ SET OUT=OUT_"- https://mumps.io/utilities"_$CHAR(10)
+ SET OUT=OUT_"- https://mumps.io/utilities/miotpl"_$CHAR(10)
+ SET OUT=OUT_"- https://mumps.io/utilities/miotpl-advanced"_$CHAR(10)
+ SET OUT=OUT_"- https://mumps.io/utilities/json"_$CHAR(10)
+ SET OUT=OUT_"- https://mumps.io/utilities/sha256"_$CHAR(10)
+ SET OUT=OUT_"- https://mumps.io/utilities/sha1"_$CHAR(10)
+ SET OUT=OUT_"- https://mumps.io/utilities/base64url"_$CHAR(10)
+ SET OUT=OUT_"- https://mumps.io/utilities/forms"_$CHAR(10)
+ SET OUT=OUT_"- https://mumps.io/utilities/helpers"_$CHAR(10)
  SET OUT=OUT_"- https://mumps.io/reference/contracts"_$CHAR(10)
  SET OUT=OUT_""_$CHAR(10)
  SET OUT=OUT_"This is a navigation and interface summary, not a replacement for the complete upstream source or documentation."_$CHAR(10)

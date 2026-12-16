@@ -1,0 +1,57 @@
+{{> head}}
+<div class="docshell">{{> utilnav}}<article class="docbody utility-body">
+<p class="eyebrow">Standalone utilities / MIOSJWT</p>
+<h1>MIOSJWT: Base64URL encoding</h1>
+<p class="lead">Represent bounded byte strings using URL-safe Base64 without padding. The low-level encoding helpers do not need HTTP, JWT secrets or an authentication configuration.</p>
+<p class="note">Source-pinned reference · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOSJWT.m">MIOSJWT.m @ 89eddb3 ↗</a> · <a href="/utilities#utility-setup">Setup</a></p>
+<h2 id="dependencies">Dependencies and setup</h2><p class="utility-dependency">MIOSJWT.m; include MIOSHA256.m for the routine's separate signing helpers. The encoding calls below do not invoke the hash routine. Use M byte mode for binary inputs because the implementation uses character-oriented operations.</p>
+<h2 id="signature">Entry points and contracts</h2><div class="table-scroll"><table><thead><tr><th scope="col">Signature</th><th scope="col">Arguments, return values and behavior</th></tr></thead><tbody>
+<tr><td><code>$$B64URLE^MIOSJWT(RAW)</code></td><td>Encodes bytes using the URL-safe alphabet (- and _) and strips trailing equals signs.</td></tr>
+<tr><td><code>$$B64URLD^MIOSJWT(TXT)</code></td><td>Decodes URL-safe text, restores padding based on length and returns raw bytes. Invalid length modulo four equal to one returns empty; other malformed inputs can produce partial output.</td></tr>
+<tr><td><code>$$B64E^MIOSJWT(RAW) / $$B64D^MIOSJWT(TXT)</code></td><td>Source-pinned lower-level standard Base64 with padding. The decoder is permissive; not an input validator.</td></tr>
+</tbody></table></div>
+<h2 id="examples">Examples and expected output</h2>
+<p>Copy the M commands into an initialized, disposable YottaDB direct-mode session. Each transcript shows the expected result of the fixed commands, not output from a live public shell. A blank line represents an empty string.</p>
+<section class="utility-example" id="example-1"><h3>Encode ASCII</h3>
+<p>Five input bytes encode to seven Base64URL characters.</p>
+<pre class="utility-command"><code>S TXT=$$B64URLE^MIOSJWT("Hello")
+W TXT,!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Encode ASCII expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W TXT,!</span>
+<span class="utility-result">SGVsbG8</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-2"><h3>Decode ASCII</h3>
+<p>Here the decoded bytes are printable ASCII. Display arbitrary binary as hex rather than raw.</p>
+<pre class="utility-command"><code>S RAW=$$B64URLD^MIOSJWT("SGVsbG8")
+W RAW,!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Decode ASCII expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W RAW,!</span>
+<span class="utility-result">Hello</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-3"><h3>Use URL-safe alphabet</h3>
+<p>In M byte mode these are two bytes. Standard Base64 would contain + and / and have padding.</p>
+<pre class="utility-command"><code>S TXT=$$B64URLE^MIOSJWT($C(251,255))
+W TXT,!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Use URL-safe alphabet expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W TXT,!</span>
+<span class="utility-result">-_8</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-4"><h3>Reject impossible length</h3>
+<p>This length is impossible for valid unpadded Base64URL. An empty string can also be valid input, so it is not a general error signal.</p>
+<pre class="utility-command"><code>S RAW=$$B64URLD^MIOSJWT("a")
+W $ZLENGTH(RAW),!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Reject impossible length expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W $ZLENGTH(RAW),!</span>
+<span class="utility-result">0</span>
+</code></pre></div></section>
+<h2 id="limitations">Usage and limitations</h2><ul>
+<li>Base64 and Base64URL are encodings, not encryption or authentication. Do not treat encoded secrets as protected.</li>
+<li>Validate an external value's alphabet, length and size, decode and verify canonical re-encoding if your protocol requires it. The decoder can silently return partial or empty output on malformed input.</li>
+<li>This is an encoding guide, not a recommendation to implement JWT authentication from low-level signing routines. JWT usage requires independent algorithm, claims, issuer, audience, expiry and key handling.</li>
+<li>Keep data bounded. The implementation uses character operations with intended byte strings; check runtime character mode before processing binary data.</li>
+</ul>
+<h2 id="related">Related resources</h2><div class="resource">
+<a href="/utilities/sha256">SHA-256 and HMAC →</a>
+<a href="/engineering/security">Authentication architecture →</a>
+</div></article></div>
+{{> foot}}

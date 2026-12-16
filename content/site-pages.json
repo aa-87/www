@@ -517,6 +517,42 @@
     {
       "template": "eng-readiness",
       "path": "/engineering/readiness"
+    },
+    {
+      "template": "utilities",
+      "path": "/utilities"
+    },
+    {
+      "template": "util-miotpl",
+      "path": "/utilities/miotpl"
+    },
+    {
+      "template": "util-miotpl-advanced",
+      "path": "/utilities/miotpl-advanced"
+    },
+    {
+      "template": "util-json",
+      "path": "/utilities/json"
+    },
+    {
+      "template": "util-sha256",
+      "path": "/utilities/sha256"
+    },
+    {
+      "template": "util-sha1",
+      "path": "/utilities/sha1"
+    },
+    {
+      "template": "util-base64url",
+      "path": "/utilities/base64url"
+    },
+    {
+      "template": "util-forms",
+      "path": "/utilities/forms"
+    },
+    {
+      "template": "util-helpers",
+      "path": "/utilities/helpers"
     }
   ]
 }

@@ -1,0 +1,109 @@
+{{> head}}
+<div class="docshell">{{> utilnav}}<article class="docbody utility-body">
+<p class="eyebrow">Standalone utilities / MIOTPL</p>
+<h1>MIOTPL: render templates anywhere</h1>
+<p class="lead">Generate reports, emails, configuration text or HTML from M arrays without starting MIO. Inline templates take trusted template text; named templates are resolved under your configured directory.</p>
+<p class="note">Source-pinned reference · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOTPL.m">MIOTPL.m @ 89eddb3 ↗</a> · <a href="/utilities#utility-setup">Setup</a></p>
+<h2 id="dependencies">Dependencies and setup</h2><p class="utility-dependency">MIOTPL.m only, plus YottaDB. Rendering uses job-private ^TMP scratch storage; named templates also use ^MIO("TPL","CACHE",...). No HTTP configuration or server startup is required.</p>
+<h2 id="signature">Entry points and contracts</h2><div class="table-scroll"><table><thead><tr><th scope="col">Signature</th><th scope="col">Arguments, return values and behavior</th></tr></thead><tbody>
+<tr><td><code>D START^MIOTPL(.CONF)</code></td><td>Sets defaults for streaming, scalar output and compatibility; optional precompilation if enabled. Not a listener.</td></tr>
+<tr><td><code>D RENDERANY^MIOTPL(IN,.CONF,.CTX,.OUT,.ERR)</code></td><td>IN is inline template text or a trusted chunk reference. OUT is a scalar. CTX holds named values or numeric list children.</td></tr>
+<tr><td><code>D RENDER^MIOTPL(NAME,.CONF,.CTX,.OUT,.ERR)</code></td><td>NAME is a trusted name beneath CONF("templates","root"); extension from CONF("templates","ext"). Compiles an uncached file on demand.</td></tr>
+<tr><td><code>D RENDERPAGE^MIOTPL(PAGE,LAYOUT,.CONF,.CTX,.OUT,.ERR)</code></td><td>Renders PAGE, sets CTX("content") and captured blocks, then renders LAYOUT. The context is mutated. Also returns 1/0 in extrinsic form.</td></tr>
+<tr><td><code>D RENDERLAYOUT^MIOTPL(LAYOUT,.CONF,.CTX,.OUT,.ERR)</code></td><td>Renders a named layout using the supplied context; does not inject the page automatically.</td></tr>
+<tr><td><code>D PRECOMPILE^MIOTPL(.CONF)</code></td><td>Warms named-template token cache, using server templateDir or explicit precompile paths. Does not return a per-file error array.</td></tr>
+<tr><td><code>$$VERSION^MIOTPL() / $$BANNER^MIOTPL()</code></td><td>Returns engine version or version/build string; not the portal version.</td></tr>
+</tbody></table></div>
+<h2 id="examples">Examples and expected output</h2>
+<p>Copy the M commands into an initialized, disposable YottaDB direct-mode session. Each transcript shows the expected result of the fixed commands, not output from a live public shell. A blank line represents an empty string.</p>
+<section class="utility-example" id="example-1"><h3>Inline interpolation</h3>
+<p>No files, server or BOOTCONF call are needed. A zero error-array state indicates success.</p>
+<pre class="utility-command"><code>K CONF,CTX,OUT,ERR
+D START^MIOTPL(.CONF)
+S CTX("name")="World"
+D RENDERANY^MIOTPL("Hello, &#123;&#123;name&#125;&#125;!",.CONF,.CTX,.OUT,.ERR)
+W $D(ERR),!
+W OUT,!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Inline interpolation expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W $D(ERR),!</span>
+<span class="utility-result">0</span>
+<span class="utility-prompt">YDB&gt; W OUT,!</span>
+<span class="utility-result">Hello, World!</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-2"><h3>HTML escaping</h3>
+<p>Double braces escape HTML. Triple braces or the ampersand tag deliberately bypass escaping; use only trusted markup.</p>
+<pre class="utility-command"><code>K CONF,CTX,OUT,ERR
+S CTX("name")="&lt;b&gt;Alex&lt;/b&gt;"
+D RENDERANY^MIOTPL("&lt;p&gt;&#123;&#123;name&#125;&#125;&lt;/p&gt;",.CONF,.CTX,.OUT,.ERR)
+W $D(ERR),!
+W OUT,!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="HTML escaping expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W $D(ERR),!</span>
+<span class="utility-result">0</span>
+<span class="utility-prompt">YDB&gt; W OUT,!</span>
+<span class="utility-result">&lt;p&gt;&amp;lt;b&amp;gt;Alex&amp;lt;/b&amp;gt;&lt;/p&gt;</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-3"><h3>Sections and list iteration</h3>
+<p>Numeric children are iterated in subscript order. Dotted paths address nested context, and inverted sections handle missing/false values.</p>
+<pre class="utility-command"><code>K CONF,CTX,OUT,ERR
+S CTX("items",1)="Alpha",CTX("items",2)="Beta"
+D RENDERANY^MIOTPL("&#123;&#123;#items&#125;&#125;&#123;&#123;.&#125;&#125;; &#123;&#123;/items&#125;&#125;&#123;&#123;^items&#125;&#125;Empty&#123;&#123;/items&#125;&#125;",.CONF,.CTX,.OUT,.ERR)
+W $D(ERR),!
+W OUT,!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Sections and list iteration expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W $D(ERR),!</span>
+<span class="utility-result">0</span>
+<span class="utility-prompt">YDB&gt; W OUT,!</span>
+<span class="utility-result">Alpha; Beta; </span>
+</code></pre></div></section>
+<section class="utility-example" id="example-4"><h3>Named templates and layouts</h3>
+<p>Create templates/util-demo-greeting.html containing <code>Hello, &#123;&#123;name&#125;&#125;!</code>. For a layout named util-demo-layout.html containing <code>Report: &#123;&#123;&#123;content&#125;&#125;&#125;</code>, RENDERPAGE with those two names produces <code>Report: Hello, World!</code>. The test fixtures are included in this portal repository.</p>
+<pre class="utility-command"><code>K CONF,CTX,OUT,ERR
+S CONF("templates","root")="templates/",CONF("templates","ext")=".html"
+S CONF("server","templateDir")="templates"
+S CTX("name")="World"
+D RENDER^MIOTPL("util-demo-greeting",.CONF,.CTX,.OUT,.ERR)
+W $D(ERR),!
+W OUT,!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Named templates and layouts expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W $D(ERR),!</span>
+<span class="utility-result">0</span>
+<span class="utility-prompt">YDB&gt; W OUT,!</span>
+<span class="utility-result">Hello, World!</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-5"><h3>Render a page through a layout</h3>
+<p>Uses the two files above. RENDERPAGE updates CTX(content); the layout uses trusted raw rendered page content.</p>
+<pre class="utility-command"><code>K CONF,CTX,OUT,ERR
+S CONF("templates","root")="templates/",CONF("templates","ext")=".html"
+S CTX("name")="World"
+D RENDERPAGE^MIOTPL("util-demo-greeting","util-demo-layout",.CONF,.CTX,.OUT,.ERR)
+W $D(ERR),!
+W OUT,!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Render a page through a layout expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W $D(ERR),!</span>
+<span class="utility-result">0</span>
+<span class="utility-prompt">YDB&gt; W OUT,!</span>
+<span class="utility-result">Report: Hello, World!</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-6"><h3>Handle an invalid template</h3>
+<p>Always check ERR before using output. Engine errors use ERR("code") and ERR("msg"); the raw engine is not the normalized HTTP wrapper.</p>
+<pre class="utility-command"><code>K CONF,CTX,OUT,ERR
+D RENDERANY^MIOTPL("&#123;&#123;",.CONF,.CTX,.OUT,.ERR)
+W ERR("code"),!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Handle an invalid template expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W ERR("code"),!</span>
+<span class="utility-result">TPL_PARSE</span>
+</code></pre></div></section>
+<h2 id="limitations">Usage and limitations</h2><ul>
+<li>Templates and context must be trusted. MIOTPL can evaluate callable-looking scalar values beginning with two dollar signs as M expressions. HTML escaping does not stop this. Never feed visitor-supplied template strings, references, or unvalidated context into the engine.</li>
+<li>Named rendering uses cached tokens, and changing a file may not invalidate the cache automatically. Use a dedicated template root and clear only the intended cache entry in an inactive development database; do not clear an active application's entire ^MIO tree.</li>
+<li>Legacy truthiness is the default. For a report, represent lists as 1-based numeric children, nested objects as named children, and test missing, zero, and empty values according to your chosen compatibility mode.</li>
+<li>Scalar render methods are for small outputs within MAXSTRING. For larger outputs use ordered chunks; see the advanced guide.</li>
+</ul>
+<h2 id="related">Related resources</h2><div class="resource">
+<a href="/utilities/miotpl-advanced">Advanced compilation and streaming →</a>
+<a href="/docs/miotpl">MIOTPL guide →</a>
+<a href="/docs/template-context">Context trust contract →</a>
+<a href="/lab#lab-template">Live template exercises →</a>
+</div></article></div>
+{{> foot}}

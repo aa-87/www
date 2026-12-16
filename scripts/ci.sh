@@ -5,6 +5,7 @@ root=$PWD
 pin=89eddb3a664b3e3e8f6f957beb4a71d4b0511555
 mkdir -p test-results
 python3 scripts/audit.py | tee test-results/audit.log
+python3 scripts/build-utilities.py --check
 bash -n scripts/smoke.sh
 python3 -m py_compile scripts/audit.py scripts/benchmark.py
 for js in public/*.js; do node --check "$js"; done
@@ -35,11 +36,17 @@ set -u
 export ydb_routines="$work/site/routines ${ydb_routines:-}"
 export gtmroutines="$ydb_routines"
 yottadb -version
+printf 'Character mode: %s\n' "${ydb_chset:-M}"
 : > "$root/test-results/compile.log"
 for src in "$work/site/routines/"*.m; do
   (cd "$work/site/routines" && "$ydb_dist/mumps" "$src") >>"$root/test-results/compile.log" 2>&1 || { cat "$root/test-results/compile.log"; exit 1; }
 done
 if grep -E '%(YDB|GTM)-[EF]-' "$root/test-results/compile.log"; then exit 1; fi
+# Validate examples directly before initialization or starting any listener.
+yottadb -run MIOWEBUT >"$root/test-results/utilities.log" 2>&1 || { cat "$root/test-results/utilities.log"; exit 1; }
+cat "$root/test-results/utilities.log"
+if grep -Ei 'FAIL:|%(YDB|GTM)-[EF]-|MUMPS error' "$root/test-results/utilities.log"; then exit 1; fi
+grep -Fxq 'MIOWEBUT complete' "$root/test-results/utilities.log"
 yottadb -run MIOWEBT >"$root/test-results/native.log" 2>&1 || { cat "$root/test-results/native.log"; exit 1; }
 cat "$root/test-results/native.log"
 if grep -Ei 'FAIL:|%(YDB|GTM)-[EF]-|MUMPS error' "$root/test-results/native.log"; then exit 1; fi
@@ -53,6 +60,6 @@ for attempt in $(seq 1 30); do
 done
 curl -fsS --max-time 5 http://127.0.0.1:9080/ >/dev/null
 # Rate limits are part of the server; pace full-site checks with a conservative pause.
-bash scripts/smoke.sh | tee "$root/test-results/smoke.log"
+bash scripts/smoke.sh 2>&1 | tee "$root/test-results/smoke.log"
 python3 scripts/audit.py --live | tee "$root/test-results/live-audit.log"
 echo "PASS: portal release checks"

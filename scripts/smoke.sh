@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -Eeuo pipefail
+trap 'echo "FAIL: smoke line $LINENO: $BASH_COMMAND" >&2' ERR
 base="${1:-http://127.0.0.1:9080}"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
@@ -158,9 +159,30 @@ grep -Fq 'rel="canonical" href="https://mumps.io/"' "$tmp/home"
 grep -Fq 'property="og:title"' "$tmp/home"
 grep -Fq 'Developer portal / 1.0' "$tmp/home"
 curl -fsS --max-time 10 "$base/sitemap.xml" > "$tmp/sitemap"
-test "$(grep -o '<loc>' "$tmp/sitemap" | wc -l)" -eq 129
+test "$(grep -o '<loc>' "$tmp/sitemap" | wc -l)" -eq 138
 curl -fsS --max-time 10 "$base/robots.txt" | grep -F 'Sitemap: https://mumps.io/sitemap.xml' >/dev/null
 curl -fsS --max-time 10 "$base/llms.txt" | grep -F 'Website version: 1.0' >/dev/null
 curl -fsS --max-time 10 "$base/llms-full.txt" | grep -F '/academy/capstone' >/dev/null
 curl -fsS --max-time 10 "$base/privacy" | grep -F 'Privacy and local preferences' >/dev/null
+# Standalone utility library and terminal transcripts.
+grep -Fq 'id="standalone-utilities"' "$tmp/home"
+grep -Fq 'class="nav-utilities" href="/utilities">Utilities' "$tmp/home"
+curl -fsS --max-time 10 "$base/utilities" > "$tmp/utilities"
+grep -Fq 'id="utility-setup"' "$tmp/utilities"
+for slug in miotpl miotpl-advanced json sha256 sha1 base64url forms helpers; do
+  grep -Fq "href=\"/utilities/$slug\"" "$tmp/utilities"
+  curl -fsS --max-time 10 "$base/utilities/$slug" > "$tmp/page"
+  grep -Fq 'id="dependencies"' "$tmp/page"
+  grep -Fq 'id="signature"' "$tmp/page"
+  grep -Fq 'id="limitations"' "$tmp/page"
+  grep -Fq 'Expected output' "$tmp/page"
+  grep -Fq "rel=\"canonical\" href=\"https://mumps.io/utilities/$slug\"" "$tmp/page"
+done
+curl -fsS --max-time 10 "$base/utilities/sha256" > "$tmp/page"
+grep -Fq 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad' "$tmp/page"
+curl -fsS --max-time 10 "$base/utilities/miotpl" > "$tmp/page"
+grep -Fq '&#123;&#123;name&#125;&#125;' "$tmp/page"
+status=$(curl -sS --max-time 10 -o "$tmp/body" -w '%{http_code}' "$base/utilities/unknown")
+test "$status" = 404
+grep -Fxq 'Utility page not found' "$tmp/body"
 echo 'Portal HTTP smoke checks passed'

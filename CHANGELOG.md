@@ -4,7 +4,8 @@
 - Release discovery: canonical URLs, social metadata, sitemap, robots and portal LLM context.
 - Privacy notice and accessibility refinements.
 - Repository and live link/metadata audits, isolated CI and release checklist.
-- Preserves prominent Engineering and API reference navigation.
+- Eight source-pinned standalone utility guides with pseudo-terminal examples and native regression assertions.
+- Preserves prominent Engineering and API reference navigation; adds Utilities discovery.
 
 ## 0.7
 - Eight engineering sections, recorded upstream CI evidence, bounded benchmark client and readiness checklist.

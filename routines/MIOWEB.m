@@ -26,6 +26,7 @@ REG(CONF)
  DO REG^MIOWEBE(.CONF)
  DO REG^MIOWEBG(.CONF)
  DO REG^MIOWEBR(.CONF)
+ DO REG^MIOWEBU(.CONF)
  QUIT
 HOME(DEV,CONF,REQ,CTX)
  DO PAGE(.DEV,.CONF,.CTX,"home","Modern web development. Native MUMPS.","Build web applications directly in M.")

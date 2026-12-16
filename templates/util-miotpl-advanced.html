@@ -1,0 +1,77 @@
+{{> head}}
+<div class="docshell">{{> utilnav}}<article class="docbody utility-body">
+<p class="eyebrow">Standalone utilities / MIOTPL</p>
+<h1>MIOTPL: compile, reuse and stream</h1>
+<p class="lead">Compile trusted source once into a token array, then evaluate with different contexts. Separate rendering from delivery: write chunks to a file, a global, or another consumer.</p>
+<p class="note">Source-pinned reference · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOTPL.m">MIOTPL.m @ 89eddb3 ↗</a> · <a href="/utilities#utility-setup">Setup</a></p>
+<h2 id="dependencies">Dependencies and setup</h2><p class="utility-dependency">MIOTPL.m and an initialized YottaDB database. Local token and output arrays are suitable for bounded examples; named-template cache lives in ^MIO; evaluation uses job-private ^TMP. References must be owned by the caller.</p>
+<h2 id="signature">Entry points and contracts</h2><div class="table-scroll"><table><thead><tr><th scope="col">Signature</th><th scope="col">Arguments, return values and behavior</th></tr></thead><tbody>
+<tr><td><code>D COMPILE^MIOTPL(TEXT,.TOK,.ERR)</code></td><td>Trusted inline text → local token array. Check ERR before evaluating; internal token structure is version-specific.</td></tr>
+<tr><td><code>D EVAL^MIOTPL(.TOK,.CONF,.CTX,.OUT,.ERR)</code></td><td>Evaluate the same compiled tokens with a new trusted context into scalar OUT.</td></tr>
+<tr><td><code>D COMPILEA^MIOTPL(.ARR,.TOK,.ERR)</code></td><td>Compile ordered template chunks stored in a local array without concatenating them first.</td></tr>
+<tr><td><code>D COMPREF^MIOTPL(TREF,.TOK,.ERR)</code></td><td>Compile a trusted reference root containing chunks. TREF is a name/reference string, not a dot argument.</td></tr>
+<tr><td><code>D RENDERREF^MIOTPL(IN,.CONF,.CTX,OREF,.ERR)</code></td><td>Render inline text or trusted input reference into numbered output nodes beneath OREF. Clears the destination before writing; use a dedicated root.</td></tr>
+<tr><td><code>D EVALREF^MIOTPL(.TOK,.CONF,.CTX,OREF,.ERR)</code></td><td>Render precompiled tokens directly to a caller-owned output reference.</td></tr>
+<tr><td><code>D RENDERREFNAME^MIOTPL(NAME,.CONF,.CTX,OREF,.ERR)</code></td><td>Render a named template to an output reference.</td></tr>
+<tr><td><code>D RENDERX^MIOTPL(NAME,.CONF,.CTX,.OUT,.ERR,.OPT)</code></td><td>OPT("mode") S, R or AUTO. R needs OPT("oref"). AUTO joins only within configured limit or returns a reference/error. Inspect OUT and ERR; clean temporary roots.</td></tr>
+<tr><td><code>D GETTOK^MIOTPL(NAME,.CONF,.TOK,.ERR)</code></td><td>Fetch compiled tokens for a named file; advanced, source-pinned API.</td></tr>
+<tr><td><code>D GETTOKREF^MIOTPL(NAME,.CONF,.TOKREF,.PMAX,.ERR)</code></td><td>Fetch a cache reference and token count. Treat both as engine-owned read-only data.</td></tr>
+</tbody></table></div>
+<h2 id="examples">Examples and expected output</h2>
+<p>Copy the M commands into an initialized, disposable YottaDB direct-mode session. Each transcript shows the expected result of the fixed commands, not output from a live public shell. A blank line represents an empty string.</p>
+<section class="utility-example" id="example-1"><h3>Compile once, render twice</h3>
+<p>The same TOK is reusable: change CTX("name") to another trusted value and call EVAL again.</p>
+<pre class="utility-command"><code>K CONF,CTX,TOK,OUT,ERR
+D COMPILE^MIOTPL("Hello &#123;&#123;name&#125;&#125;",.TOK,.ERR)
+S CTX("name")="Ada"
+D EVAL^MIOTPL(.TOK,.CONF,.CTX,.OUT,.ERR)
+W $D(ERR),!
+W OUT,!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Compile once, render twice expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W $D(ERR),!</span>
+<span class="utility-result">0</span>
+<span class="utility-prompt">YDB&gt; W OUT,!</span>
+<span class="utility-result">Hello Ada</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-2"><h3>Stream into a local reference</h3>
+<p>The argument REF is a reference name returned by $NA, not .CHUNKS. Only the dedicated output subtree is cleared. Read the numeric chunks in order.</p>
+<pre class="utility-command"><code>K CONF,CTX,OUT,ERR,CHUNKS
+S CTX("name")="Ada"
+S REF=$NA(CHUNKS("out"))
+D RENDERREF^MIOTPL("Report: &#123;&#123;name&#125;&#125;",.CONF,.CTX,REF,.ERR)
+W $D(ERR),!
+W CHUNKS("out",1),!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Stream into a local reference expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W $D(ERR),!</span>
+<span class="utility-result">0</span>
+<span class="utility-prompt">YDB&gt; W CHUNKS("out",1),!</span>
+<span class="utility-result">Report: Ada</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-3"><h3>Compile a split template</h3>
+<p>The split tag is reconstructed by the streaming parser. Do not use arbitrary references or output roots.</p>
+<pre class="utility-command"><code>K CONF,CTX,ARR,TOK,OUT,ERR
+S ARR(1)="Hello &#123;&#123;na",ARR(2)="me&#125;&#125;!"
+D COMPILEA^MIOTPL(.ARR,.TOK,.ERR)
+S CTX("name")="Ada"
+D EVAL^MIOTPL(.TOK,.CONF,.CTX,.OUT,.ERR)
+W $D(ERR),!
+W OUT,!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Compile a split template expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W $D(ERR),!</span>
+<span class="utility-result">0</span>
+<span class="utility-prompt">YDB&gt; W OUT,!</span>
+<span class="utility-result">Hello Ada!</span>
+</code></pre></div></section>
+<h2 id="limitations">Usage and limitations</h2><ul>
+<li>CONF("output","chunk") sets the target chunk size; the source defaults to 8192 if below 256. RENDERREF sets templates streamFiles to 1. This does not make arbitrary one-node values or all input sizes safe.</li>
+<li>Iterate output with $ORDER(root(i)) and WRITE each chunk. Do not concatenate an unbounded tree back into one string. OUTJOIN is a convenience helper only for already bounded data.</li>
+<li>RENDERX R with a name requires OPT("oref"); AUTO may use ^TMP($J,"MIOTPL","OUT") if not supplied, reports TPL_OUT_TOO_LARGE when above the scalar limit without autoReturnRef. Inspect mode and error before consuming output. Remove the caller-owned scratch subtree after use.</li>
+<li>Compile/evaluate and reference helpers are advanced source-pinned interfaces; do not mutate token or engine cache internals. Untrusted template inputs and callable-looking context remain unsafe.</li>
+</ul>
+<h2 id="related">Related resources</h2><div class="resource">
+<a href="/utilities/miotpl">Basic rendering →</a>
+<a href="/reference/miotpl-renderany">Public template API →</a>
+<a href="/academy/streaming">Streaming lesson →</a>
+<a href="/engineering/compatibility">Compatibility evidence →</a>
+</div></article></div>
+{{> foot}}

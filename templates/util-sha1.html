@@ -1,0 +1,48 @@
+{{> head}}
+<div class="docshell">{{> utilnav}}<article class="docbody utility-body">
+<p class="eyebrow">Standalone utilities / MIOSHA1</p>
+<h1>MIOSHA1: legacy digests</h1>
+<p class="lead">Calculate SHA-1 for existing interoperability requirements or prescribed legacy protocols. Do not select SHA-1 for new collision-resistant security designs.</p>
+<p class="note">Source-pinned reference · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOSHA1.m">MIOSHA1.m @ 89eddb3 ↗</a> · <a href="/utilities#utility-setup">Setup</a></p>
+<h2 id="dependencies">Dependencies and setup</h2><p class="utility-dependency">MIOSHA1.m only, using YottaDB byte operations. No HTTP listener. This implementation pads the whole input in a single string, so keep messages bounded.</p>
+<h2 id="signature">Entry points and contracts</h2><div class="table-scroll"><table><thead><tr><th scope="col">Signature</th><th scope="col">Arguments, return values and behavior</th></tr></thead><tbody>
+<tr><td><code>$$SHA1HEX^MIOSHA1(MSG)</code></td><td>40 lowercase hexadecimal characters for MSG.</td></tr>
+<tr><td><code>$$SHA1RAW^MIOSHA1(MSG)</code></td><td>20 raw digest bytes. Uses byte length/extraction.</td></tr>
+<tr><td><code>$$WSACCEPT^MIOSHA1(SECKEY)</code></td><td>Computes the prescribed WebSocket accept value from the client key and fixed protocol GUID. Does not validate a handshake or authenticate a user.</td></tr>
+</tbody></table></div>
+<h2 id="examples">Examples and expected output</h2>
+<p>Copy the M commands into an initialized, disposable YottaDB direct-mode session. Each transcript shows the expected result of the fixed commands, not output from a live public shell. A blank line represents an empty string.</p>
+<section class="utility-example" id="example-1"><h3>Legacy hash vector</h3>
+<p>A standard interoperability vector.</p>
+<pre class="utility-command"><code>S DIGEST=$$SHA1HEX^MIOSHA1("abc")
+W DIGEST,!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Legacy hash vector expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W DIGEST,!</span>
+<span class="utility-result">a9993e364706816aba3e25717850c26c9cd0d89d</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-2"><h3>Raw digest length</h3>
+<p>Keep binary bytes out of text terminals; use SHA1HEX for display.</p>
+<pre class="utility-command"><code>S RAW=$$SHA1RAW^MIOSHA1("abc")
+W $ZLENGTH(RAW),!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Raw digest length expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W $ZLENGTH(RAW),!</span>
+<span class="utility-result">20</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-3"><h3>WebSocket handshake vector</h3>
+<p>The public RFC 6455 example uses SHA-1 as a protocol-defined transformation. It is not a digital signature.</p>
+<pre class="utility-command"><code>S ACCEPT=$$WSACCEPT^MIOSHA1("dGhlIHNhbXBsZSBub25jZQ==")
+W ACCEPT,!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="WebSocket handshake vector expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W ACCEPT,!</span>
+<span class="utility-result">s3pPLMBiTxaQ9kYGzzhZRbK+xOo=</span>
+</code></pre></div></section>
+<h2 id="limitations">Usage and limitations</h2><ul>
+<li>SHA-1 is collision-broken and unsuitable for new signature, integrity or password hashing designs. Use SHA-256 where appropriate for new digest use cases.</li>
+<li>Input padding creates an additional string. Limit input well below YottaDB MAXSTRING; this routine is not a streaming hash implementation.</li>
+<li>For WebSockets, use a conforming server to validate the full protocol and origin rather than treating WSACCEPT as authentication.</li>
+</ul>
+<h2 id="related">Related resources</h2><div class="resource">
+<a href="/utilities/sha256">SHA-256 and HMAC →</a>
+<a href="/examples/realtime">WebSocket example →</a>
+</div></article></div>
+{{> foot}}

@@ -27,7 +27,7 @@ With the server running: `bash scripts/smoke.sh`. With it stopped, in a disposab
 
 ## Architecture
 
-MIOWEB registers twenty-five GET routes (plus optional laboratory WebSocket) via the trusted application hook. MIOTPL renders pages with shared head and footer partials. The static mount is /public, rooted in public. Search input is bounded and never inserted into template contexts; no visitor code execution, accounts, or third-party assets. Theme preference is local to the browser. The guide serves 16 local SSR documentation pages from the pinned upstream source. Original Markdown and MIT license are preserved in content/upstream. Generated templates encode literal Mustache braces as HTML entities; native search uses a bounded case-insensitive phrase scan of a generated M catalog. No external search service or runtime is needed. The documentation is a curated snapshot; update the Markdown, templates and catalog together when changing the upstream pin.
+MIOWEB registers fixed GET routes (plus optional laboratory WebSocket) via the trusted application hook. MIOTPL renders pages with shared head and footer partials. The static mount is /public, rooted in public. Search input is bounded and never inserted into template contexts; no visitor code execution, accounts, or third-party assets. Theme preference is local to the browser. The guide serves 16 local SSR documentation pages from the pinned upstream source. Original Markdown and MIT license are preserved in content/upstream. Generated templates encode literal Mustache braces as HTML entities; native search uses a bounded case-insensitive phrase scan of a generated M catalog. No external search service or runtime is needed. The documentation is a curated snapshot; update the Markdown, templates and catalog together when changing the upstream pin.
 
 For deployment, use a dedicated unprivileged account/database, firewall the native port and terminate TLS at a trusted reverse proxy. Review [upstream deployment guidance](https://github.com/aa-87/MIOWS/blob/main/docs/DEPLOYMENT.md). This foundation is not a production security audit.
 
@@ -83,9 +83,21 @@ python3 scripts/benchmark.py --workload websocket --requests 30 --workers 1
 
 The WebSocket workload measures fresh upgrade, one fixed message and normal close, not persistent-session throughput. The HTTP workloads use new connections and one untimed preflight. Record server runtime, hardware, cache state, revision and configuration alongside results. Native and HTTP tests cover all eight engineering routes and readiness markers; manually check browser storage, reset, copy and mobile layout.
 
+## Standalone utilities (1.0)
+
+Visit /utilities. Eight guides cover MIOTPL rendering, compilation and reference output; MIOJSON/MIOJSON1/MIOJSON2; MIOSHA256; legacy MIOSHA1; MIOSJWT Base64URL; MIOFNC form decoding; and MIOUTIL helpers. They describe the pinned routines' dependencies, signatures, mutation and error contracts, byte/character-mode limitations and copyable M examples with expected pseudo-terminal output. No visitor code, template, secret or global reference is accepted. The page is SSR and the transcripts remain readable without JavaScript.
+
+The examples do not require MIO initialization or a listener. In a disposable YottaDB environment with the same routine path and website root, run:
+
+```bash
+yottadb -run MIOWEBUT
+```
+
+The native test exercises 37 fixed examples and verifies their results, plus layout rendering and token reuse. Route/render checks run in MIOWEBT. The fixed examples and guide templates share a development-only generator: edit scripts/build-utilities.py, run it to regenerate, then run it with --check. Documented raw byte operations are intended for M character mode; confirm the runtime before using non-ASCII data. No upstream routine modification is required.
+
 ## Version 1.0 release
 
-The native release catalog enumerates 129 canonical HTML pages. /sitemap.xml, /robots.txt, /llms.txt, /llms-full.txt and /privacy are served by M routines. Search results and synthetic live HTML views are noindex. The canonical origin is fixed to https://mumps.io rather than derived from request headers. The full LLM file is a portal index, not a complete source bundle.
+The native release catalog enumerates 138 canonical HTML pages. /sitemap.xml, /robots.txt, /llms.txt, /llms-full.txt and /privacy are served by M routines. Search results and synthetic live HTML views are noindex. The canonical origin is fixed to https://mumps.io rather than derived from request headers. The full LLM file is a portal index, not a complete source bundle.
 
 Run `python3 scripts/audit.py` for source checks and `python3 scripts/audit.py --live` against the private loopback instance. The isolated CI runner compiles, checks native assertions and completion markers, exercises HTTP routes and validates rendered metadata. Python and Node are development tools only. Inspect actual workflow results before accepting the release; implementation alone is not a successful run.
 

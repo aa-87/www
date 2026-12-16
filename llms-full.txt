@@ -13,6 +13,7 @@ Audience: intermediate and advanced M developers.
 - [Laboratory](https://mumps.io/lab): bounded native demonstrations.
 - [Applications](https://mumps.io/examples): examples and downloadable starter.
 - [Engineering](https://mumps.io/engineering): dated CI evidence, compatibility and deployment guidance.
+- [Standalone utilities](https://mumps.io/utilities): eight source-pinned guides with native examples for templates, JSON, digests, Base64URL and general helpers.
 - [Expanded context](https://mumps.io/llms-full.txt): indexed portal resources.
 - [Pinned upstream LLM bundle](https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/llms-full.txt): authoritative source context.
 
@@ -158,6 +159,15 @@ Use trusted handler references, template names and context; validate visitor dat
 - https://mumps.io/engineering/releases
 - https://mumps.io/engineering/llm
 - https://mumps.io/engineering/readiness
+- https://mumps.io/utilities
+- https://mumps.io/utilities/miotpl
+- https://mumps.io/utilities/miotpl-advanced
+- https://mumps.io/utilities/json
+- https://mumps.io/utilities/sha256
+- https://mumps.io/utilities/sha1
+- https://mumps.io/utilities/base64url
+- https://mumps.io/utilities/forms
+- https://mumps.io/utilities/helpers
 - https://mumps.io/reference/contracts
 
 This is a navigation and interface summary, not a replacement for the complete upstream source or documentation.

@@ -1,0 +1,104 @@
+{{> head}}
+<div class="docshell">{{> utilnav}}<article class="docbody utility-body">
+<p class="eyebrow">Standalone utilities / MIOJSON</p>
+<h1>JSON: M arrays in, JSON out</h1>
+<p class="lead">Read and write JSON data directly in a batch process, import script or native M application. These routines are independent of MIO's HTTP response API.</p>
+<p class="note">Source-pinned reference · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOJSON.m">MIOJSON.m @ 89eddb3 ↗</a> · <a href="/utilities#utility-setup">Setup</a></p>
+<h2 id="dependencies">Dependencies and setup</h2><p class="utility-dependency">MIOJSON.m (decode facade), MIOJSON1.m (scalar encode facade), MIOJSON2.m (codec), MIOUTIL.m (escaping helpers), plus the standard YottaDB %DH and %HD conversion routines. No HTTP device or request context.</p>
+<p class="note">Codec source: <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOJSON1.m">MIOJSON1.m</a> · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOJSON2.m">MIOJSON2.m</a> · <a href="https://github.com/aa-87/MIOWS/blob/89eddb3a664b3e3e8f6f957beb4a71d4b0511555/routines/MIOUTIL.m">MIOUTIL.m</a></p>
+<h2 id="signature">Entry points and contracts</h2><div class="table-scroll"><table><thead><tr><th scope="col">Signature</th><th scope="col">Arguments, return values and behavior</th></tr></thead><tbody>
+<tr><td><code>S OK=$$DECODE^MIOJSON(JSON,.OUT,.ERR)</code></td><td>Decode a bounded JSON scalar into OUT. 1 on success, 0 on reported error. On success OUT is replaced; on failure an old OUT may remain. Clear OUT and ERR beforehand.</td></tr>
+<tr><td><code>D DECODE^MIOJSON(JSON,.OUT,.ERR)</code></td><td>Same decoder as a procedure; check ERR. ERR("error") holds a message and ERR("pos") is not necessarily a useful position.</td></tr>
+<tr><td><code>S JSON=$$EN^MIOJSON1(.OBJ)</code></td><td>Encode an M object tree and join into a bounded scalar. No error output; the pinned wrapper uses an unscoped A iterator, so protect caller locals with NEW A.</td></tr>
+<tr><td><code>D ENCODE^MIOJSON2($NA(OBJ),$NA(CHUNKS),$NA(ERRORS))</code></td><td>Advanced reference encoder: names of distinct trusted roots. Emits numbered output chunks; errors use ERRORS(0) count and numbered messages.</td></tr>
+<tr><td><code>D DECODE^MIOJSON2($NA(CHUNKS),$NA(OBJ),$NA(ERRORS))</code></td><td>Advanced reference decoder: accepts a root containing a scalar or ordered input chunks. May mutate input chunks during token handling. Clear outputs and use owned roots.</td></tr>
+</tbody></table></div>
+<h2 id="examples">Examples and expected output</h2>
+<p>Copy the M commands into an initialized, disposable YottaDB direct-mode session. Each transcript shows the expected result of the fixed commands, not output from a live public shell. A blank line represents an empty string.</p>
+<section class="utility-example" id="example-1"><h3>Encode a nested object</h3>
+<p>JSON object keys follow M subscript order. Positive numeric children are treated as arrays. Use simple object property names.</p>
+<pre class="utility-command"><code>K OBJ
+S OBJ("name")="Ada",OBJ("qty")=2
+S OBJ("tags",1)="M",OBJ("tags",2)="JSON"
+S JSON=$$EN^MIOJSON1(.OBJ)
+W JSON,!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Encode a nested object expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W JSON,!</span>
+<span class="utility-result">&#123;"name":"Ada","qty":2,"tags":["M","JSON"]&#125;</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-2"><h3>Decode a bounded JSON object</h3>
+<p>Always check OK before consuming values. M stores scalar values in nodes, not native JSON types.</p>
+<pre class="utility-command"><code>K OUT,ERR
+S JSON="&#123;""name"":""Ada"",""qty"":2&#125;"
+S OK=$$DECODE^MIOJSON(JSON,.OUT,.ERR)
+W OK,!
+W OUT("name"),!
+W OUT("qty"),!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Decode a bounded JSON object expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W OK,!</span>
+<span class="utility-result">1</span>
+<span class="utility-prompt">YDB&gt; W OUT("name"),!</span>
+<span class="utility-result">Ada</span>
+<span class="utility-prompt">YDB&gt; W OUT("qty"),!</span>
+<span class="utility-result">2</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-3"><h3>Force a nonzero numeric-looking string</h3>
+<p>The backslash-s metadata child prevents ordinary numeric inference. It does not override the special true/false/null literal handling.</p>
+<pre class="utility-command"><code>K OBJ
+S OBJ("id")="123",OBJ("id","\s")=""
+S JSON=$$EN^MIOJSON1(.OBJ)
+W JSON,!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Force a nonzero numeric-looking string expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W JSON,!</span>
+<span class="utility-result">&#123;"id":"123"&#125;</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-4"><h3>Encode to a chunk array</h3>
+<p>The encoder emits numbered chunks; the empty line means there were no recorded errors. Preserve these in order, and avoid joining a large document into a single M string.</p>
+<pre class="utility-command"><code>K OBJ,CHUNKS,ERRORS
+S OBJ("name")="Ada"
+D ENCODE^MIOJSON2($NA(OBJ),$NA(CHUNKS),$NA(ERRORS))
+W $G(ERRORS(0)),!
+W CHUNKS(1),!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Encode to a chunk array expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W $G(ERRORS(0)),!</span>
+<span class="utility-result"></span>
+<span class="utility-prompt">YDB&gt; W CHUNKS(1),!</span>
+<span class="utility-result">&#123;"name":"Ada"&#125;</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-5"><h3>Decode from a reference</h3>
+<p>For bounded input, the low-level codec can receive a named chunk root directly. Check the error tree and keep the input and destination separate.</p>
+<pre class="utility-command"><code>K CHUNKS,OBJ,ERRORS
+S CHUNKS(1)="&#123;""name"":""Ada""&#125;"
+D DECODE^MIOJSON2($NA(CHUNKS),$NA(OBJ),$NA(ERRORS))
+W $G(ERRORS(0)),!
+W OBJ("name"),!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Decode from a reference expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W $G(ERRORS(0)),!</span>
+<span class="utility-result"></span>
+<span class="utility-prompt">YDB&gt; W OBJ("name"),!</span>
+<span class="utility-result">Ada</span>
+</code></pre></div></section>
+<section class="utility-example" id="example-6"><h3>Detect a reported parse error</h3>
+<p>This fixture is a missing closing delimiter. The codec is not a strict validation gate for arbitrary external JSON.</p>
+<pre class="utility-command"><code>K OUT,ERR
+S OK=$$DECODE^MIOJSON("&#123;",.OUT,.ERR)
+W OK,!
+W $D(ERR("error")),!</code></pre>
+<div class="terminal utility-terminal" role="region" aria-label="Detect a reported parse error expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
+<span class="utility-prompt">YDB&gt; W OK,!</span>
+<span class="utility-result">0</span>
+<span class="utility-prompt">YDB&gt; W $D(ERR("error")),!</span>
+<span class="utility-result">1</span>
+</code></pre></div></section>
+<h2 id="limitations">Usage and limitations</h2><ul>
+<li>The encoder infers numbers from M scalar values, emits true, false and null as JSON literals, and treats numeric first-child subscripts as arrays. It does not preserve all JSON types or shapes on round-trip; empty arrays, objects, numeric property names and quoted boolean strings need especial care.</li>
+<li>Some metadata nodes are reserved: backslash-s marks a string, backslash nodes contain string continuation chunks, colon nodes permit raw pre-encoded content. Never allow untrusted data to set raw JSON metadata. The low-level codec uses name indirection and has limited escaping/validation of property names; restrict keys to a trusted schema and independently validate external input.</li>
+<li>ENCODE/DECODE reference mode reduces the need for one large string but does not guarantee MAXSTRING safety for all input sizes or individual oversized fields. Use bounded chunks, a fresh destination and error roots, and test representative data.</li>
+<li>Legacy codec behavior is source-pinned, not a claim of complete RFC 8259 conformance. Do not use it as a substitute for strict parsing/validation at a security boundary.</li>
+</ul>
+<h2 id="related">Related resources</h2><div class="resource">
+<a href="/reference/mio-json">JSON response API →</a>
+<a href="/lab#lab-json">JSON laboratory →</a>
+<a href="/reference/contracts">M array contracts →</a>
+</div></article></div>
+{{> foot}}
