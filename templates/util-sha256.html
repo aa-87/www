@@ -25,12 +25,12 @@ W DIGEST,!</code></pre>
 <span class="utility-result">ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad</span>
 </code></pre></div></section>
 <section class="utility-example" id="example-2"><h3>Raw digest length</h3>
-<p>Render hexadecimal in terminals and logs; raw binary may contain control bytes.</p>
+<p>In M byte mode the result is 32 bytes. In the UTF-8 CI run this vector occupied 47 bytes while $L returned 32 characters. Render hex for portable display; raw bytes may contain controls.</p>
 <pre class="utility-command"><code>S RAW=$$SHA256RAW^MIOSHA256("abc")
-W $ZLENGTH(RAW),!
+W $L(RAW),!
 W $$RAW2HEX^MIOSHA256(RAW),!</code></pre>
 <div class="terminal utility-terminal" role="region" aria-label="Raw digest length expected output"><div class="terminalbar"><span>YDB&gt; direct mode</span><span>Expected output</span></div><pre class="utility-output"><code>
-<span class="utility-prompt">YDB&gt; W $ZLENGTH(RAW),!</span>
+<span class="utility-prompt">YDB&gt; W $L(RAW),!</span>
 <span class="utility-result">32</span>
 <span class="utility-prompt">YDB&gt; W $$RAW2HEX^MIOSHA256(RAW),!</span>
 <span class="utility-result">ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad</span>

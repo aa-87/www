@@ -156,7 +156,7 @@ page("sha256","MIOSHA256","MIOSHA256: SHA-256 and HMAC",
 ],
 [
 example("Standard SHA-256 test vector",'''S DIGEST=$$SHA256^MIOSHA256("abc")''',[("DIGEST","ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")],"This is the standard digest of the three ASCII bytes a, b, c."),
-example("Raw digest length",'''S RAW=$$SHA256RAW^MIOSHA256("abc")''',[("$ZLENGTH(RAW)","32"),("$$RAW2HEX^MIOSHA256(RAW)","ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")],"Render hexadecimal in terminals and logs; raw binary may contain control bytes."),
+example("Raw digest length",'''S RAW=$$SHA256RAW^MIOSHA256("abc")''',[("$L(RAW)","32"),("$$RAW2HEX^MIOSHA256(RAW)","ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")],"In M byte mode the result is 32 bytes. In the UTF-8 CI run this vector occupied 47 bytes while $L returned 32 characters. Render hex for portable display; raw bytes may contain controls."),
 example("HMAC with a published test key",'''S MAC=$$HMAC^MIOSHA256("Jefe","what do ya want for nothing?")''',[("MAC","5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843")],"Uses RFC 4231 test vector 2. The demonstration key is public, not an application secret."),
 example("HMAC with a hexadecimal key",'''S MAC=$$HMACHEX^MIOSHA256("4a656665","what do ya want for nothing?")''',[("MAC","5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843")],"The hex key 4a656665 is the ASCII byte string Jefe; HMAC is identical to the preceding vector."),
 example("Hash ordered chunks",'''K CHUNKS
@@ -241,7 +241,7 @@ page("helpers","MIOUTIL","MIOUTIL: everyday M helpers",
 ("$$TRIM^MIOUTIL(S)","Removes leading and trailing ASCII spaces, not arbitrary Unicode whitespace."),
 ("$$LOW^MIOUTIL(S) / $$LC^MIOUTIL(S)","YottaDB lowercase conversion. LC applies $GET; LOW expects S."),
 ("$$REPLACE^MIOUTIL(S,F,T)","Replace occurrences of substring F with T. Supply a nonempty search string and bound output."),
-("$$DEC2HEX^MIOUTIL(N,W) / $$HEX^MIOUTIL(N,W)","Lowercase hex for nonnegative integer N, padded to at least W places. DEC2HEX width is optional."),
+("$$DEC2HEX^MIOUTIL(N) / $$HEX^MIOUTIL(N,W)","Lowercase hex for nonnegative integer N. HEX pads to at least W places. The pinned DEC2HEX width argument has a faulty loop; omit it."),
 ("$$HEX2DEC^MIOUTIL(HX)","Convert hexadecimal text to decimal, -1 for empty or invalid input."),
 ("$$PAD2^MIOUTIL(N) / $$SEC2HMS^MIOUTIL(S)","Zero-pad a nonnegative value below ten; format nonnegative duration seconds as hours:minutes:seconds (can exceed 24 hours)."),
 ("$$UUID^MIOUTIL()","Pseudo-UUID with 8-4-4-4-12 hex format from $RANDOM. Neither a cryptographic ID nor guaranteed RFC UUID version/variant."),
@@ -254,8 +254,8 @@ page("helpers","MIOUTIL","MIOUTIL: everyday M helpers",
 [
 example("Trim and lowercase text",'''S TEXT=$$LOW^MIOUTIL($$TRIM^MIOUTIL("  Hello M  "))''',[("TEXT","hello m")],"TRIM removes only spaces, preserving internal whitespace."),
 example("Replace a substring",'''S TEXT=$$REPLACE^MIOUTIL("a-b-b","b","M")''',[("TEXT","a-M-M")],"The source implementation uses piece operations; keep the delimiter nonempty."),
-example("Convert hexadecimal",'''S HEX=$$DEC2HEX^MIOUTIL(255,4)
-S VALUE=$$HEX2DEC^MIOUTIL("00ff")''',[("HEX","00ff"),("VALUE","255"),('$$HEX2DEC^MIOUTIL("zz")',"-1")],"Width is a minimum, not truncation. Only use nonnegative integral input for DEC2HEX."),
+example("Convert hexadecimal",'''S HEX=$$HEX^MIOUTIL(255,4)
+S VALUE=$$HEX2DEC^MIOUTIL("00ff")''',[("HEX","00ff"),("$$DEC2HEX^MIOUTIL(255)","ff"),("VALUE","255"),('$$HEX2DEC^MIOUTIL("zz")',"-1")],"For padding, use HEX rather than the pinned DEC2HEX width parameter. Only use nonnegative integral input."),
 example("Format a duration",'''S TIME=$$SEC2HMS^MIOUTIL(3661)''',[("TIME","01:01:01")],"Suitable for a duration display, not a calendar or UTC timestamp."),
 example("Generate a non-secret identifier",'''S ID=$$UUID^MIOUTIL()''',[("$LENGTH(ID)","36"),('$LENGTH(ID,"-")',"5")],"The actual value changes each call; the output here verifies only the stable shape. Not for sessions, recovery tokens, passwords or secrets.")
 ],
