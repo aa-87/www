@@ -198,6 +198,7 @@ CAT(A)
  SET A(187,"template")="learn-48",A(187,"path")="/learn/lesson/48"
  SET A(188,"template")="learn-49",A(188,"path")="/learn/lesson/49"
  SET A(189,"template")="learn-50",A(189,"path")="/learn/lesson/50"
+ SET A(190,"template")="developers",A(190,"path")="/developers"
  QUIT
 META(NAME,DATA)
  NEW A,I,P
@@ -255,7 +256,7 @@ CONTEXT(OUT,FULL)
  SET OUT=""
  SET OUT=OUT_"# MUMPS.IO"_$CHAR(10)
  SET OUT=OUT_""_$CHAR(10)
- SET OUT=OUT_"> Developer portal for MIOWS, the native HTTP/1.1 and WebSocket server for YottaDB M developers."_$CHAR(10)
+ SET OUT=OUT_"> Learn the M language and explore intermediate and advanced native M development, including MIOWS for HTTP/1.1 and WebSocket applications."_$CHAR(10)
  SET OUT=OUT_""_$CHAR(10)
  SET OUT=OUT_"Website version: 1.0. Upstream source pin: 89eddb3a664b3e3e8f6f957beb4a71d4b0511555."_$CHAR(10)
  SET OUT=OUT_"Audience: first-time programmers and experienced M developers."_$CHAR(10)
@@ -264,7 +265,8 @@ CONTEXT(OUT,FULL)
  SET OUT=OUT_"- [Getting started](https://mumps.io/start): installation and first application."_$CHAR(10)
  SET OUT=OUT_"- [Documentation](https://mumps.io/guide): 16 pinned technical guides."_$CHAR(10)
  SET OUT=OUT_"- [API reference](https://mumps.io/reference): 35 entries and shared array contracts."_$CHAR(10)
- SET OUT=OUT_"- [Learn MUMPS](https://mumps.io/learn): 50 beginner lessons in M, guided terminal traces and exercises; no MIOWS required."_$CHAR(10)
+ SET OUT=OUT_"- [Learn MUMPS](https://mumps.io/learn): 50 language lessons for newcomers, programmers learning M and developers refreshing fundamentals; no MIOWS required."_$CHAR(10)
+ SET OUT=OUT_"- [For Developers](https://mumps.io/developers): intermediate and advanced language topics, standalone native utilities, and MIOWS development."_$CHAR(10)
  SET OUT=OUT_"- [Developer Academy](https://mumps.io/academy): 50 MIOWS lessons across eight modules."_$CHAR(10)
  SET OUT=OUT_"- [Laboratory](https://mumps.io/lab): bounded native demonstrations."_$CHAR(10)
  SET OUT=OUT_"- [Applications](https://mumps.io/examples): examples and downloadable starter."_$CHAR(10)

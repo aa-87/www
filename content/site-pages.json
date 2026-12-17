@@ -757,6 +757,10 @@
     {
       "template": "learn-50",
       "path": "/learn/lesson/50"
+    },
+    {
+      "template": "developers",
+      "path": "/developers"
     }
   ]
 }

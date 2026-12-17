@@ -139,7 +139,7 @@ DESC(NAME,FALLBACK)
  IF NAME="util-base64url" QUIT "MIOSJWT: Base64URL encoding. Represent bounded byte strings using URL-safe Base64 without padding. The low-level encoding helpers do not need HTTP, JWT..."
  IF NAME="util-forms" QUIT "MIOFNC: decode form and URL data. Decode a query-style or application/x-www-form-urlencoded string into a native M array for a CLI import, stored request..."
  IF NAME="util-helpers" QUIT "MIOUTIL: everyday M helpers. Small routines for text, numeric conversions, durations and non-secret request identifiers. Import the routine into a native..."
- IF NAME="learn" QUIT "Learn MUMPS (M) as your first programming language with 50 beginner lessons, guided terminal traces, memory snapshots, self-checks and projects."
+ IF NAME="learn" QUIT "Learn MUMPS (M) with 50 language lessons, guided terminal traces, memory snapshots and projects for new programmers and developers learning or refreshing M."
  IF NAME="learn-01" QUIT "MUMPS beginner lesson 01: Your first instruction. Display a message and start a new line."
  IF NAME="learn-02" QUIT "MUMPS beginner lesson 02: Values and quotation marks. Distinguish literal text and numeric expressions."
  IF NAME="learn-03" QUIT "MUMPS beginner lesson 03: Remember a value. Store and retrieve a value using a variable."
@@ -190,4 +190,5 @@ DESC(NAME,FALLBACK)
  IF NAME="learn-48" QUIT "MUMPS beginner lesson 48: Commit related changes together. Understand commit and rollback."
  IF NAME="learn-49" QUIT "MUMPS beginner lesson 49: Test a contract. Compare expected and observed outcomes."
  IF NAME="learn-50" QUIT "MUMPS beginner lesson 50: Build a persistent journal. Combine CRUD, validation and a persistent data model."
+ IF NAME="developers" QUIT "Explore MUMPS for intermediate and advanced developers: language topics, reusable native routines, MIOWS documentation, laboratory and applications."
  QUIT FALLBACK

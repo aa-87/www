@@ -3,7 +3,7 @@
 'use strict';
 if(!window.fetch||!window.DOMParser||!window.history.pushState||!window.AbortController)return;
 var main=document.getElementById('main');if(!main)return;
-var paths=/^\/(?:$|(?:learn|start|guide|examples|about|academy|reference|engineering|utilities|docs|lab|privacy|search)(?:\/[^/]+)*)$/;
+var paths=/^\/(?:$|(?:learn|developers|start|guide|examples|about|academy|reference|engineering|utilities|docs|lab|privacy|search)(?:\/[^/]+)*)$/;
 var allowed=new Set(['/public/academy.js','/public/engineering.js','/public/lab.js','/public/learn.js']);
 var registry=new Map(),pendingScripts=new Map(),initialized=new WeakMap();
 function currentScripts(root){return Array.from(root.querySelectorAll('script[src], [data-mio-script]')).map(function(s){return s.getAttribute('data-mio-script')||s.getAttribute('src');});}
@@ -20,10 +20,6 @@ function load(src){
  pendingScripts.set(src,p);return p;
 }
 var activeURL=new URL(location.href),controller=null,serial=0,scrollTimer=0;
-var menu=document.querySelector('.nav-build');
-function closeMenu(){if(menu)menu.open=false;}
-document.addEventListener('click',function(e){if(menu&&!menu.contains(e.target))closeMenu();});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu&&menu.open){closeMenu();menu.querySelector('summary').focus();}});
 function canUse(url){return url.origin===location.origin&&/^https?:$/.test(url.protocol)&&paths.test(url.pathname)&&!url.pathname.startsWith('/lab/')&&!/^\/examples\/live\/(?:hello|rest)(?:\/|$)/.test(url.pathname);}
 function samePage(a,b){return a.pathname===b.pathname&&a.search===b.search;}
 function saveScroll(){
@@ -45,7 +41,7 @@ function targetScroll(url,state,focus){
 function setBusy(b){main.setAttribute('aria-busy',String(b));document.documentElement.classList.toggle('mio-loading',b);}
 async function navigate(url,mode,state){
  var ticket=++serial;if(controller)controller.abort();var abort=new AbortController();controller=abort;
- if(mode==='push')saveScroll();setBusy(true);closeMenu();
+ if(mode==='push')saveScroll();setBusy(true);
  var timer=setTimeout(function(){abort.abort();},10000);
  try{
   var response=await fetch(url.href,{headers:{Accept:'text/html'},credentials:'same-origin',signal:abort.signal});

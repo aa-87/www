@@ -5,7 +5,7 @@ REG(CONF)
  DO GET^MIO("/learn/lesson/:id","LESSON^MIOWEBN")
  QUIT
 INDEX(DEV,CONF,REQ,CTX)
- DO PAGE^MIOWEB(.DEV,.CONF,.CTX,"learn","Learn MUMPS as your first programming language","Start learning M with 50 beginner lessons, guided code traces, terminal examples and practical exercises.")
+ DO PAGE^MIOWEB(.DEV,.CONF,.CTX,"learn","Learn MUMPS - M language course","Learn the M language with 50 lessons, guided code traces, terminal examples and practical exercises.")
  QUIT
 LESSON(DEV,CONF,REQ,CTX)
  NEW ID,TITLE

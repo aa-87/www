@@ -76,7 +76,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true", help="check private loopback server on port 9080")
     args = parser.parse_args()
-    check(len(PAGES)==len(manifest["pages"])==189, "page count or duplicate route")
+    check(len(PAGES)==len(manifest["pages"])==190, "page count or duplicate route")
     catalog = (ROOT/"routines/MIOWEBR.m").read_text()
     actual = re.findall(r'SET A\(\d+,"template"\)="([^"]+)",A\(\d+,"path"\)="([^"]+)"', catalog)
     check(dict((p,t) for t,p in actual)==PAGES and len(actual)==len(PAGES), "M catalog drift")
@@ -90,6 +90,13 @@ def main():
         check(page.main==1, path+" expected one main")
         check(len(page.ids)==len(set(page.ids)), path+" duplicate id")
     check_links(pages)
+    header = (ROOT/"templates/head.html").read_text()
+    check('class="nav-build"' not in header, "obsolete Build menu")
+    check('href="/learn">Learn MUMPS' in header and 'href="/developers">For Developers' in header, "direct audience navigation")
+    developers = expand("developers")
+    check('id="intermediate-title"' in developers and 'id="advanced-title"' in developers, "developer pathways")
+    for route in ("/start","/guide","/academy","/lab","/examples","/reference"):
+        check(f'href="{route}"' in developers, "developer destination "+route)
     learn_source = expand("learn")
     check(len(re.findall(r'data-learn-link="\d{2}"',learn_source))==50, "beginner course index")
     for i in range(1,51):

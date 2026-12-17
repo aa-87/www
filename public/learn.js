@@ -10,7 +10,7 @@ var lesson=$('[data-learn-lesson]'),id=lesson&&lesson.dataset.learnLesson,button
 function update(){
  var count=$('[data-learn-count]'),bar=$('[data-learn-bar]'),resume=$('[data-learn-resume]'),reset=$('[data-learn-reset]'),storage=$('[data-learn-storage]'),status=$('[data-learn-lesson-status]');
  if(count)count.textContent=done.size+' of 50 lessons completed';if(bar){bar.value=done.size;bar.hidden=false;}
- if(resume){var next=ids.find(function(n){return !done.has(n);});resume.href=next?'/learn/lesson/'+next:'/academy';resume.textContent=next?(done.size?'Resume lesson ':'Start lesson ')+next+' →':'Continue to Developer Academy →';}
+ if(resume){var next=ids.find(function(n){return !done.has(n);});resume.href=next?'/learn/lesson/'+next:'/developers';resume.textContent=next?(done.size?'Resume lesson ':'Start lesson ')+next+' →':'Continue to Developer Center →';}
  if(reset)reset.hidden=false;
  if(storage)storage.textContent=available?'Progress stays in this browser. No account required.':'Browser storage unavailable; completion is temporary.';
  all('[data-learn-module]').forEach(function(el){var start=(Number(el.dataset.learnModule)-1)*10;el.textContent=ids.slice(start,start+10).filter(function(n){return done.has(n);}).length+' of 10 completed';});

@@ -13,6 +13,7 @@ REG(CONF)
  SET CONF("server","static","root")="public"
  DO REG^MIOSTATIC(.CONF)
  DO GET^MIO("/","HOME^MIOWEB")
+ DO GET^MIO("/developers","DEVELOPERS^MIOWEB")
  DO GET^MIO("/start","START^MIOWEB")
  DO GET^MIO("/guide","GUIDE^MIOWEB")
  DO GET^MIO("/examples","EXAMPLES^MIOWEB")
@@ -31,6 +32,9 @@ REG(CONF)
  QUIT
 HOME(DEV,CONF,REQ,CTX)
  DO PAGE(.DEV,.CONF,.CTX,"home","Modern web development. Native MUMPS.","Build web applications directly in M.")
+ QUIT
+DEVELOPERS(DEV,CONF,REQ,CTX)
+ DO PAGE(.DEV,.CONF,.CTX,"developers","MUMPS for intermediate and advanced developers","Explore native M language topics, standalone utilities and advanced native web development.")
  QUIT
 START(DEV,CONF,REQ,CTX)
  DO PAGE(.DEV,.CONF,.CTX,"start","Getting started","Run your first native web application.")

@@ -51,32 +51,59 @@ try:
         page.locator('[data-learn-complete]').click();expect(page.locator('[data-learn-complete]')).to_have_attribute('aria-pressed','true')
         page.go_back();assert_shell('/learn');expect(page.locator('[data-learn-count]')).to_have_text('1 of 50 lessons completed')
         page.go_forward();assert_shell('/learn/lesson/03');expect(page.locator('[data-learn-complete]')).to_have_attribute('aria-pressed','true')
-        page.locator('.nav-build summary').click();page.locator('.nav-menu a[href="/academy"]').click();assert_shell('/academy')
+        page.locator('.nav-developers').click();assert_shell('/developers')
+        expect(page.locator('.nav-developers')).to_have_attribute('aria-current','page')
+        expect(page.locator('#intermediate-title')).to_be_visible();expect(page.locator('#advanced-title')).to_be_visible()
+        page.locator('main a[href="/academy"]').click();assert_shell('/academy')
+        expect(page.locator('.nav-developers')).to_have_attribute('aria-current','location')
         expect(page.locator('#academy-progress-text')).to_have_text('0 of 50 lessons completed')
         page.locator('[data-lesson-link="install"]').click();assert_shell('/academy/install');expect(page.locator('#academy-complete')).to_be_visible()
         page.locator('.nav-engineering').click();assert_shell('/engineering')
         page.locator('main a[href="/engineering/readiness"]').first.click();assert_shell('/engineering/readiness')
         expect(page.locator('#readiness-reset')).to_be_visible()
-        page.locator('.nav-build summary').click();page.locator('.nav-menu a[href="/lab"]').click();assert_shell('/lab')
+        page.locator('.nav-developers').click();assert_shell('/developers')
+        page.locator('main a[href="/lab"]').click();assert_shell('/lab')
         expect(page.locator('#lab-step')).to_contain_text('1 /')
         page.locator('#lab-next').click();expect(page.locator('#lab-step')).to_contain_text('2 /')
         page.locator('.nav-learn').click();assert_shell('/learn');expect(page.locator('[data-learn-count]')).to_have_text('1 of 50 lessons completed')
         page.locator('.nav-reference').click();assert_shell('/reference')
         assert not errors,errors
-        for width in (360,390,768,1280):
+        for width in (320,360,390,768,1024,1280):
             page.set_viewport_size({'width':width,'height':850})
             page.goto(base+'/learn/lesson/03')
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),f'horizontal overflow at {width}'
-            page.locator('.nav-build summary').click();expect(page.locator('.nav-menu a[href="/academy"]')).to_be_visible()
-            page.keyboard.press('Escape')
+            nav=page.locator('.primary-nav')
+            links=nav.locator('a')
+            expect(links).to_have_count(5)
+            assert nav.locator('details').count()==0
+            bounds=[]
+            for link in links.all():
+                expect(link).to_be_visible()
+                box=link.bounding_box()
+                assert box['height']>=44 and box['x']>=0 and box['x']+box['width']<=width+1, (width,box)
+                bounds.append(box)
+            for i,a in enumerate(bounds):
+                for b in bounds[i+1:]:
+                    assert a['x']+a['width']<=b['x']+1 or b['x']+b['width']<=a['x']+1 or a['y']+a['height']<=b['y']+1 or b['y']+b['height']<=a['y']+1, (width,a,b)
+            page.locator('.nav-developers').click()
+            expect(page).to_have_url(base+'/developers')
+            page.wait_for_function("document.getElementById('main').getAttribute('aria-busy') === 'false'")
+            expect(page.locator('#intermediate-title')).to_be_visible()
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),f'developer page overflow at {width}'
+
         plain=browser.new_page(java_script_enabled=False,viewport={'width':390,'height':850})
-        plain.goto(base+'/learn')
+        plain.goto(base+'/')
+        plain.locator('.nav-developers').click()
+        expect(plain.locator('#intermediate-title')).to_be_visible()
+        expect(plain.locator('#advanced-title')).to_be_visible()
+        expect(plain.locator('main a[href="/academy"]')).to_be_visible()
+        plain.locator('.nav-learn').click()
         expect(plain.locator('[data-learn-link]')).to_have_count(50)
         plain.locator('[data-learn-link="03"]').click()
         expect(plain.locator('h1')).to_have_text('Remember a value')
         plain.locator('[data-learn-frame="2"] summary').click();expect(plain.locator('[data-learn-frame="2"] .utility-output')).to_contain_text('Alex')
         plain.locator('.learn-answer summary').click();expect(plain.locator('.learn-answer p')).to_be_visible()
         browser.close()
-        print('PASS: navigation, metadata, back/forward, both courses, checklist, lab, mobile widths and no-JS lessons')
+        print('PASS: direct navigation, developer pathways, metadata, back/forward, both courses, checklist, lab, six viewport widths and no-JS lessons')
 finally:
     if server: server.shutdown()

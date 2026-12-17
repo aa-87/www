@@ -23,19 +23,20 @@ def mstr(s): return '"' + s.replace('"','""') + '"'
 def page(body): return "{{> head}}\n" + body + '\n<script src="/public/learn.js" defer></script>\n{{> foot}}\n'
 def lesson_link(l):
     return f'<a class="academy-lesson-link" href="{link(l)}" data-learn-link="{l["id"]}"><span class="lesson-number">{l["id"]}</span><span><strong>{esc(l["title"])}</strong><small>{esc(l["topic"])} &middot; {l["minutes"]} min</small></span><span data-learn-state aria-hidden="true">&#8594;</span></a>'
-index = '''<section class="hero learn-hero"><div><p class="eyebrow">LEARN MUMPS / BEGINNER COURSE</p><h1>Your first programming language.</h1><p class="lead">Never written code? Start with MUMPS (M), a compact programming language with built-in hierarchical data storage. Learn one concept at a time, from your first instruction to a persistent application.</p><div class="actions"><a class="primary" data-learn-resume href="/learn/lesson/01">Start lesson 01 &#8594;</a><a class="secondary" href="#setup">Set up a local terminal</a></div></div><div class="terminal"><div class="terminalbar"><span>YottaDB / guided example</span><span>01</span></div><pre><code>YDB&gt; WRITE "Hello, world!",!
+index = '''<section class="hero learn-hero"><div><p class="eyebrow">MUMPS LANGUAGE / LEARNING PATH</p><h1>Learn MUMPS.</h1><p class="lead">Discover MUMPS (M), a compact programming language with built-in hierarchical data storage. Whether you are new to programming, coming from another language or refreshing your M skills, explore the language at your own pace.</p><div class="actions"><a class="primary" data-learn-resume href="/learn/lesson/01">Start lesson 01 &#8594;</a><a class="secondary" href="#setup">Set up a local terminal</a></div></div><div class="terminal"><div class="terminalbar"><span>YottaDB / guided example</span><span>01</span></div><pre><code>YDB&gt; WRITE "Hello, world!",!
 Hello, world!
 
 YDB&gt; SET city("Alex")="Boston"
 YDB&gt; WRITE city("Alex"),!
 Boston</code></pre><div class="terminalbar">Readable instructions. Data trees. Real programs.</div></div></section>
+<section class="learn-path-choice" aria-label="Choose your learning path"><div><h2>Language foundations</h2><p>Start from the basics or jump to a topic you want to refresh. The course welcomes first-time programmers and developers coming from other languages.</p></div><div><h2>Already comfortable with M?</h2><p>Explore intermediate and advanced language topics, standalone utilities and the MIOWS development resources.</p><a href="/developers">Visit the Developer Center &#8594;</a></div></section>
 <div class="learn-progress" data-learn-progress><div><strong data-learn-count>50 lessons across 5 modules</strong><p class="note" data-learn-storage>Progress is stored in this browser only when JavaScript is enabled.</p></div><progress data-learn-bar max="50" value="0" aria-label="Course completion" hidden></progress><button data-learn-reset hidden type="button">Reset progress</button></div>
 <section class="section prose" id="setup"><h2>Start without installing anything</h2><p>Every lesson includes short M examples, a guided terminal trace, a memory snapshot and a self-check. The traces are prerecorded teaching examples, not a live M interpreter. No code is sent to the server for execution.</p><h3>Practice in a real terminal</h3><p>For hands-on practice, install <a href="https://docs.yottadb.com/AdminOpsGuide/installydb.html">YottaDB</a> in a supported Linux environment. Use its environment setup to create a separate, disposable learning database and routine directory, never a production database. Open the direct-mode prompt with <code>yottadb -direct</code>. At <code>YDB&gt;</code>, type the example without the prompt and press Enter. Enter <code>HALT</code> to leave direct mode. For examples with a routine label, save the entire listing as the label's <code>.m</code> file, then run it from the shell with <code>yottadb -run ^ROUTINENAME</code>. See the <a href="https://docs.yottadb.com/ProgrammersGuide/devcycle.html">YottaDB development cycle</a> for routine paths and setup.</p></section>
-<section class="section" aria-labelledby="course-heading"><h2 id="course-heading">The learning path</h2><p class="lead">Work through the lessons in order or explore a topic.</p>'''
+<section class="section" aria-labelledby="course-heading"><h2 id="course-heading">MUMPS language foundations</h2><p class="lead">50 lessons. Work through the course in order or explore individual language topics.</p>'''
 for i, name in enumerate(modules):
     group = lessons[i*10:i*10+10]
     index += f'<section class="learn-module" id="module-{i+1}"><h3>{i+1}. {esc(name)}</h3><p data-learn-module="{i+1}" class="note">10 lessons</p><div class="academy-lessons">{"".join(lesson_link(l) for l in group)}</div></section>\n'
-index += f'''</section><section class="section prose"><h2>Where to go next</h2><p>Once you are comfortable with M, explore <a href="/utilities">standalone M utilities</a> and the <a href="/academy">MIOWS Developer Academy</a> to build native web applications. The language course does not require MIOWS.</p><p class="note">Adapted from the <a href="{course["source"]}">original Learn MUMPS curriculum</a> by Ahmed Abdelrazek.</p></section>'''
+index += f'''</section><section class="section prose"><h2>Where to go next</h2><p>Once you are comfortable with M, visit the <a href="/developers">Developer Center for intermediate and advanced M programmers</a>. Explore more language topics and standalone utilities, or follow the separate <a href="/academy">MIOWS Developer Academy</a> to build native web applications. The language course does not require MIOWS.</p><p class="note">Adapted from the <a href="{course["source"]}">original Learn MUMPS curriculum</a> by Ahmed Abdelrazek.</p></section>'''
 write("templates/learn.html",page(index))
 practice = {
 "01":"Replace Hello, world! with a greeting of your own in the local terminal.",
@@ -72,7 +73,7 @@ for i,l in enumerate(lessons):
     routine = l["code"][0].split()[0] if len(l["code"])>1 and l["code"][1].startswith(" ") else ""
     routine_hint=f'<p class="note">Save this listing as <code>{esc(routine)}.m</code> and run <code>yottadb -run ^{esc(routine)}</code> from your local shell.</p>' if routine else '<p class="note">Enter these instructions one at a time in the YottaDB direct-mode prompt.</p>'
     prev=f'<a class="secondary" href="{link(lessons[i-1])}">&#8592; Previous lesson</a>' if i else '<a class="secondary" href="/learn">Course overview</a>'
-    nxt=f'<a class="primary" href="{link(lessons[i+1])}">Next lesson &#8594;</a>' if i<49 else '<a class="primary" href="/academy">Continue to Developer Academy &#8594;</a>'
+    nxt=f'<a class="primary" href="{link(lessons[i+1])}">Next lesson &#8594;</a>' if i<49 else '<a class="primary" href="/developers">Continue to Developer Center &#8594;</a>'
     project=''
     if ident=="50":
         project='''<h3>Download the journal project</h3><p><a class="secondary" href="/public/learn/SSTJOURNAL.m.txt" download>Download SSTJOURNAL.m.txt</a></p><p>Use a separate database and routine directory. Create J001, read it, update it, list entries, delete it, then quit. Restart the routine to confirm persistence. Try a duplicate ID and an invalid title. This is a learning example, not a production application.</p>'''
@@ -93,7 +94,7 @@ REG(CONF)
  DO GET^MIO("/learn/lesson/:id","LESSON^MIOWEBN")
  QUIT
 INDEX(DEV,CONF,REQ,CTX)
- DO PAGE^MIOWEB(.DEV,.CONF,.CTX,"learn","Learn MUMPS as your first programming language","Start learning M with 50 beginner lessons, guided code traces, terminal examples and practical exercises.")
+ DO PAGE^MIOWEB(.DEV,.CONF,.CTX,"learn","Learn MUMPS - M language course","Learn the M language with 50 lessons, guided code traces, terminal examples and practical exercises.")
  QUIT
 LESSON(DEV,CONF,REQ,CTX)
  NEW ID,TITLE

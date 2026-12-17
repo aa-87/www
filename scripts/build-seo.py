@@ -12,7 +12,8 @@ def clean(t):
     return " ".join(unicodedata.normalize("NFKD",t).encode("ascii","ignore").decode().split())
 override={
 "home":"Learn MUMPS from your first instruction, explore standalone M utilities, and build native HTTP, WebSocket and server-rendered applications with MIOWS.",
-"learn":"Learn MUMPS (M) as your first programming language with 50 beginner lessons, guided terminal traces, memory snapshots, self-checks and projects.",
+"learn":"Learn MUMPS (M) with 50 language lessons, guided terminal traces, memory snapshots and projects for new programmers and developers learning or refreshing M.",
+"developers":"Explore MUMPS for intermediate and advanced developers: language topics, reusable native routines, MIOWS documentation, laboratory and applications.",
 "start":"Install YottaDB and MIOWS, launch the native M web server in an isolated database, and run your first web application.",
 "about":"Discover MUMPS.IO, Ahmed Abdelrazek's learning and technical portal for MUMPS and the native MIOWS server."
 }
