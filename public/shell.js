@@ -19,7 +19,7 @@ function load(src){
  var p=new Promise(function(resolve,reject){var s=document.createElement('script');s.src=src;s.async=true;s.onload=function(){if(registry.has(src))resolve();else reject(Error('Missing page initializer'));};s.onerror=function(){pendingScripts.delete(src);s.remove();reject(Error('Page script failed'));};document.head.append(s);});
  pendingScripts.set(src,p);return p;
 }
-var activeURL=new URL(location.href),controller=null,serial=0,scrollTimer=0;
+var activeURL=new URL(location.href),controller=null,pendingURL=null,serial=0,scrollTimer=0;
 function canUse(url){return url.origin===location.origin&&/^https?:$/.test(url.protocol)&&paths.test(url.pathname)&&!url.pathname.startsWith('/lab/')&&!/^\/examples\/live\/(?:hello|rest)(?:\/|$)/.test(url.pathname);}
 function samePage(a,b){return a.pathname===b.pathname&&a.search===b.search;}
 function saveScroll(){
@@ -40,7 +40,7 @@ function targetScroll(url,state,focus){
 }
 function setBusy(b){main.setAttribute('aria-busy',String(b));document.documentElement.classList.toggle('mio-loading',b);}
 async function navigate(url,mode,state){
- var ticket=++serial;if(controller)controller.abort();var abort=new AbortController();controller=abort;
+ var ticket=++serial;if(controller)controller.abort();var abort=new AbortController();controller=abort;pendingURL=url.href;
  if(mode==='push')saveScroll();setBusy(true);
  var timer=setTimeout(function(){abort.abort();},10000);
  try{
@@ -55,26 +55,32 @@ async function navigate(url,mode,state){
   if(mode==='push')history.pushState({mio:true,y:0},'',url.href);
   document.dispatchEvent(new Event('mio:before-swap'));
   var replacement=document.importNode(incoming,true);main.replaceWith(replacement);main=replacement;activeURL=new URL(url.href);updateHead(doc);
+  // The document is usable as soon as the SSR markup has been installed.
+  // Optional page scripts must not delay first-click focus and visibility.
   if(window.MIOInitDocs)window.MIOInitDocs();
-  setBusy(true);
+  targetScroll(url,mode==='pop'?state:null,true);saveScroll();
+  setBusy(false);
   await Promise.all(sources.map(load));
   if(ticket!==serial)return;
-  targetScroll(url,mode==='pop'?state:null,true);saveScroll();
+  saveScroll();
  }catch(e){
   if(ticket!==serial)return;
   // A regular request is the fallback for errors, redirects, unknown markup or scripts.
   if(mode==='pop')location.replace(url.href);else location.assign(url.href);
- }finally{clearTimeout(timer);if(ticket===serial){controller=null;setBusy(false);}}
+ }finally{clearTimeout(timer);if(ticket===serial){controller=null;pendingURL=null;setBusy(false);}}
 }
 document.addEventListener('click',function(e){
  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
  var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('download')||(a.target&&a.target.toLowerCase()!=='_self')||a.rel.split(/\s+/).includes('external'))return;
- var url=new URL(a.href,location.href);if(!canUse(url)||samePage(url,new URL(location.href)))return;
+ var url=new URL(a.href,location.href);if(!canUse(url))return;
+ // Repeated taps on the pending destination cannot restart or reload it.
+ if(controller&&pendingURL===url.href){e.preventDefault();return;}
+ if(samePage(url,new URL(location.href)))return;
  e.preventDefault();navigate(url,'push',null);
 });
 window.addEventListener('popstate',function(e){
  var url=new URL(location.href);if(!canUse(url)){location.reload();return;}
- if(samePage(url,activeURL)){if(controller){serial++;controller.abort();controller=null;setBusy(false);}activeURL=url;targetScroll(url,e.state,false);return;}
+ if(samePage(url,activeURL)){if(controller){serial++;controller.abort();controller=null;pendingURL=null;setBusy(false);}activeURL=url;targetScroll(url,e.state,false);return;}
  navigate(url,'pop',e.state);
 });
 window.addEventListener('hashchange',function(){if(samePage(new URL(location.href),activeURL)){activeURL=new URL(location.href);saveScroll();}});

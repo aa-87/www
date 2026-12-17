@@ -82,6 +82,17 @@ try:
                 box=link.bounding_box()
                 assert box['height']>=44 and box['x']>=0 and box['x']+box['width']<=width+1, (width,box)
                 bounds.append(box)
+            # The two primary audience links share their own full-width row.
+            primary=nav.locator('.nav-pathways')
+            a,b=bounds[:2]
+            assert abs(a['width']-b['width'])<=2 and abs(a['y']-b['y'])<=1
+            assert b['x']-(a['x']+a['width'])>=11,(width,a,b)
+            assert min(a['height'],b['height'])>=58
+            assert min(box['y'] for box in bounds[2:])>=a['y']+a['height']+8
+            assert primary.evaluate("el => Math.abs(el.getBoundingClientRect().width - el.parentElement.getBoundingClientRect().width) < 2")
+            for link in primary.locator('a').all():
+                assert link.evaluate("el => {const r=el.getBoundingClientRect(); return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}")
+                assert link.evaluate("el => parseFloat(getComputedStyle(el).fontSize)>=16")
             for i,a in enumerate(bounds):
                 for b in bounds[i+1:]:
                     assert a['x']+a['width']<=b['x']+1 or b['x']+b['width']<=a['x']+1 or a['y']+a['height']<=b['y']+1 or b['y']+b['height']<=a['y']+1, (width,a,b)
@@ -90,6 +101,48 @@ try:
             page.wait_for_function("document.getElementById('main').getAttribute('aria-busy') === 'false'")
             expect(page.locator('#intermediate-title')).to_be_visible()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),f'developer page overflow at {width}'
+
+        # Click a pathway link below the fold, hold its optional script request,
+        # and verify the destination is shown before the script can finish.
+        delayed=browser.new_page(viewport={'width':1024,'height':620})
+        held=[]
+        delayed.route("**/public/learn.js",lambda route: held.append(route))
+        delayed.goto(base+'/')
+        delayed.evaluate("window.firstClickMarker=456")
+        below=delayed.locator('#learn-mumps a.primary')
+        below.scroll_into_view_if_needed()
+        assert delayed.evaluate("window.scrollY > 50")
+        try:
+            below.click()
+            expect(delayed).to_have_url(base+'/learn')
+            expect(delayed.locator('main h1')).to_have_text('Learn MUMPS.')
+            expect(delayed.locator('main h1')).to_be_in_viewport()
+            assert delayed.evaluate("window.scrollY < 10 && window.firstClickMarker===456")
+            delayed.wait_for_function("document.getElementById('main').getAttribute('aria-busy') === 'false'")
+            delayed.wait_for_timeout(150)
+            assert len(held)==1, "Expected the first click to request the held lesson script"
+            assert delayed.locator('[data-learn-count]').text_content()=='50 lessons across 5 modules'
+            # A duplicate tap must not restart the navigation or create history entries.
+            delayed.locator('.nav-learn').click()
+            assert delayed.evaluate("window.firstClickMarker===456")
+        finally:
+            for request in held: request.continue_()
+        expect(delayed.locator('[data-learn-count]')).to_have_text('0 of 50 lessons completed')
+        delayed.go_back();expect(delayed).to_have_url(base+'/')
+        delayed.close()
+
+        # Real touch events in both color schemes: each direct link and the
+        # underlying destination must open on one tap, with its heading in view.
+        for scheme in ('light','dark'):
+            touch_context=browser.new_context(viewport={'width':390,'height':850},has_touch=True,is_mobile=True,color_scheme=scheme)
+            touch=touch_context.new_page()
+            touch.goto(base+'/')
+            for selector,path,heading in (('.nav-learn','/learn','Learn MUMPS.'),('.nav-developers','/developers','MUMPS for developers.'),('main a[href="/academy"]','/academy',None)):
+                touch.locator(selector).tap()
+                expect(touch).to_have_url(base+path)
+                if heading: expect(touch.locator('main h1')).to_have_text(heading)
+                expect(touch.locator('main h1')).to_be_in_viewport()
+            touch_context.close()
 
         plain=browser.new_page(java_script_enabled=False,viewport={'width':390,'height':850})
         plain.goto(base+'/')
@@ -104,6 +157,6 @@ try:
         plain.locator('[data-learn-frame="2"] summary').click();expect(plain.locator('[data-learn-frame="2"] .utility-output')).to_contain_text('Alex')
         plain.locator('.learn-answer summary').click();expect(plain.locator('.learn-answer p')).to_be_visible()
         browser.close()
-        print('PASS: direct navigation, developer pathways, metadata, back/forward, both courses, checklist, lab, six viewport widths and no-JS lessons')
+        print('PASS: one-click navigation with delayed scripts, duplicate click protection, touch in both themes, prominent pathway spacing at six widths, SEO metadata, back/forward, both courses, checklist, lab and no-JS lessons')
 finally:
     if server: server.shutdown()

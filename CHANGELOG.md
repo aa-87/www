@@ -2,6 +2,8 @@
 
 ## Pre-release 1.0 refinements
 
+- Give Learn MUMPS and For Developers a prominent full-width row with touch-safe direct links; bring the new SSR content into view immediately rather than waiting for optional scripts. Refresh versioned navigation assets.
+
 - Separate general M language learning from a dedicated intermediate and advanced Developer Center. Replace the Build dropdown with spacious direct navigation.
 
 - Add the standalone 50-lesson Learn MUMPS course and simplify primary navigation.

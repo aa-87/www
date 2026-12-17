@@ -24,9 +24,15 @@ grep -Fq 'id="advanced-title"' "$tmp/developers"
 for slug in start guide academy lab examples reference; do
   grep -Fq "href=\"/$slug\"" "$tmp/developers"
 done
-for asset in site.css theme.js docs.js mark.svg architecture.svg; do
+for asset in site.css theme.js docs.js shell.js mark.svg architecture.svg; do
   curl --fail --silent --show-error --max-time 10 "$base/public/$asset" > "$tmp/asset"
   test -s "$tmp/asset"
+done
+# The header revision must be served through both cached and fresh asset URLs.
+for asset in site.css shell.js; do
+  curl -fsS --max-time 10 "$base/public/$asset" > "$tmp/asset-original"
+  curl -fsS --max-time 10 "$base/public/$asset?v=nav-3" > "$tmp/asset-versioned"
+  cmp "$tmp/asset-original" "$tmp/asset-versioned"
 done
 for path in /not-a-portal-route /public/../routines/MIOWEB.m; do
   status=$(curl --path-as-is --silent --show-error --max-time 10 -o "$tmp/body" -w '%{http_code}' "$base$path")
