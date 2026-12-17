@@ -31,7 +31,9 @@ done
 # The header revision must be served through both cached and fresh asset URLs.
 for asset in site.css shell.js; do
   curl -fsS --max-time 10 "$base/public/$asset" > "$tmp/asset-original"
-  curl -fsS --max-time 10 "$base/public/$asset?v=nav-3" > "$tmp/asset-versioned"
+  revision=nav-3
+  if [[ "$asset" == "site.css" ]]; then revision=nav-4; fi
+  curl -fsS --max-time 10 "$base/public/$asset?v=$revision" > "$tmp/asset-versioned"
   cmp "$tmp/asset-original" "$tmp/asset-versioned"
 done
 for path in /not-a-portal-route /public/../routines/MIOWEB.m; do

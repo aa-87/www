@@ -80,22 +80,29 @@ try:
             for link in links.all():
                 expect(link).to_be_visible()
                 box=link.bounding_box()
-                assert box['height']>=44 and box['x']>=0 and box['x']+box['width']<=width+1, (width,box)
+                assert 44<=box['height']<=48, (width,box)
                 bounds.append(box)
-            # The two primary audience links share their own full-width row.
-            primary=nav.locator('.nav-pathways')
-            a,b=bounds[:2]
-            assert abs(a['width']-b['width'])<=2 and abs(a['y']-b['y'])<=1
-            assert b['x']-(a['x']+a['width'])>=11,(width,a,b)
-            assert min(a['height'],b['height'])>=58
-            assert min(box['y'] for box in bounds[2:])>=a['y']+a['height']+8
-            assert primary.evaluate("el => Math.abs(el.getBoundingClientRect().width - el.parentElement.getBoundingClientRect().width) < 2")
-            for link in primary.locator('a').all():
+            # All five links are on precisely the same line, with no overlap.
+            assert max(b['y'] for b in bounds)-min(b['y'] for b in bounds)<=1,(width,bounds)
+            assert all(b['x']-(a['x']+a['width'])>=7 for a,b in zip(bounds,bounds[1:])),(width,bounds)
+            fits=nav.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+            if width>=768:
+                assert fits,(width,bounds)
+                assert all(b['x']>=0 and b['x']+b['width']<=width+1 for b in bounds),(width,bounds)
+            else:
+                assert nav.evaluate("el => getComputedStyle(el).overflowX === 'auto'")
+            assert page.locator('.mast').bounding_box()['height'] < 130
+            for link in links.all():
+                link.scroll_into_view_if_needed()
+                expect(link).to_be_in_viewport()
                 assert link.evaluate("el => {const r=el.getBoundingClientRect(); return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}")
-                assert link.evaluate("el => parseFloat(getComputedStyle(el).fontSize)>=16")
-            for i,a in enumerate(bounds):
-                for b in bounds[i+1:]:
-                    assert a['x']+a['width']<=b['x']+1 or b['x']+b['width']<=a['x']+1 or a['y']+a['height']<=b['y']+1 or b['y']+b['height']<=a['y']+1, (width,a,b)
+            for link in links.all()[:2]:
+                assert link.evaluate("el => parseFloat(getComputedStyle(el).fontWeight)>=750")
+                assert link.evaluate("el => getComputedStyle(el).backgroundColor !== 'rgba(0, 0, 0, 0)'")
+            # The final link is reachable on narrow screens with the nav's own scroll.
+            nav.locator('.nav-engineering').click()
+            expect(page).to_have_url(base+'/engineering')
+            expect(page.locator('main h1')).to_be_in_viewport()
             page.locator('.nav-developers').click()
             expect(page).to_have_url(base+'/developers')
             page.wait_for_function("document.getElementById('main').getAttribute('aria-busy') === 'false'")
@@ -137,7 +144,7 @@ try:
             touch_context=browser.new_context(viewport={'width':390,'height':850},has_touch=True,is_mobile=True,color_scheme=scheme)
             touch=touch_context.new_page()
             touch.goto(base+'/')
-            for selector,path,heading in (('.nav-learn','/learn','Learn MUMPS.'),('.nav-developers','/developers','MUMPS for developers.'),('main a[href="/academy"]','/academy',None)):
+            for selector,path,heading in (('.nav-learn','/learn','Learn MUMPS.'),('.nav-developers','/developers','MUMPS for developers.'),('main a[href="/academy"]','/academy',None),('.nav-engineering','/engineering',None)):
                 touch.locator(selector).tap()
                 expect(touch).to_have_url(base+path)
                 if heading: expect(touch.locator('main h1')).to_have_text(heading)
@@ -157,6 +164,6 @@ try:
         plain.locator('[data-learn-frame="2"] summary').click();expect(plain.locator('[data-learn-frame="2"] .utility-output')).to_contain_text('Alex')
         plain.locator('.learn-answer summary').click();expect(plain.locator('.learn-answer p')).to_be_visible()
         browser.close()
-        print('PASS: one-click navigation with delayed scripts, duplicate click protection, touch in both themes, prominent pathway spacing at six widths, SEO metadata, back/forward, both courses, checklist, lab and no-JS lessons')
+        print('PASS: one-click navigation with delayed scripts, duplicate click protection, touch in both themes, compact single-row navigation at six widths, SEO metadata, back/forward, both courses, checklist, lab and no-JS lessons')
 finally:
     if server: server.shutdown()

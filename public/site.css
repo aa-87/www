@@ -88,24 +88,21 @@ a:hover{text-decoration:underline}
 
 /* Shared SSR application shell and beginner learning path. */
 [hidden]{display:none!important}
-/* The two audience destinations get a dedicated, full-width row.
-   Every navigation item is a direct anchor; no hidden menus or hover reveal. */
+/* All five destinations share one compact, direct-link navigation row.
+   On narrow screens, only this row scrolls horizontally; the page never does. */
 .mast{position:relative;display:block;padding:0;border-bottom:1px solid var(--line)}
-.mast-top{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:15px 0 13px}
-.mast #theme{white-space:nowrap;min-height:40px;margin:0}
-.mast nav.primary-nav{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%;padding:0 0 10px;margin:0}
-.nav-pathways,.nav-resources{min-width:0;display:grid;align-items:stretch}
-.nav-pathways{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.nav-resources{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:4px 0 0;border-top:1px solid var(--line)}
-.mast nav.primary-nav a{min-width:0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 12px;background:transparent;color:var(--fg);border:1px solid transparent;text-decoration:none;font-size:15px;line-height:1.35;font-weight:600;white-space:normal;text-align:center;touch-action:manipulation}
-.mast nav.primary-nav .nav-pathways a{min-height:60px;padding:14px 16px;font-size:clamp(1rem,2vw,1.3rem);font-weight:750;background:var(--fg);color:var(--bg);border:2px solid var(--fg);border-radius:6px}
-.mast nav.primary-nav .nav-resources a[aria-current]{background:var(--panel);border-color:var(--line);text-decoration:underline;text-underline-offset:5px}
-.mast nav.primary-nav .nav-pathways a[aria-current]{text-decoration:underline;text-underline-offset:5px;box-shadow:inset 0 -4px #748d75}
+.mast-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 0 5px}
+.mast #theme{white-space:nowrap;min-height:38px;margin:0}
+.mast nav.primary-nav{display:flex;flex-wrap:nowrap;align-items:center;gap:clamp(8px,1.3vw,16px);width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;padding:4px 4px 8px;margin:0;scrollbar-width:thin;scroll-padding-inline:4px;overscroll-behavior-inline:contain}
+.mast nav.primary-nav a{flex:1 0 auto;min-width:0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px clamp(9px,1.1vw,15px);background:transparent;color:var(--fg);border:1px solid transparent;text-decoration:none;font-size:15px;line-height:1.25;font-weight:600;white-space:nowrap;text-align:center;touch-action:manipulation}
+.mast nav.primary-nav :is(.nav-learn,.nav-developers){font-size:16px;font-weight:750;background:var(--fg);color:var(--bg);border:1px solid var(--fg);border-radius:5px}
+.mast nav.primary-nav a[aria-current]{background:var(--panel);border-color:var(--line);text-decoration:underline;text-underline-offset:5px}
+.mast nav.primary-nav :is(.nav-learn,.nav-developers)[aria-current]{background:var(--fg);color:var(--bg);border-color:var(--fg);box-shadow:inset 0 -3px #748d75}
 @media(hover:hover) and (pointer:fine){
- .mast nav.primary-nav .nav-pathways a:hover{background:var(--panel);color:var(--fg);text-decoration:underline;text-underline-offset:5px}
- .mast nav.primary-nav .nav-resources a:hover{background:var(--panel);border-color:var(--line);text-decoration:underline;text-underline-offset:4px}
+ .mast nav.primary-nav a:hover{background:var(--panel);color:var(--fg);border-color:var(--line);text-decoration:underline;text-underline-offset:4px}
+ .mast nav.primary-nav :is(.nav-learn,.nav-developers):hover{border-color:var(--fg)}
 }
-.mast nav.primary-nav a:focus-visible{outline:3px solid #748d75;outline-offset:3px}
+.mast nav.primary-nav a:focus-visible{outline:2px solid #748d75;outline-offset:2px}
 #main[aria-busy="true"]{cursor:progress}
 #main:focus{outline:none}
 html.mio-loading .mast::after{content:"";position:absolute;pointer-events:none;bottom:-1px;left:0;width:35%;height:3px;background:var(--accent);animation:mio-loading 1.2s ease-in-out infinite alternate}
@@ -166,13 +163,10 @@ html.mio-loading .mast::after{content:"";position:absolute;pointer-events:none;b
 .developer-destination p{margin-bottom:0}
 .learn-path-choice{margin:0 0 30px}
 @media(max-width:720px){
- .mast-top{padding:12px 0}
- .mast nav.primary-nav{gap:10px;padding-bottom:8px}
- .nav-pathways{gap:12px}
- .nav-resources{gap:8px}
- .mast nav.primary-nav .nav-resources a{min-height:44px;padding:8px 4px;font-size:14px}
- .mast nav.primary-nav .nav-pathways a{min-height:58px;padding:10px 6px;font-size:clamp(1rem,3.8vw,1.15rem)}
+ .mast-top{padding:6px 0 4px}
+ .mast nav.primary-nav{gap:8px;padding:4px 4px 8px}
+ .mast nav.primary-nav a{font-size:14px;padding:10px 9px}
+ .mast nav.primary-nav :is(.nav-learn,.nav-developers){font-size:15px}
  .audience-grid,.developer-grid,.learn-path-choice{grid-template-columns:1fr;gap:16px}
  .developer-hero{padding:34px 0}.audience-section{padding:28px 0}
 }
-@media(max-width:390px){.mast nav.primary-nav .nav-resources a{font-size:13px;padding:8px 2px}.nav-resources{gap:4px}}

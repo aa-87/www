@@ -2,6 +2,8 @@
 
 ## Pre-release 1.0 refinements
 
+- Consolidate all five direct navigation links into one compact row with local horizontal scrolling on narrow screens. Preserve prominent learning and developer links.
+
 - Give Learn MUMPS and For Developers a prominent full-width row with touch-safe direct links; bring the new SSR content into view immediately rather than waiting for optional scripts. Refresh versioned navigation assets.
 
 - Separate general M language learning from a dedicated intermediate and advanced Developer Center. Replace the Build dropdown with spacious direct navigation.
