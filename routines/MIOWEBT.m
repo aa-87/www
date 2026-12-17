@@ -2,9 +2,9 @@ MIOWEBT ; Run only in a disposable inactive database
  NEW CONF,ERR,OK,P,H,R,I,PATH,EXPECT
  SET OK=$$INITX^MIO(.CONF,"REG^MIOWEB",.ERR,9080)
  IF 'OK WRITE "FAIL: initialization",! QUIT
- FOR I=1:1:6 DO
- . SET PATH=$PIECE("/|/start|/guide|/examples|/about|/developers","|",I)
- . SET EXPECT=$PIECE("HOME|START|GUIDE|EXAMPLES|ABOUT|DEVELOPERS","|",I)_"^MIOWEB"
+ FOR I=1:1:7 DO
+ . SET PATH=$PIECE("/|/start|/guide|/examples|/about|/developers|/miows","|",I)
+ . SET EXPECT=$PIECE("HOME|START|GUIDE|EXAMPLES|ABOUT|DEVELOPERS|MIOWS","|",I)_"^MIOWEB"
  . KILL P,H,R
  . SET OK=$$MATCH^MIOROUTE("GET",PATH,.P,.H,.R)
  . DO EQ^MIOTASSERT(OK,1,"route "_PATH)

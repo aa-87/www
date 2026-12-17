@@ -1,7 +1,7 @@
 MIOWEBSEO ; Generated canonical page descriptions - scripts/build-seo.py
  QUIT
 DESC(NAME,FALLBACK)
- IF NAME="home" QUIT "Learn MUMPS from your first instruction, explore standalone M utilities, and build native HTTP, WebSocket and server-rendered applications with MIOWS."
+ IF NAME="home" QUIT "Learn the MUMPS programming language independently, or build HTTP, WebSocket and server-rendered applications with the open-source MIOWS web server."
  IF NAME="start" QUIT "Install YottaDB and MIOWS, launch the native M web server in an isolated database, and run your first web application."
  IF NAME="guide" QUIT "Developer documentation. Native M web development, from the public API to server internals. All 16 guides are available locally, without JavaScript."
  IF NAME="examples" QUIT "Build something with M. Six runnable upstream examples, four live read-only adaptations, a downloadable starter and two larger M-powered projects."
@@ -139,7 +139,7 @@ DESC(NAME,FALLBACK)
  IF NAME="util-base64url" QUIT "MIOSJWT: Base64URL encoding. Represent bounded byte strings using URL-safe Base64 without padding. The low-level encoding helpers do not need HTTP, JWT..."
  IF NAME="util-forms" QUIT "MIOFNC: decode form and URL data. Decode a query-style or application/x-www-form-urlencoded string into a native M array for a CLI import, stored request..."
  IF NAME="util-helpers" QUIT "MIOUTIL: everyday M helpers. Small routines for text, numeric conversions, durations and non-secret request identifiers. Import the routine into a native..."
- IF NAME="learn" QUIT "Learn MUMPS (M) with 50 language lessons, guided terminal traces, memory snapshots and projects for new programmers and developers learning or refreshing M."
+ IF NAME="learn" QUIT "Learn the MUMPS (M) programming language with 50 lessons, guided terminal traces, memory snapshots and projects. No web server required."
  IF NAME="learn-01" QUIT "MUMPS beginner lesson 01: Your first instruction. Display a message and start a new line."
  IF NAME="learn-02" QUIT "MUMPS beginner lesson 02: Values and quotation marks. Distinguish literal text and numeric expressions."
  IF NAME="learn-03" QUIT "MUMPS beginner lesson 03: Remember a value. Store and retrieve a value using a variable."
@@ -190,5 +190,6 @@ DESC(NAME,FALLBACK)
  IF NAME="learn-48" QUIT "MUMPS beginner lesson 48: Commit related changes together. Understand commit and rollback."
  IF NAME="learn-49" QUIT "MUMPS beginner lesson 49: Test a contract. Compare expected and observed outcomes."
  IF NAME="learn-50" QUIT "MUMPS beginner lesson 50: Build a persistent journal. Combine CRUD, validation and a persistent data model."
- IF NAME="developers" QUIT "Explore MUMPS for intermediate and advanced developers: language topics, reusable native routines, MIOWS documentation, laboratory and applications."
+ IF NAME="developers" QUIT "Explore intermediate and advanced MUMPS language topics, standalone native libraries and a separate MIOWS web development pathway."
+ IF NAME="miows" QUIT "Discover MIOWS, the MIT-licensed native MUMPS web server for YottaDB. Build HTTP APIs, server-rendered websites and real-time WebSocket applications."
  QUIT FALLBACK

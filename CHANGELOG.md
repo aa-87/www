@@ -2,6 +2,8 @@
 
 ## Pre-release 1.0 refinements
 
+- Distinguish the MUMPS programming language from the MIOWS web server with equally prominent homepage pathways, a dedicated canonical /miows product overview, and separate developer topics. Keep the full desktop header on one line.
+
 - Consolidate all five direct navigation links into one compact row with local horizontal scrolling on narrow screens. Preserve prominent learning and developer links.
 
 - Give Learn MUMPS and For Developers a prominent full-width row with touch-safe direct links; bring the new SSR content into view immediately rather than waiting for optional scripts. Refresh versioned navigation assets.

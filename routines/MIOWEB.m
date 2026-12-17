@@ -14,6 +14,7 @@ REG(CONF)
  DO REG^MIOSTATIC(.CONF)
  DO GET^MIO("/","HOME^MIOWEB")
  DO GET^MIO("/developers","DEVELOPERS^MIOWEB")
+ DO GET^MIO("/miows","MIOWS^MIOWEB")
  DO GET^MIO("/start","START^MIOWEB")
  DO GET^MIO("/guide","GUIDE^MIOWEB")
  DO GET^MIO("/examples","EXAMPLES^MIOWEB")
@@ -31,13 +32,16 @@ REG(CONF)
  DO REG^MIOWEBN(.CONF)
  QUIT
 HOME(DEV,CONF,REQ,CTX)
- DO PAGE(.DEV,.CONF,.CTX,"home","Modern web development. Native MUMPS.","Build web applications directly in M.")
+ DO PAGE(.DEV,.CONF,.CTX,"home","Learn MUMPS and build with MIOWS","Learn the M language independently and build native web applications with MIOWS.")
  QUIT
 DEVELOPERS(DEV,CONF,REQ,CTX)
  DO PAGE(.DEV,.CONF,.CTX,"developers","MUMPS for intermediate and advanced developers","Explore native M language topics, standalone utilities and advanced native web development.")
  QUIT
+MIOWS(DEV,CONF,REQ,CTX)
+ DO PAGE(.DEV,.CONF,.CTX,"miows","MIOWS - native M web server","Open-source HTTP, WebSocket and SSR applications in native M on YottaDB.")
+ QUIT
 START(DEV,CONF,REQ,CTX)
- DO PAGE(.DEV,.CONF,.CTX,"start","Getting started","Run your first native web application.")
+ DO PAGE(.DEV,.CONF,.CTX,"start","Getting started with MIOWS","Run your first native web application.")
  QUIT
 GUIDE(DEV,CONF,REQ,CTX)
  DO PAGE(.DEV,.CONF,.CTX,"guide","Developer guide","Explore the MIOWS technical documentation.")

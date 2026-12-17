@@ -1,0 +1,31 @@
+{{> head}}
+<section class="hero developer-hero"><div><p class="eyebrow">MIOWS / OPEN SOURCE / MIT</p><h1>MIOWS: the native M web server.</h1><p class="lead">Build HTTP APIs, server-rendered websites and real-time applications directly in MUMPS on YottaDB. MIOWS connects your native routines and hierarchical data to the web without a separate Node.js or Python application runtime.</p><div class="actions"><a class="primary" href="/start">Get started with MIOWS &#8594;</a><a class="secondary" href="https://github.com/aa-87/MIOWS">View source on GitHub &#8599;</a></div><p class="note">New to the language? <a href="/learn">Learn MUMPS independently</a>.</p></div>
+<div class="terminal"><div class="terminalbar"><span>MIOWS / native routing</span><span>YottaDB</span></div><pre><code><span class="muted">; Start the server</span>
+YDB&gt; D ^MIO
+
+<span class="muted">; Register a route in the registration hook</span>
+D GET^MIO("/hello","HELLO^MYAPP")
+
+<span class="muted">; Handler in MYAPP</span>
+HELLO(DEV,CONF,REQ,CTX)
+ D TEXT^MIO(.DEV,.CONF,.CTX,"Hello")
+ Q
+
+<span class="muted">; GET /hello</span>
+Hello</code></pre><div class="terminalbar">Illustrative route and response</div></div></section>
+<section class="section" aria-labelledby="miows-capabilities"><h2 id="miows-capabilities">What you can build with MIOWS.</h2><div class="cards">
+<article><h3>HTTP applications and APIs</h3><p>Connect M routine handlers to routes, inspect requests, return JSON and apply middleware.</p><a href="/docs/routing">Routing guide &#8594;</a></article>
+<article><h3>Server-rendered websites</h3><p>Render HTML with MIOTPL, the native Mustache template engine, including reusable partials and template inheritance. MUMPS.IO itself uses this approach.</p><a href="/docs/miotpl">MIOTPL guide &#8594;</a></article>
+<article><h3>Real-time applications</h3><p>Use WebSocket connections for interactive applications, notifications and persistent communication.</p><a href="/examples">See application examples &#8594;</a></article>
+<article><h3>Native data-driven services</h3><p>Work with your M routines and YottaDB globals in the same application stack. Use standalone templates, JSON and digest helpers where needed.</p><a href="/utilities">Explore native utilities &#8594;</a></article>
+</div></section>
+<section class="reference-feature engineering-feature" aria-labelledby="miows-evidence"><div class="reference-intro"><p class="eyebrow">ENGINEERING</p><h2 id="miows-evidence">Open source. Inspectable evidence.</h2><p class="lead">Review the server's regression suites, Mustache compatibility, architecture and deployment guidance before adopting it.</p><div class="eng-facts" aria-label="Recorded upstream evidence"><div><strong>7 / 7</strong><span>CI jobs passed</span></div><div><strong>29</strong><span>Aggregate native suites</span></div><div><strong>184</strong><span>Mustache fixtures</span></div></div><p class="note">Recorded upstream CI snapshot: <time datetime="2026-11-29T18:14:00Z">November 29, 2026</time> &#183; <code>89eddb3</code> &#183; <a href="https://github.com/aa-87/MIOWS/actions/runs/46293890534">View evidence &#8599;</a>. Not a live deployment check or independent security certification.</p><div class="actions"><a class="primary" href="/engineering">Engineering Center &#8594;</a></div></div><div class="engineering-lookup"><h3>Explore the implementation</h3><ul class="reference-quick"><li><a href="/engineering/architecture">Architecture &#8594;</a></li><li><a href="/engineering/security">Security and trust boundaries &#8594;</a></li><li><a href="/engineering/compatibility">Compatibility &#8594;</a></li><li><a href="/engineering/readiness">Deployment readiness &#8594;</a></li></ul></div></section>
+<section class="section" aria-labelledby="miows-resources"><h2 id="miows-resources">Build your first MIOWS application.</h2><div class="developer-grid">
+<a class="developer-destination" href="/academy"><h3>MIOWS Developer Academy <span aria-hidden="true">&#8594;</span></h3><p>50 lessons for M programmers, from server startup to deployment.</p></a>
+<a class="developer-destination" href="/guide"><h3>Developer guide <span aria-hidden="true">&#8594;</span></h3><p>Technical guides for HTTP, templates, testing and deployment.</p></a>
+<a class="developer-destination" href="/reference"><h3>API reference <span aria-hidden="true">&#8594;</span></h3><p>35 documented entry points, signatures and shared contracts.</p></a>
+<a class="developer-destination" href="/lab"><h3>Interactive laboratory <span aria-hidden="true">&#8594;</span></h3><p>Explore fixed, bounded native demonstrations.</p></a>
+<a class="developer-destination" href="/examples"><h3>Application showcase <span aria-hidden="true">&#8594;</span></h3><p>Explore sample applications, live demonstrations and the SSR starter.</p></a>
+<a class="developer-destination" href="/start"><h3>Installation <span aria-hidden="true">&#8594;</span></h3><p>Install on YottaDB and run the server in a dedicated development environment.</p></a>
+</div></section>
+{{> foot}}

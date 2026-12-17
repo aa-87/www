@@ -41,6 +41,15 @@ try:
             page.wait_for_function("document.getElementById('main').getAttribute('aria-busy') === 'false'")
             assert page.evaluate("window.shellMarker===123 && document.querySelector('.mast')===window.headerNode")
             expect(page.locator('link[rel=canonical]')).to_have_attribute('href',ORIGIN+path)
+        expect(page.locator('#learn-mumps a.primary')).to_have_attribute('href','/learn')
+        expect(page.locator('#miows-web-server a.primary')).to_have_attribute('href','/miows')
+        page.locator('.hero a[href="/miows"]').click();assert_shell('/miows')
+        expect(page.locator('main h1')).to_have_text('MIOWS: the native M web server.')
+        expect(page.locator('main h1')).to_be_in_viewport()
+        expect(page.locator('.nav-developers')).to_have_attribute('aria-current','location')
+        page.locator('.hero a[href="/start"]').click();assert_shell('/start')
+        page.go_back();assert_shell('/miows')
+        page.go_back();assert_shell('/')
         page.locator('.nav-learn').click();assert_shell('/learn')
         expect(page.locator('[data-learn-count]')).to_have_text('0 of 50 lessons completed')
         expect(page.locator('[data-learn-link]')).to_have_count(50)
@@ -91,7 +100,15 @@ try:
                 assert all(b['x']>=0 and b['x']+b['width']<=width+1 for b in bounds),(width,bounds)
             else:
                 assert nav.evaluate("el => getComputedStyle(el).overflowX === 'auto'")
-            assert page.locator('.mast').bounding_box()['height'] < 130
+            mast_height=page.locator('.mast').bounding_box()['height']
+            assert mast_height < 130
+            if width>=1024:
+                assert mast_height < 75,(width,mast_height)
+                for selector in ('.brand','#theme'):
+                    item=page.locator(selector).bounding_box()
+                    assert abs(item['y']+item['height']/2-(bounds[0]['y']+bounds[0]['height']/2))<=3,(width,selector,item,bounds)
+                assert page.locator('.brand').bounding_box()['x']+page.locator('.brand').bounding_box()['width']<=bounds[0]['x']
+                assert bounds[-1]['x']+bounds[-1]['width']<=page.locator('#theme').bounding_box()['x']
             for link in links.all():
                 link.scroll_into_view_if_needed()
                 expect(link).to_be_in_viewport()
@@ -153,6 +170,8 @@ try:
 
         plain=browser.new_page(java_script_enabled=False,viewport={'width':390,'height':850})
         plain.goto(base+'/')
+        plain.locator('.hero a[href="/miows"]').click()
+        expect(plain.locator('main h1')).to_have_text('MIOWS: the native M web server.')
         plain.locator('.nav-developers').click()
         expect(plain.locator('#intermediate-title')).to_be_visible()
         expect(plain.locator('#advanced-title')).to_be_visible()

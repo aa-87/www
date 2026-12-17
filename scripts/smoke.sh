@@ -6,7 +6,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 # Pace sequential integration checks under the default listener rate limit.
 curl() { sleep 0.08; printf 'Checking %s\n' "${@: -1}" >&2; command curl "$@"; }
-for route in / /developers /learn /start /guide /examples /about /docs/getting-started /docs/api /docs/routing /docs/request /docs/response /docs/miotpl /docs/template-context /docs/architecture /docs/compatibility /docs/testing /docs/deployment /docs/api-stability /docs/recipes /docs/llm-guide /docs/prompts /docs/mioauth-key-model; do
+for route in / /developers /learn /miows /start /guide /examples /about /docs/getting-started /docs/api /docs/routing /docs/request /docs/response /docs/miotpl /docs/template-context /docs/architecture /docs/compatibility /docs/testing /docs/deployment /docs/api-stability /docs/recipes /docs/llm-guide /docs/prompts /docs/mioauth-key-model; do
   curl --fail --silent --show-error --max-time 10 "$base$route" > "$tmp/page"
   grep -Fq 'MUMPS.IO' "$tmp/page"
   grep -Fq 'id="main"' "$tmp/page"
@@ -17,11 +17,17 @@ curl -fsS --max-time 10 "$base/" > "$tmp/home"
 grep -Fq 'class="nav-learn" href="/learn">Learn MUMPS' "$tmp/home"
 grep -Fq 'class="nav-developers" href="/developers">For Developers' "$tmp/home"
 grep -Fq 'id="mumps-developers"' "$tmp/home"
+grep -Fq 'id="miows-web-server"' "$tmp/home"
+grep -Fq 'href="/miows">Explore MIOWS' "$tmp/home"
+curl -fsS --max-time 10 "$base/miows" > "$tmp/miows"
+grep -Fq '<h1>MIOWS: the native M web server.</h1>' "$tmp/miows"
+grep -Fq 'href="https://mumps.io/miows"' "$tmp/miows"
+grep -Fq 'href="https://github.com/aa-87/MIOWS"' "$tmp/miows"
 if grep -Fq 'class="nav-build"' "$tmp/home"; then exit 1; fi
 curl -fsS --max-time 10 "$base/developers" > "$tmp/developers"
 grep -Fq 'id="intermediate-title"' "$tmp/developers"
 grep -Fq 'id="advanced-title"' "$tmp/developers"
-for slug in start guide academy lab examples reference; do
+for slug in miows start guide academy lab examples reference; do
   grep -Fq "href=\"/$slug\"" "$tmp/developers"
 done
 for asset in site.css theme.js docs.js shell.js mark.svg architecture.svg; do
@@ -29,10 +35,9 @@ for asset in site.css theme.js docs.js shell.js mark.svg architecture.svg; do
   test -s "$tmp/asset"
 done
 # The header revision must be served through both cached and fresh asset URLs.
-for asset in site.css shell.js; do
+for asset in site.css shell.js docs.js; do
   curl -fsS --max-time 10 "$base/public/$asset" > "$tmp/asset-original"
-  revision=nav-3
-  if [[ "$asset" == "site.css" ]]; then revision=nav-4; fi
+  revision=miows-1
   curl -fsS --max-time 10 "$base/public/$asset?v=$revision" > "$tmp/asset-versioned"
   cmp "$tmp/asset-original" "$tmp/asset-versioned"
 done
@@ -178,7 +183,7 @@ grep -Fq 'rel="canonical" href="https://mumps.io/"' "$tmp/home"
 grep -Fq 'property="og:title"' "$tmp/home"
 grep -Fq 'Developer portal / 1.0' "$tmp/home"
 curl -fsS --max-time 10 "$base/sitemap.xml" > "$tmp/sitemap"
-test "$(grep -o '<loc>' "$tmp/sitemap" | wc -l)" -eq 190
+test "$(grep -o '<loc>' "$tmp/sitemap" | wc -l)" -eq 191
 curl -fsS --max-time 10 "$base/robots.txt" | grep -F 'Sitemap: https://mumps.io/sitemap.xml' >/dev/null
 curl -fsS --max-time 10 "$base/llms.txt" | grep -F 'Website version: 1.0' >/dev/null
 curl -fsS --max-time 10 "$base/llms-full.txt" | grep -F '/academy/capstone' >/dev/null

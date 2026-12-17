@@ -761,6 +761,10 @@
     {
       "template": "developers",
       "path": "/developers"
+    },
+    {
+      "template": "miows",
+      "path": "/miows"
     }
   ]
 }

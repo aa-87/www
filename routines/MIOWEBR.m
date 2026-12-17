@@ -199,6 +199,7 @@ CAT(A)
  SET A(188,"template")="learn-49",A(188,"path")="/learn/lesson/49"
  SET A(189,"template")="learn-50",A(189,"path")="/learn/lesson/50"
  SET A(190,"template")="developers",A(190,"path")="/developers"
+ SET A(191,"template")="miows",A(191,"path")="/miows"
  QUIT
 META(NAME,DATA)
  NEW A,I,P
@@ -256,12 +257,13 @@ CONTEXT(OUT,FULL)
  SET OUT=""
  SET OUT=OUT_"# MUMPS.IO"_$CHAR(10)
  SET OUT=OUT_""_$CHAR(10)
- SET OUT=OUT_"> Learn the M language and explore intermediate and advanced native M development, including MIOWS for HTTP/1.1 and WebSocket applications."_$CHAR(10)
+ SET OUT=OUT_"> Learn MUMPS (M) independently and discover MIOWS, the open-source native M HTTP/1.1 and WebSocket server for YottaDB."_$CHAR(10)
  SET OUT=OUT_""_$CHAR(10)
  SET OUT=OUT_"Website version: 1.0. Upstream source pin: 89eddb3a664b3e3e8f6f957beb4a71d4b0511555."_$CHAR(10)
  SET OUT=OUT_"Audience: first-time programmers and experienced M developers."_$CHAR(10)
  SET OUT=OUT_""_$CHAR(10)
  SET OUT=OUT_"## Core resources"_$CHAR(10)
+ SET OUT=OUT_"- [MIOWS web server](https://mumps.io/miows): product overview, capabilities, source code and installation."_$CHAR(10)
  SET OUT=OUT_"- [Getting started](https://mumps.io/start): installation and first application."_$CHAR(10)
  SET OUT=OUT_"- [Documentation](https://mumps.io/guide): 16 pinned technical guides."_$CHAR(10)
  SET OUT=OUT_"- [API reference](https://mumps.io/reference): 35 entries and shared array contracts."_$CHAR(10)

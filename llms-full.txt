@@ -1,11 +1,12 @@
 # MUMPS.IO
 
-> Learn the M language and explore intermediate and advanced native M development, including MIOWS for HTTP/1.1 and WebSocket applications.
+> Learn MUMPS (M) independently and discover MIOWS, the open-source native M HTTP/1.1 and WebSocket server for YottaDB.
 
 Website version: 1.0. Upstream source pin: 89eddb3a664b3e3e8f6f957beb4a71d4b0511555.
 Audience: first-time programmers and experienced M developers.
 
 ## Core resources
+- [MIOWS web server](https://mumps.io/miows): product overview, capabilities, source code and installation.
 - [Getting started](https://mumps.io/start): installation and first application.
 - [Documentation](https://mumps.io/guide): 16 pinned technical guides.
 - [API reference](https://mumps.io/reference): 35 entries and shared array contracts.
