@@ -1,0 +1,2976 @@
+{
+  "source": "https://github.com/aa-87/efuhair.com/tree/67bec502b1a5bfb9d578601f555ad209388f1dbf/public/space-security/academy",
+  "modules": [
+    "Programming fundamentals",
+    "Hierarchical information",
+    "Program construction",
+    "Strings and data manipulation",
+    "Complete application development"
+  ],
+  "lessons": [
+    {
+      "title": "Your first instruction",
+      "topic": "WRITE",
+      "minutes": 5,
+      "goal": "Display a message and start a new line.",
+      "intro": "A program is a set of instructions. Start with one instruction: WRITE tells the computer to display something. Text inside quotation marks is a literal value. The exclamation mark in a WRITE argument list starts a new line.",
+      "code": [
+        "WRITE \"Hello, world!\",!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "output": "Hello, world!\n",
+          "memory": {},
+          "explain": "The message is displayed, followed by a newline."
+        }
+      ],
+      "question": "What does ! do in this WRITE instruction?",
+      "choices": [
+        "Ends the program",
+        "Starts a new line",
+        "Adds an exclamation mark to the message"
+      ],
+      "answer": 1,
+      "why": "Outside the quoted text, ! is a WRITE formatting control. Inside quotes it is ordinary text.",
+      "practice": "Change the message using the guided message builder.",
+      "task": "Display a greeting of your choice.",
+      "reference": "commands.html#write",
+      "id": "01"
+    },
+    {
+      "title": "Values and quotation marks",
+      "topic": "Values",
+      "minutes": 7,
+      "goal": "Distinguish literal text and numeric expressions.",
+      "intro": "Information may be a number or a sequence of characters called a string. Quotation marks enclose literal text. MUMPS values are not permanently declared as numeric or string types; how a value is used matters. In WRITE, commas separate items.",
+      "code": [
+        "WRITE \"Number: \",7,!",
+        "WRITE \"2+3\",!",
+        "WRITE 2+3,!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "output": "Number: 7\n",
+          "memory": {},
+          "explain": "Two items are written next to each other."
+        },
+        {
+          "line": 1,
+          "output": "Number: 7\n2+3\n",
+          "memory": {},
+          "explain": "Quoted characters are displayed literally."
+        },
+        {
+          "line": 2,
+          "output": "Number: 7\n2+3\n5\n",
+          "memory": {},
+          "explain": "Without quotes, this arithmetic expression is evaluated."
+        }
+      ],
+      "question": "What does WRITE \"2+3\",! display?",
+      "choices": [
+        "5",
+        "2+3",
+        "23"
+      ],
+      "answer": 1,
+      "why": "Quotation marks make the expression literal text.",
+      "practice": "Predict each line of output before stepping.",
+      "task": "Write a number and a short label on the same line.",
+      "reference": "langfeat.html",
+      "id": "02"
+    },
+    {
+      "title": "Remember a value",
+      "topic": "SET",
+      "minutes": 8,
+      "goal": "Store and retrieve a value using a variable.",
+      "intro": "A variable is a named place for a value. SET assigns a value to a variable. WRITE can retrieve it. Names are case-sensitive: name and Name are different. Define a variable before trying to retrieve its value.",
+      "code": [
+        "SET name=\"Alex\"",
+        "SET age=21",
+        "WRITE name,!,age,!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "output": "",
+          "memory": {
+            "name": "Alex"
+          },
+          "explain": "SET creates name with the value Alex."
+        },
+        {
+          "line": 1,
+          "output": "",
+          "memory": {
+            "name": "Alex",
+            "age": 21
+          },
+          "explain": "A second variable stores 21."
+        },
+        {
+          "line": 2,
+          "output": "Alex\n21\n",
+          "memory": {
+            "name": "Alex",
+            "age": 21
+          },
+          "explain": "WRITE retrieves the two stored values."
+        }
+      ],
+      "question": "Which instruction stores the number 8 in count?",
+      "choices": [
+        "WRITE count=8",
+        "SET count=8",
+        "SET 8=count"
+      ],
+      "answer": 1,
+      "why": "The variable belongs on the left of the assignment.",
+      "practice": "Step through the example and watch the memory diagram.",
+      "task": "Store your favorite number in a variable and display it.",
+      "reference": "commands.html#set",
+      "id": "03"
+    },
+    {
+      "title": "Change information",
+      "topic": "Assignment",
+      "minutes": 8,
+      "goal": "Update a variable using its previous value.",
+      "intro": "SET can replace a variable's value. When the right side refers to the same variable, the expression is evaluated before assignment. The underscore operator joins text values without inserting spaces automatically.",
+      "code": [
+        "SET count=4",
+        "SET count=count+1",
+        "SET message=\"Total: \"_count",
+        "WRITE message,!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "output": "",
+          "memory": {
+            "count": 4
+          },
+          "explain": "Initialize the counter."
+        },
+        {
+          "line": 1,
+          "output": "",
+          "memory": {
+            "count": 5
+          },
+          "explain": "Read the old value, add one, then store the result."
+        },
+        {
+          "line": 2,
+          "output": "",
+          "memory": {
+            "count": 5,
+            "message": "Total: 5"
+          },
+          "explain": "The underscore joins the label and the value."
+        },
+        {
+          "line": 3,
+          "output": "Total: 5\n",
+          "memory": {
+            "count": 5,
+            "message": "Total: 5"
+          },
+          "explain": "Display the combined message."
+        }
+      ],
+      "question": "If count is 4, what is count after SET count=count+1?",
+      "choices": [
+        "4",
+        "41",
+        "5"
+      ],
+      "answer": 2,
+      "why": "The expression on the right is evaluated first.",
+      "practice": "Watch which variable changes at each step.",
+      "task": "Start a counter at 10 and add 2.",
+      "reference": "langfeat.html",
+      "id": "04"
+    },
+    {
+      "title": "Calculate with expressions",
+      "topic": "Arithmetic",
+      "minutes": 10,
+      "goal": "Understand left-to-right evaluation and parentheses.",
+      "intro": "An expression produces a value. In MUMPS, binary operators are evaluated left to right unless parentheses group part of the expression. Use parentheses to make the intended order explicit. Spaces are meaningful command delimiters, so do not insert spaces between these expression tokens.",
+      "code": [
+        "WRITE 2+3*4,!",
+        "WRITE 2+(3*4),!",
+        "WRITE (10-2)/4,!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "output": "20\n",
+          "memory": {},
+          "explain": "2+3 becomes 5, then 5*4 becomes 20."
+        },
+        {
+          "line": 1,
+          "output": "20\n14\n",
+          "memory": {},
+          "explain": "The parenthesized multiplication produces 12 first."
+        },
+        {
+          "line": 2,
+          "output": "20\n14\n2\n",
+          "memory": {},
+          "explain": "The grouped subtraction produces 8, then division produces 2."
+        }
+      ],
+      "question": "What does WRITE 2+3*4,! display?",
+      "choices": [
+        "14",
+        "20",
+        "24"
+      ],
+      "answer": 1,
+      "why": "The ungrouped expression is evaluated left to right.",
+      "practice": "Compare the first two lines before running the guided trace.",
+      "task": "Use parentheses to make 2+3*4 evaluate to 14.",
+      "reference": "langfeat.html",
+      "id": "05",
+      "lab": "expressions"
+    },
+    {
+      "title": "Receive information",
+      "topic": "READ",
+      "minutes": 10,
+      "goal": "Accept a message from the person using the program.",
+      "intro": "READ retrieves input from the current device. On a terminal, it can wait for a line typed by a person. A quoted READ argument can display a prompt. This guided example uses a supplied input value rather than accessing a real terminal.",
+      "code": [
+        "READ \"Your name: \",name",
+        "WRITE !,\"Hello, \",name,!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "output": "Your name: ",
+          "memory": {
+            "name": "Alex"
+          },
+          "explain": "The prompt is displayed and the example input Alex is stored."
+        },
+        {
+          "line": 1,
+          "output": "Your name: \nHello, Alex\n",
+          "memory": {
+            "name": "Alex"
+          },
+          "explain": "The program writes a greeting using the stored input."
+        }
+      ],
+      "question": "Which command waits for a value to be entered?",
+      "choices": [
+        "READ",
+        "WRITE",
+        "SET"
+      ],
+      "answer": 0,
+      "why": "READ accepts input from the current device.",
+      "practice": "The simulated input is Alex; on a real terminal you type a name.",
+      "task": "Ask for a word, then display it.",
+      "reference": "commands.html#read",
+      "id": "06"
+    },
+    {
+      "title": "Ask a question",
+      "topic": "Comparisons",
+      "minutes": 9,
+      "goal": "Evaluate comparisons that produce true or false.",
+      "intro": "A comparison produces 1 for true or 0 for false. The equals sign compares values when used inside an expression. Greater-than and less-than compare numeric values. Parentheses make compound expressions clear.",
+      "code": [
+        "SET score=7",
+        "WRITE score=7,!",
+        "WRITE score>10,!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "output": "",
+          "memory": {
+            "score": 7
+          },
+          "explain": "Store the score."
+        },
+        {
+          "line": 1,
+          "output": "1\n",
+          "memory": {
+            "score": 7
+          },
+          "explain": "The comparison is true."
+        },
+        {
+          "line": 2,
+          "output": "1\n0\n",
+          "memory": {
+            "score": 7
+          },
+          "explain": "7 is not greater than 10."
+        }
+      ],
+      "question": "What does WRITE 7>10,! display?",
+      "choices": [
+        "1",
+        "7",
+        "0"
+      ],
+      "answer": 2,
+      "why": "The comparison is false, so its value is zero.",
+      "practice": "Predict each comparison before advancing.",
+      "task": "Compare two numbers and display the result.",
+      "reference": "langfeat.html",
+      "id": "07",
+      "lab": "flow"
+    },
+    {
+      "title": "Make a decision",
+      "topic": "IF / ELSE",
+      "minutes": 12,
+      "goal": "Choose instructions based on a condition.",
+      "intro": "IF tests a condition. When false, it skips the remainder of that physical line. ELSE uses the current $TEST value and can select the alternative on the next line. Notice the two spaces after argumentless ELSE before WRITE. Keep these lines together when practicing.",
+      "code": [
+        "SET score=7",
+        "IF score>10 WRITE \"Above ten\",!",
+        "ELSE  WRITE \"Ten or below\",!",
+        "WRITE \"Done\",!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "output": "",
+          "memory": {
+            "score": 7
+          },
+          "explain": "Set the example score."
+        },
+        {
+          "line": 1,
+          "output": "",
+          "memory": {
+            "score": 7,
+            "$TEST": 0
+          },
+          "explain": "The IF test is false, so WRITE on this line is skipped."
+        },
+        {
+          "line": 2,
+          "output": "Ten or below\n",
+          "memory": {
+            "score": 7,
+            "$TEST": 0
+          },
+          "explain": "ELSE sees the false test and executes its WRITE."
+        },
+        {
+          "line": 3,
+          "output": "Ten or below\nDone\n",
+          "memory": {
+            "score": 7,
+            "$TEST": 0
+          },
+          "explain": "Execution continues with the next line."
+        }
+      ],
+      "question": "What happens to WRITE on the same line when IF is false?",
+      "choices": [
+        "It runs twice",
+        "It is skipped",
+        "The whole routine stops"
+      ],
+      "answer": 1,
+      "why": "A false IF skips the rest of its own line, not the entire routine.",
+      "practice": "Step through the false branch and the following line.",
+      "task": "Use IF and ELSE to choose between two messages.",
+      "reference": "commands.html#if",
+      "id": "08",
+      "lab": "flow"
+    },
+    {
+      "title": "Repeat an instruction",
+      "topic": "FOR",
+      "minutes": 10,
+      "goal": "Use a bounded loop and a counter.",
+      "intro": "A loop repeats instructions. FOR i=1:1:3 starts i at 1, increases it by 1 and repeats through 3. The commands after FOR on that line form the loop body. After the loop finishes, execution continues with the next line.",
+      "code": [
+        "FOR i=1:1:3 WRITE i,!",
+        "WRITE \"Finished\",!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "output": "1\n",
+          "memory": {
+            "i": 1
+          },
+          "explain": "First iteration: i is 1."
+        },
+        {
+          "line": 0,
+          "output": "1\n2\n",
+          "memory": {
+            "i": 2
+          },
+          "explain": "Second iteration: i is 2."
+        },
+        {
+          "line": 0,
+          "output": "1\n2\n3\n",
+          "memory": {
+            "i": 3
+          },
+          "explain": "Third iteration: i is 3."
+        },
+        {
+          "line": 1,
+          "output": "1\n2\n3\nFinished\n",
+          "memory": {},
+          "explain": "The loop ends; the next line executes. The counter is omitted from this final diagram."
+        }
+      ],
+      "question": "How many times does FOR i=1:1:3 WRITE i,! write a number?",
+      "choices": [
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "why": "The inclusive range visits 1, 2 and 3.",
+      "practice": "Notice that the same line is highlighted three times.",
+      "task": "Write a bounded loop that displays 1 through 5.",
+      "reference": "commands.html#for",
+      "id": "09",
+      "lab": "flow"
+    },
+    {
+      "title": "Your first saved routine",
+      "topic": "Routine / QUIT",
+      "minutes": 12,
+      "goal": "Save a complete routine and run it with YottaDB.",
+      "intro": "A routine is a named source file containing lines of MUMPS instructions. Save this example as HELLO.m. The label HELLO begins in column one; the command lines begin with a space. QUIT returns from the routine. The browser trace is a demonstration; run the saved routine using a configured YottaDB environment for real execution.",
+      "code": [
+        "HELLO ; My first routine",
+        " SET name=\"Alex\"",
+        " WRITE \"Hello, \",name,!",
+        " QUIT"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "output": "",
+          "memory": {},
+          "explain": "The label names the entry point. The semicolon begins a comment."
+        },
+        {
+          "line": 1,
+          "output": "",
+          "memory": {
+            "name": "Alex"
+          },
+          "explain": "Store the name."
+        },
+        {
+          "line": 2,
+          "output": "Hello, Alex\n",
+          "memory": {
+            "name": "Alex"
+          },
+          "explain": "Write the greeting."
+        },
+        {
+          "line": 3,
+          "output": "Hello, Alex\n",
+          "memory": {
+            "name": "Alex"
+          },
+          "explain": "QUIT returns control to the caller."
+        }
+      ],
+      "question": "Where does the label HELLO begin in the source file?",
+      "choices": [
+        "Column one",
+        "After two spaces",
+        "Inside quotation marks"
+      ],
+      "answer": 0,
+      "why": "Routine labels begin in column one; unlabeled command lines start with whitespace.",
+      "practice": "Save the example as HELLO.m in a configured routine directory. Run yottadb -run ^HELLO from the shell.",
+      "task": "Create a routine that greets you by name.",
+      "reference": "devcycle.html",
+      "id": "10"
+    },
+    {
+      "title": "Give information an address",
+      "topic": "Subscripts",
+      "minutes": 10,
+      "goal": "Store values under named keys.",
+      "intro": "A subscript is a key inside parentheses. Instead of creating a different variable for every person, use one variable with different subscripts. Each address can hold its own value.",
+      "code": [
+        "SET city(\"Alex\")=\"Boston\"",
+        "SET city(\"Sam\")=\"Chicago\"",
+        "WRITE city(\"Sam\"),!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "memory": {
+            "city(\"Alex\")": "Boston"
+          },
+          "output": "",
+          "explain": "Create the Alex node."
+        },
+        {
+          "line": 1,
+          "memory": {
+            "city(\"Alex\")": "Boston",
+            "city(\"Sam\")": "Chicago"
+          },
+          "output": "",
+          "explain": "The second address is independent."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "city(\"Alex\")": "Boston",
+            "city(\"Sam\")": "Chicago"
+          },
+          "output": "Chicago\n",
+          "explain": "Retrieve exactly the address named."
+        }
+      ],
+      "question": "What does city(\"Sam\") retrieve?",
+      "choices": [
+        "Boston",
+        "Chicago",
+        "Both cities"
+      ],
+      "answer": 1,
+      "why": "The subscript selects a specific node.",
+      "practice": "Explore the linked laboratory and predict the result before changing the controls.",
+      "task": "Create two names and their favorite colors.",
+      "lab": "trees",
+      "reference": "langfeat.html",
+      "id": "11"
+    },
+    {
+      "title": "Build a tree of information",
+      "topic": "Multiple subscripts",
+      "minutes": 10,
+      "goal": "Organize related facts in branches.",
+      "intro": "Multiple subscripts describe a path through a tree. A parent node can have descendants without having a value itself; it can also hold a value and descendants at the same time.",
+      "code": [
+        "SET contact(\"Alex\")=\"Friend\"",
+        "SET contact(\"Alex\",\"city\")=\"Boston\"",
+        "WRITE contact(\"Alex\"),!,contact(\"Alex\",\"city\"),!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "memory": {
+            "contact(\"Alex\")": "Friend"
+          },
+          "output": "",
+          "explain": "Store a value at the person node."
+        },
+        {
+          "line": 1,
+          "memory": {
+            "contact(\"Alex\")": "Friend",
+            "contact(\"Alex\",\"city\")": "Boston"
+          },
+          "output": "",
+          "explain": "Add a child without replacing its parent."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "contact(\"Alex\")": "Friend",
+            "contact(\"Alex\",\"city\")": "Boston"
+          },
+          "output": "Friend\nBoston\n",
+          "explain": "Both addresses contain values."
+        }
+      ],
+      "question": "Can a node contain both a value and children?",
+      "choices": [
+        "Yes",
+        "No",
+        "Only in a global"
+      ],
+      "answer": 0,
+      "why": "A value and descendants can coexist.",
+      "practice": "Explore the linked laboratory and predict the result before changing the controls.",
+      "task": "Add a second field under Alex.",
+      "lab": "trees",
+      "reference": "langfeat.html",
+      "id": "12"
+    },
+    {
+      "title": "Leave room for missing information",
+      "topic": "Sparse trees",
+      "minutes": 10,
+      "goal": "Understand that unused addresses need not exist.",
+      "intro": "A sparse tree contains only the information that has been created. Numeric subscripts do not require every intervening number to exist. An undefined node is not automatically zero or an empty string.",
+      "code": [
+        "SET item(1)=\"Book\"",
+        "SET item(100)=\"Pen\"",
+        "WRITE $DATA(item(2)),!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "memory": {
+            "item(1)": "Book"
+          },
+          "output": "",
+          "explain": "Create address 1."
+        },
+        {
+          "line": 1,
+          "memory": {
+            "item(1)": "Book",
+            "item(100)": "Pen"
+          },
+          "output": "",
+          "explain": "Address 100 does not create 2 through 99."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "item(1)": "Book",
+            "item(100)": "Pen"
+          },
+          "output": "0\n",
+          "explain": "The address 2 is undefined."
+        }
+      ],
+      "question": "Does setting item(100) create item(2)?",
+      "choices": [
+        "Yes",
+        "No",
+        "Only when the value is text"
+      ],
+      "answer": 1,
+      "why": "Sparse storage does not fill gaps.",
+      "practice": "Explore the linked laboratory and predict the result before changing the controls.",
+      "task": "Create two distant numeric subscripts.",
+      "lab": "trees",
+      "reference": "functions.html",
+      "id": "13"
+    },
+    {
+      "title": "Remove a branch",
+      "topic": "KILL",
+      "minutes": 10,
+      "goal": "Delete a node and its descendants.",
+      "intro": "KILL removes a named variable or branch, including descendants. Other branches are unaffected. Use explicit local targets while learning; never experiment with deletion in a production database.",
+      "code": [
+        "SET contact(\"Alex\",\"city\")=\"Boston\"",
+        "SET contact(\"Sam\",\"city\")=\"Chicago\"",
+        "KILL contact(\"Alex\")",
+        "WRITE $DATA(contact(\"Alex\")),!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "memory": {
+            "contact(\"Alex\",\"city\")": "Boston"
+          },
+          "output": "",
+          "explain": "Create Alex's city."
+        },
+        {
+          "line": 1,
+          "memory": {
+            "contact(\"Alex\",\"city\")": "Boston",
+            "contact(\"Sam\",\"city\")": "Chicago"
+          },
+          "output": "",
+          "explain": "Create Sam's branch."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "contact(\"Sam\",\"city\")": "Chicago"
+          },
+          "output": "",
+          "explain": "Remove Alex and all descendants."
+        },
+        {
+          "line": 3,
+          "memory": {
+            "contact(\"Sam\",\"city\")": "Chicago"
+          },
+          "output": "0\n",
+          "explain": "Alex no longer exists."
+        }
+      ],
+      "question": "What does KILL contact(\"Alex\") remove?",
+      "choices": [
+        "Only the city value",
+        "Alex and its descendants",
+        "The entire contact tree"
+      ],
+      "answer": 1,
+      "why": "KILL targets the selected subtree.",
+      "practice": "Explore the linked laboratory and predict the result before changing the controls.",
+      "task": "Create two branches, remove one, inspect the other.",
+      "lab": "trees",
+      "reference": "commands.html#kill",
+      "id": "14"
+    },
+    {
+      "title": "Inspect a node",
+      "topic": "$DATA",
+      "minutes": 10,
+      "goal": "Distinguish missing, valued and branching nodes.",
+      "intro": "$DATA reports two facts: whether a node has a value and whether it has descendants. The four results are 0 (neither), 1 (value only), 10 (descendants only), and 11 (both). An empty string is still a defined value.",
+      "code": [
+        "SET contact(\"Alex\",\"city\")=\"Boston\"",
+        "WRITE $DATA(contact(\"Alex\")),!",
+        "SET contact(\"Alex\")=\"\"",
+        "WRITE $DATA(contact(\"Alex\")),!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "memory": {
+            "contact(\"Alex\",\"city\")": "Boston"
+          },
+          "output": "",
+          "explain": "Alex has a child but no value."
+        },
+        {
+          "line": 1,
+          "memory": {
+            "contact(\"Alex\",\"city\")": "Boston"
+          },
+          "output": "10\n",
+          "explain": "Descendants only."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "contact(\"Alex\")": "",
+            "contact(\"Alex\",\"city\")": "Boston"
+          },
+          "output": "10\n",
+          "explain": "Assign an empty string at the parent."
+        },
+        {
+          "line": 3,
+          "memory": {
+            "contact(\"Alex\")": "",
+            "contact(\"Alex\",\"city\")": "Boston"
+          },
+          "output": "10\n11\n",
+          "explain": "The parent now has both value and descendants."
+        }
+      ],
+      "question": "Which result means descendants but no value?",
+      "choices": [
+        "1",
+        "10",
+        "11"
+      ],
+      "answer": 1,
+      "why": "10 marks a branching node without a value.",
+      "practice": "Explore the linked laboratory and predict the result before changing the controls.",
+      "task": "Use the tree inspector to produce all four results.",
+      "lab": "trees",
+      "reference": "functions.html",
+      "id": "15"
+    },
+    {
+      "title": "Read an optional value",
+      "topic": "$GET",
+      "minutes": 10,
+      "goal": "Retrieve a value or an explicit fallback.",
+      "intro": "Reading an undefined variable directly can cause an error. $GET returns its value when defined, otherwise the specified fallback. It does not create the missing node. A defined empty string is returned as-is.",
+      "code": [
+        "SET city(\"Alex\")=\"Boston\"",
+        "WRITE $GET(city(\"Sam\"),\"Unknown\"),!",
+        "WRITE $DATA(city(\"Sam\")),!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "memory": {
+            "city(\"Alex\")": "Boston"
+          },
+          "output": "",
+          "explain": "Only Alex is defined."
+        },
+        {
+          "line": 1,
+          "memory": {
+            "city(\"Alex\")": "Boston"
+          },
+          "output": "Unknown\n",
+          "explain": "Use the fallback for Sam."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "city(\"Alex\")": "Boston"
+          },
+          "output": "Unknown\n0\n",
+          "explain": "Sam remains undefined."
+        }
+      ],
+      "question": "Does $GET create a missing node?",
+      "choices": [
+        "Yes",
+        "No",
+        "Only with a fallback"
+      ],
+      "answer": 1,
+      "why": "It retrieves a value or fallback, not an assignment.",
+      "practice": "Explore the linked laboratory and predict the result before changing the controls.",
+      "task": "Compare a missing value with a defined empty value.",
+      "lab": "trees",
+      "reference": "functions.html",
+      "id": "16"
+    },
+    {
+      "title": "Visit keys in order",
+      "topic": "$ORDER",
+      "minutes": 10,
+      "goal": "Walk through existing subscripts.",
+      "intro": "$ORDER returns the next subscript at the chosen level, not its stored value. Begin with the empty string and stop when the result is empty. This lesson uses nonempty ASCII name keys and ordinary collation.",
+      "code": [
+        "SET city(\"Sam\")=\"Chicago\",city(\"Alex\")=\"Boston\"",
+        "SET name=\"\"",
+        "FOR  SET name=$ORDER(city(name)) QUIT:name=\"\"  WRITE name,\": \",city(name),!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "memory": {
+            "city(\"Alex\")": "Boston",
+            "city(\"Sam\")": "Chicago"
+          },
+          "output": "",
+          "explain": "Create two keys in reverse alphabetical order."
+        },
+        {
+          "line": 1,
+          "memory": {
+            "name": "",
+            "city(\"Alex\")": "Boston",
+            "city(\"Sam\")": "Chicago"
+          },
+          "output": "",
+          "explain": "Initialize the traversal cursor."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "name": "Alex"
+          },
+          "output": "Alex: Boston\n",
+          "explain": "First key; display its value."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "name": "Sam"
+          },
+          "output": "Alex: Boston\nSam: Chicago\n",
+          "explain": "Next key."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "name": ""
+          },
+          "output": "Alex: Boston\nSam: Chicago\n",
+          "explain": "Empty return ends the loop. The diagram omits unchanged city nodes."
+        }
+      ],
+      "question": "What does $ORDER return?",
+      "choices": [
+        "The next key",
+        "The stored value",
+        "The number of children"
+      ],
+      "answer": 0,
+      "why": "Use the returned subscript to retrieve a value.",
+      "practice": "Explore the linked laboratory and predict the result before changing the controls.",
+      "task": "Traverse the name keys in the tree lab.",
+      "lab": "trees",
+      "reference": "functions.html",
+      "id": "17"
+    },
+    {
+      "title": "Two kinds of memory",
+      "topic": "Local and global",
+      "minutes": 10,
+      "goal": "Distinguish process-local and database-backed variables.",
+      "intro": "Local variables belong to the current M process. A global name begins with ^ and refers to database-backed information in a configured environment. Global data may be shared across processes; it is not automatically private. Use a dedicated learning database.",
+      "code": [
+        "SET message=\"Local\"",
+        "SET ^SSTLearn(\"message\")=\"Saved\"",
+        "WRITE message,!,^SSTLearn(\"message\"),!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "memory": {
+            "message": "Local"
+          },
+          "output": "",
+          "explain": "Store a process-local value."
+        },
+        {
+          "line": 1,
+          "memory": {
+            "message": "Local",
+            "^SSTLearn(\"message\")": "Saved"
+          },
+          "output": "",
+          "explain": "Store a database-backed value."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "message": "Local",
+            "^SSTLearn(\"message\")": "Saved"
+          },
+          "output": "Local\nSaved\n",
+          "explain": "Read both. This is a simulation."
+        }
+      ],
+      "question": "Which name denotes a global?",
+      "choices": [
+        "message",
+        "^SSTLearn",
+        "$GET"
+      ],
+      "answer": 1,
+      "why": "The caret identifies a global reference.",
+      "practice": "Explore the linked laboratory and predict the result before changing the controls.",
+      "task": "Try a simulated process restart in the memory lab.",
+      "lab": "memory",
+      "reference": "langfeat.html",
+      "id": "18"
+    },
+    {
+      "title": "Remember between processes",
+      "topic": "Persistence",
+      "minutes": 10,
+      "goal": "See how global data can outlive a process.",
+      "intro": "In a dedicated YottaDB learning database, a value written by one process can be read by another using the same global directory. Local variables do not survive process termination. The example reads a global written earlier by you; it does not assume a production database.",
+      "code": [
+        "WRITE $GET(message,\"Missing local\"),!",
+        "WRITE $GET(^SSTLearn(\"message\"),\"Missing global\"),!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "memory": {
+            "^SSTLearn(\"message\")": "Saved"
+          },
+          "output": "Missing local\n",
+          "explain": "A new process has no earlier local message."
+        },
+        {
+          "line": 1,
+          "memory": {
+            "^SSTLearn(\"message\")": "Saved"
+          },
+          "output": "Missing local\nSaved\n",
+          "explain": "The global was saved by the previous process using the same database."
+        }
+      ],
+      "question": "What must two processes share to retrieve the same saved global?",
+      "choices": [
+        "A variable named message",
+        "The same mapped database for that global",
+        "The same terminal window"
+      ],
+      "answer": 1,
+      "why": "The global mapping determines where data is stored.",
+      "practice": "Explore the linked laboratory and predict the result before changing the controls.",
+      "task": "Simulate two processes. For real practice first execute lesson 18 in an isolated database.",
+      "lab": "memory",
+      "reference": "langfeat.html",
+      "id": "19"
+    },
+    {
+      "title": "Build a contact directory",
+      "topic": "Project",
+      "minutes": 10,
+      "goal": "Save and list a small set of contacts.",
+      "intro": "Combine global nodes, $ORDER and $GET in a saved routine. This example writes two fictional contacts and lists them. Run it only in a dedicated learning database; it updates two specific keys and leaves other data alone. Use a fresh database for the shown output.",
+      "code": [
+        "SSTCONTACT ; Learning project",
+        " NEW name",
+        " SET ^SSTLearn(\"contact\",\"Alex\",\"city\")=\"Boston\"",
+        " SET ^SSTLearn(\"contact\",\"Sam\",\"city\")=\"Chicago\"",
+        " SET name=\"\"",
+        " FOR  SET name=$ORDER(^SSTLearn(\"contact\",name)) QUIT:name=\"\"  WRITE name,\": \",$GET(^SSTLearn(\"contact\",name,\"city\"),\"Unknown\"),!",
+        " QUIT"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "memory": {},
+          "output": "",
+          "explain": "Entry point and comment."
+        },
+        {
+          "line": 1,
+          "memory": {},
+          "output": "",
+          "explain": "NEW protects the caller's local name variable."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "^SSTLearn(\"contact\",\"Alex\",\"city\")": "Boston"
+          },
+          "output": "",
+          "explain": "Save the first contact."
+        },
+        {
+          "line": 3,
+          "memory": {
+            "^SSTLearn(\"contact\",\"Alex\",\"city\")": "Boston",
+            "^SSTLearn(\"contact\",\"Sam\",\"city\")": "Chicago"
+          },
+          "output": "",
+          "explain": "Save the second."
+        },
+        {
+          "line": 4,
+          "memory": {
+            "name": ""
+          },
+          "output": "",
+          "explain": "Start the traversal cursor."
+        },
+        {
+          "line": 5,
+          "memory": {
+            "name": "Alex"
+          },
+          "output": "Alex: Boston\n",
+          "explain": "Visit Alex."
+        },
+        {
+          "line": 5,
+          "memory": {
+            "name": "Sam"
+          },
+          "output": "Alex: Boston\nSam: Chicago\n",
+          "explain": "Visit Sam."
+        },
+        {
+          "line": 5,
+          "memory": {
+            "name": ""
+          },
+          "output": "Alex: Boston\nSam: Chicago\n",
+          "explain": "No more keys."
+        },
+        {
+          "line": 6,
+          "memory": {},
+          "output": "Alex: Boston\nSam: Chicago\n",
+          "explain": "Return to the caller; the global data remains."
+        }
+      ],
+      "question": "Why use $GET for the city field?",
+      "choices": [
+        "To delete the field",
+        "To provide a fallback when no value exists",
+        "To sort the contacts"
+      ],
+      "answer": 1,
+      "why": "Missing fields can be displayed safely with a fallback.",
+      "practice": "Explore the linked laboratory and predict the result before changing the controls.",
+      "task": "Save as SSTCONTACT.m and run yottadb -run ^SSTCONTACT in your isolated learning environment. Add a fictional third contact and predict its place in the listing.",
+      "lab": "trees",
+      "reference": "langfeat.html",
+      "id": "20"
+    },
+    {
+      "title": "Call a named block",
+      "topic": "DO / QUIT",
+      "goal": "Follow a subroutine call and return.",
+      "intro": "A label names an entry point in a routine. DO transfers control to that entry point and remembers where to return. QUIT without an argument returns from the call. Save this as SSTCALL.m. The first QUIT prevents execution from falling through into the next label.",
+      "code": [
+        "SSTCALL",
+        " WRITE \"Start\",!",
+        " DO greet",
+        " WRITE \"End\",!",
+        " QUIT",
+        "greet",
+        " WRITE \"Hello\",!",
+        " QUIT"
+      ],
+      "frames": [
+        {
+          "line": 1,
+          "memory": {},
+          "output": "Start\n",
+          "explain": "Begin at the main entry."
+        },
+        {
+          "line": 2,
+          "memory": {},
+          "output": "Start\n",
+          "explain": "DO remembers the next instruction."
+        },
+        {
+          "line": 6,
+          "memory": {},
+          "output": "Start\nHello\n",
+          "explain": "Execute greet."
+        },
+        {
+          "line": 7,
+          "memory": {},
+          "output": "Start\nHello\n",
+          "explain": "Return to the caller."
+        },
+        {
+          "line": 3,
+          "memory": {},
+          "output": "Start\nHello\nEnd\n",
+          "explain": "Resume after DO."
+        },
+        {
+          "line": 4,
+          "memory": {},
+          "output": "Start\nHello\nEnd\n",
+          "explain": "Return from the main routine."
+        }
+      ],
+      "question": "Where does execution resume after greet returns?",
+      "choices": [
+        "At the first line",
+        "After DO greet",
+        "At greet again"
+      ],
+      "answer": 1,
+      "why": "DO preserves a return point.",
+      "task": "Add a second greeting call.",
+      "lab": "routines",
+      "minutes": 10,
+      "practice": "Predict the output, step through the trace, then try the linked laboratory.",
+      "reference": "langfeat.html",
+      "id": "21"
+    },
+    {
+      "title": "See the call stack",
+      "topic": "Nested DO",
+      "goal": "Understand nested return points.",
+      "intro": "A call stack records active invocations. Each DO adds a level; QUIT removes that level and returns to its caller. Save as SSTNEST.m. This trace shows the conceptual stack, not an implementation-specific stack inspection command.",
+      "code": [
+        "SSTNEST",
+        " DO outer",
+        " WRITE \"Done\",!",
+        " QUIT",
+        "outer",
+        " WRITE \"Outer\",!",
+        " DO inner",
+        " QUIT",
+        "inner",
+        " WRITE \"Inner\",!",
+        " QUIT"
+      ],
+      "frames": [
+        {
+          "line": 1,
+          "memory": {},
+          "output": "",
+          "explain": "Enter outer."
+        },
+        {
+          "line": 5,
+          "memory": {},
+          "output": "Outer\n",
+          "explain": "Outer writes its message."
+        },
+        {
+          "line": 6,
+          "memory": {},
+          "output": "Outer\n",
+          "explain": "Outer calls inner."
+        },
+        {
+          "line": 9,
+          "memory": {},
+          "output": "Outer\nInner\n",
+          "explain": "Inner writes its message."
+        },
+        {
+          "line": 10,
+          "memory": {},
+          "output": "Outer\nInner\n",
+          "explain": "Return to outer."
+        },
+        {
+          "line": 7,
+          "memory": {},
+          "output": "Outer\nInner\n",
+          "explain": "Return to main."
+        },
+        {
+          "line": 2,
+          "memory": {},
+          "output": "Outer\nInner\nDone\n",
+          "explain": "Main resumes."
+        }
+      ],
+      "question": "Which call returns first?",
+      "choices": [
+        "outer",
+        "inner",
+        "main"
+      ],
+      "answer": 1,
+      "why": "The most recent active call returns first.",
+      "task": "Draw the call stack at each step.",
+      "lab": "routines",
+      "minutes": 10,
+      "practice": "Predict the output, step through the trace, then try the linked laboratory.",
+      "reference": "langfeat.html",
+      "id": "22"
+    },
+    {
+      "title": "Share a local variable",
+      "topic": "Dynamic visibility",
+      "goal": "Recognize that a DO call does not automatically isolate locals.",
+      "intro": "Local variables are visible in the current process unless protected by NEW or parameter binding. An ordinary DO can therefore change a caller's variable. Save as SSTSHARE.m.",
+      "code": [
+        "SSTSHARE",
+        " SET count=4",
+        " DO change",
+        " WRITE count,!",
+        " QUIT",
+        "change",
+        " SET count=9",
+        " QUIT"
+      ],
+      "frames": [
+        {
+          "line": 1,
+          "memory": {
+            "count": 4
+          },
+          "output": "",
+          "explain": "Set the caller's count."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "count": 4
+          },
+          "output": "",
+          "explain": "Call change; count is still visible."
+        },
+        {
+          "line": 6,
+          "memory": {
+            "count": 9
+          },
+          "output": "",
+          "explain": "Update the same variable."
+        },
+        {
+          "line": 7,
+          "memory": {
+            "count": 9
+          },
+          "output": "",
+          "explain": "Return without restoring count."
+        },
+        {
+          "line": 3,
+          "memory": {
+            "count": 9
+          },
+          "output": "9\n",
+          "explain": "The caller sees the changed value."
+        }
+      ],
+      "question": "What is printed?",
+      "choices": [
+        "4",
+        "9",
+        "Undefined"
+      ],
+      "answer": 1,
+      "why": "An ordinary DO does not create a separate local namespace.",
+      "task": "Try the protected and unprotected modes.",
+      "lab": "routines",
+      "minutes": 10,
+      "practice": "Predict the output, step through the trace, then try the linked laboratory.",
+      "reference": "langfeat.html",
+      "id": "23"
+    },
+    {
+      "title": "Protect a caller's value",
+      "topic": "NEW",
+      "goal": "See how NEW saves and restores a local name.",
+      "intro": "NEW count hides the previous value and descendants at the current invocation level. The new count starts undefined. On return from the call the old state is restored. Save as SSTSCOPE.m.",
+      "code": [
+        "SSTSCOPE",
+        " SET count=4",
+        " DO change",
+        " WRITE count,!",
+        " QUIT",
+        "change",
+        " NEW count",
+        " SET count=9",
+        " QUIT"
+      ],
+      "frames": [
+        {
+          "line": 1,
+          "memory": {
+            "count": 4
+          },
+          "output": "",
+          "explain": "Set the original value."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "count": 4
+          },
+          "output": "",
+          "explain": "Call change."
+        },
+        {
+          "line": 6,
+          "memory": {},
+          "output": "",
+          "explain": "NEW protects the caller's state; count is now undefined."
+        },
+        {
+          "line": 7,
+          "memory": {
+            "count": 9
+          },
+          "output": "",
+          "explain": "Set the protected local."
+        },
+        {
+          "line": 8,
+          "memory": {
+            "count": 4
+          },
+          "output": "",
+          "explain": "QUIT restores the original value."
+        },
+        {
+          "line": 3,
+          "memory": {
+            "count": 4
+          },
+          "output": "4\n",
+          "explain": "The caller prints its original count."
+        }
+      ],
+      "question": "Does NEW initialize count to zero?",
+      "choices": [
+        "Yes",
+        "No, it becomes undefined",
+        "It deletes the caller's value permanently"
+      ],
+      "answer": 1,
+      "why": "NEW saves the previous state and starts with an undefined name.",
+      "task": "Toggle NEW in the routine laboratory.",
+      "lab": "routines",
+      "minutes": 10,
+      "practice": "Predict the output, step through the trace, then try the linked laboratory.",
+      "reference": "langfeat.html",
+      "id": "24"
+    },
+    {
+      "title": "Give a routine an argument",
+      "topic": "Parameters by value",
+      "goal": "Pass a value to a named formal parameter.",
+      "intro": "The argument in a call supplies a value to the formal parameter named at the label. A value parameter is local to the invocation; changing it does not change the original caller variable. Save as SSTVALUE.m.",
+      "code": [
+        "SSTVALUE",
+        " SET n=4",
+        " DO show(n)",
+        " WRITE n,!",
+        " QUIT",
+        "show(value)",
+        " SET value=value+1",
+        " WRITE value,!",
+        " QUIT"
+      ],
+      "frames": [
+        {
+          "line": 1,
+          "memory": {
+            "n": 4
+          },
+          "output": "",
+          "explain": "Initialize n."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "n": 4,
+            "value": 4
+          },
+          "output": "",
+          "explain": "Bind value to the supplied value."
+        },
+        {
+          "line": 6,
+          "memory": {
+            "n": 4,
+            "value": 5
+          },
+          "output": "",
+          "explain": "Change the formal parameter."
+        },
+        {
+          "line": 7,
+          "memory": {
+            "n": 4,
+            "value": 5
+          },
+          "output": "5\n",
+          "explain": "Display the incremented parameter."
+        },
+        {
+          "line": 8,
+          "memory": {
+            "n": 4
+          },
+          "output": "5\n",
+          "explain": "Return and remove the parameter binding."
+        },
+        {
+          "line": 3,
+          "memory": {
+            "n": 4
+          },
+          "output": "5\n4\n",
+          "explain": "The original n is unchanged."
+        }
+      ],
+      "question": "What is n after the call?",
+      "choices": [
+        "5",
+        "4",
+        "Undefined"
+      ],
+      "answer": 1,
+      "why": "A value argument does not alias the caller's variable.",
+      "task": "Compare passing by value and reference.",
+      "lab": "routines",
+      "minutes": 10,
+      "practice": "Predict the output, step through the trace, then try the linked laboratory.",
+      "reference": "langfeat.html",
+      "id": "25"
+    },
+    {
+      "title": "Let a routine update a variable",
+      "topic": "Parameters by reference",
+      "goal": "Use a leading period to pass an unsubscripted local by reference.",
+      "intro": "DO increment(.n) passes the variable itself by reference. The formal parameter refers to that variable, so assignments through it affect the caller. Save as SSTREF.m. The leading period belongs to the actual argument.",
+      "code": [
+        "SSTREF",
+        " SET n=4",
+        " DO increment(.n)",
+        " WRITE n,!",
+        " QUIT",
+        "increment(value)",
+        " SET value=value+1",
+        " QUIT"
+      ],
+      "frames": [
+        {
+          "line": 1,
+          "memory": {
+            "n": 4
+          },
+          "output": "",
+          "explain": "Initialize n."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "n": 4,
+            "value": 4
+          },
+          "output": "",
+          "explain": "Bind value by reference to n."
+        },
+        {
+          "line": 6,
+          "memory": {
+            "n": 5,
+            "value": 5
+          },
+          "output": "",
+          "explain": "Update the referenced variable."
+        },
+        {
+          "line": 7,
+          "memory": {
+            "n": 5
+          },
+          "output": "",
+          "explain": "Return; the caller retains the update."
+        },
+        {
+          "line": 3,
+          "memory": {
+            "n": 5
+          },
+          "output": "5\n",
+          "explain": "Display the changed n."
+        }
+      ],
+      "question": "What does the period in .n do here?",
+      "choices": [
+        "Passes a reference",
+        "Marks a comment",
+        "Adds a decimal point"
+      ],
+      "answer": 0,
+      "why": "It passes the local variable by reference.",
+      "task": "Use the reference mode in the lab.",
+      "lab": "routines",
+      "minutes": 10,
+      "practice": "Predict the output, step through the trace, then try the linked laboratory.",
+      "reference": "langfeat.html",
+      "id": "26"
+    },
+    {
+      "title": "Return an answer",
+      "topic": "Extrinsic functions",
+      "goal": "Use $$ and QUIT with a value.",
+      "intro": "An extrinsic function is invoked with $$ in an expression. Its QUIT returns a value. Unlike DO, this invocation requires a return value. Save as SSTFUNC.m.",
+      "code": [
+        "SSTFUNC",
+        " SET result=$$double(4)",
+        " WRITE result,!",
+        " QUIT",
+        "double(n)",
+        " QUIT n*2"
+      ],
+      "frames": [
+        {
+          "line": 1,
+          "memory": {
+            "n": 4
+          },
+          "output": "",
+          "explain": "Enter double with argument 4; the assignment is waiting."
+        },
+        {
+          "line": 5,
+          "memory": {
+            "result": 8
+          },
+          "output": "",
+          "explain": "Return 8 and finish the assignment."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "result": 8
+          },
+          "output": "8\n",
+          "explain": "Print the returned value."
+        }
+      ],
+      "question": "Which instruction returns a value from the function?",
+      "choices": [
+        "WRITE n*2",
+        "QUIT n*2",
+        "DO n*2"
+      ],
+      "answer": 1,
+      "why": "An extrinsic returns its QUIT argument.",
+      "task": "Change the argument and predict the result.",
+      "lab": "routines",
+      "minutes": 10,
+      "practice": "Predict the output, step through the trace, then try the linked laboratory.",
+      "reference": "langfeat.html",
+      "id": "27"
+    },
+    {
+      "title": "Compose small functions",
+      "topic": "Reusable functions",
+      "goal": "Combine returned values in an expression.",
+      "intro": "Functions can be combined. Each function call returns its own value to the expression. Parentheses still control grouping. Save as SSTCOMPOSE.m.",
+      "code": [
+        "SSTCOMPOSE",
+        " SET result=$$double(3)+$$double(4)",
+        " WRITE result,!",
+        " QUIT",
+        "double(n)",
+        " QUIT n*2"
+      ],
+      "frames": [
+        {
+          "line": 1,
+          "memory": {
+            "n": 3
+          },
+          "output": "",
+          "explain": "Evaluate the first call."
+        },
+        {
+          "line": 5,
+          "memory": {},
+          "output": "",
+          "explain": "Return 6."
+        },
+        {
+          "line": 1,
+          "memory": {
+            "n": 4
+          },
+          "output": "",
+          "explain": "Evaluate the second call."
+        },
+        {
+          "line": 5,
+          "memory": {
+            "result": 14
+          },
+          "output": "",
+          "explain": "Return 8, add it to 6, and assign 14."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "result": 14
+          },
+          "output": "14\n",
+          "explain": "Display the total."
+        }
+      ],
+      "question": "What is the result?",
+      "choices": [
+        "12",
+        "14",
+        "28"
+      ],
+      "answer": 1,
+      "why": "Each function returns its doubled input; add 6 and 8.",
+      "task": "Build a two-call expression.",
+      "lab": "construction",
+      "minutes": 10,
+      "practice": "Predict the output, step through the trace, then try the linked laboratory.",
+      "reference": "langfeat.html",
+      "id": "28"
+    },
+    {
+      "title": "Find and repair a mistake",
+      "topic": "Debugging",
+      "goal": "Use an expected result to identify a logic error.",
+      "intro": "Debugging is the process of finding why a program does not behave as intended. Start with a concrete expected result, inspect the intermediate values, and change one instruction at a time. Here is the corrected program; try the broken version in the debugger. Save as SSTDEBUG.m.",
+      "code": [
+        "SSTDEBUG",
+        " SET count=4",
+        " SET count=count+1",
+        " WRITE count,!",
+        " QUIT"
+      ],
+      "frames": [
+        {
+          "line": 1,
+          "memory": {
+            "count": 4
+          },
+          "output": "",
+          "explain": "Establish the initial state."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "count": 5
+          },
+          "output": "",
+          "explain": "Increment rather than replacing with a constant."
+        },
+        {
+          "line": 3,
+          "memory": {
+            "count": 5
+          },
+          "output": "5\n",
+          "explain": "Compare the actual result with the expected 5."
+        }
+      ],
+      "question": "What is the best first step when a result is wrong?",
+      "choices": [
+        "Delete the program",
+        "Compare expected and observed values",
+        "Change every instruction"
+      ],
+      "answer": 1,
+      "why": "An observable mismatch guides a focused repair.",
+      "task": "Repair each broken example in the construction lab.",
+      "lab": "construction",
+      "minutes": 10,
+      "practice": "Predict the output, step through the trace, then try the linked laboratory.",
+      "reference": "langfeat.html",
+      "id": "29"
+    },
+    {
+      "title": "Build a reusable calculator",
+      "topic": "Project",
+      "goal": "Combine a routine, parameters and a returned value.",
+      "intro": "Create a small calculator that adds two fictional quantities. Separate the calculation from display. Save as SSTCALC.m. Use small whole numbers so the output is easy to verify.",
+      "code": [
+        "SSTCALC",
+        " NEW apples,pears,total",
+        " SET apples=3,pears=4",
+        " SET total=$$sum(apples,pears)",
+        " WRITE \"Total: \",total,!",
+        " QUIT",
+        "sum(a,b)",
+        " QUIT a+b"
+      ],
+      "frames": [
+        {
+          "line": 1,
+          "memory": {},
+          "output": "",
+          "explain": "Protect the main routine's working names."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "apples": 3,
+            "pears": 4
+          },
+          "output": "",
+          "explain": "Store the inputs."
+        },
+        {
+          "line": 3,
+          "memory": {
+            "apples": 3,
+            "pears": 4,
+            "a": 3,
+            "b": 4
+          },
+          "output": "",
+          "explain": "Pass the two values."
+        },
+        {
+          "line": 7,
+          "memory": {
+            "apples": 3,
+            "pears": 4,
+            "total": 7
+          },
+          "output": "",
+          "explain": "Return the sum and finish assignment."
+        },
+        {
+          "line": 4,
+          "memory": {
+            "apples": 3,
+            "pears": 4,
+            "total": 7
+          },
+          "output": "Total: 7\n",
+          "explain": "Display the result."
+        }
+      ],
+      "question": "Why separate sum from WRITE?",
+      "choices": [
+        "So the calculation can be reused",
+        "To make variables persistent",
+        "To avoid using parameters"
+      ],
+      "answer": 0,
+      "why": "A returned value can be used in many contexts.",
+      "task": "Save and run the routine with YottaDB, then change both inputs.",
+      "lab": "construction",
+      "minutes": 10,
+      "practice": "Predict the output, step through the trace, then try the linked laboratory.",
+      "reference": "langfeat.html",
+      "id": "30"
+    },
+    {
+      "title": "Count the characters",
+      "topic": "$LENGTH",
+      "goal": "Measure a string.",
+      "intro": "A string is a sequence of characters. $LENGTH with one argument counts them, including spaces. An empty string contains zero characters. The visual examples use ASCII text so character and byte positions agree.",
+      "code": [
+        "SET text=\"Red apple\"",
+        "WRITE $LENGTH(text),!",
+        "WRITE $LENGTH(\"\"),!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "memory": {
+            "text": "Red apple"
+          },
+          "output": "",
+          "explain": "Store nine characters, including the space."
+        },
+        {
+          "line": 1,
+          "memory": {
+            "text": "Red apple"
+          },
+          "output": "9\n",
+          "explain": "Count each character."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "text": "Red apple"
+          },
+          "output": "9\n0\n",
+          "explain": "An empty string has length zero."
+        }
+      ],
+      "question": "How long is \"A B\"?",
+      "choices": [
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "why": "The space is a character too.",
+      "task": "Measure your own short ASCII phrase.",
+      "lab": "strings",
+      "minutes": 9,
+      "practice": "Predict the result, step through the example, then change the inputs in the linked visual laboratory.",
+      "reference": "functions.html",
+      "id": "31"
+    },
+    {
+      "title": "Select characters by position",
+      "topic": "$EXTRACT",
+      "goal": "Retrieve one character or a range.",
+      "intro": "Character positions start at one. $EXTRACT can select a single position or an inclusive start and end. A range beyond the end stops at the last character; a start beyond the end returns an empty string.",
+      "code": [
+        "SET text=\"MUMPS\"",
+        "WRITE $EXTRACT(text,2),!",
+        "WRITE $EXTRACT(text,2,4),!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "memory": {
+            "text": "MUMPS"
+          },
+          "output": "",
+          "explain": "Number the characters from 1 to 5."
+        },
+        {
+          "line": 1,
+          "memory": {
+            "text": "MUMPS"
+          },
+          "output": "U\n",
+          "explain": "Position 2 is U."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "text": "MUMPS"
+          },
+          "output": "U\nUMP\n",
+          "explain": "Positions 2 through 4 include U, M and P."
+        }
+      ],
+      "question": "What is $EXTRACT(\"MUMPS\",2,4)?",
+      "choices": [
+        "UM",
+        "UMP",
+        "MPS"
+      ],
+      "answer": 1,
+      "why": "Both endpoints are included.",
+      "task": "Select the first three characters of a word.",
+      "lab": "strings",
+      "minutes": 9,
+      "practice": "Predict the result, step through the example, then change the inputs in the linked visual laboratory.",
+      "reference": "functions.html",
+      "id": "32"
+    },
+    {
+      "title": "Locate a word",
+      "topic": "$FIND",
+      "goal": "Find a substring and interpret the returned position.",
+      "intro": "$FIND searches for a literal sequence of characters. Its result is the position immediately after a match, not the position where the match begins. Zero means that no match was found. This lesson searches for nonempty text.",
+      "code": [
+        "SET text=\"red apple\"",
+        "WRITE $FIND(text,\"apple\"),!",
+        "WRITE $FIND(text,\"pear\"),!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "memory": {
+            "text": "red apple"
+          },
+          "output": "",
+          "explain": "The word apple occupies positions 5 through 9."
+        },
+        {
+          "line": 1,
+          "memory": {
+            "text": "red apple"
+          },
+          "output": "10\n",
+          "explain": "The position after the match is 10."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "text": "red apple"
+          },
+          "output": "10\n0\n",
+          "explain": "No pear appears, so the result is zero."
+        }
+      ],
+      "question": "What is $FIND(\"ABC\",\"B\")?",
+      "choices": [
+        "2",
+        "3",
+        "0"
+      ],
+      "answer": 1,
+      "why": "B is at position 2; the next position is 3.",
+      "task": "Search for repeated text with different starting positions.",
+      "lab": "strings",
+      "minutes": 9,
+      "practice": "Predict the result, step through the example, then change the inputs in the linked visual laboratory.",
+      "reference": "functions.html",
+      "id": "33"
+    },
+    {
+      "title": "Separate a record into fields",
+      "topic": "$PIECE",
+      "goal": "Retrieve delimited fields without losing empty pieces.",
+      "intro": "A delimiter is a chosen separator between fields. $PIECE selects fields by one-based position. Two neighboring delimiters leave an empty field between them. A delimiter can contain more than one character. The examples use simple delimited strings, not quoted CSV.",
+      "code": [
+        "SET record=\"Alex|Boston||21\"",
+        "WRITE $PIECE(record,\"|\",2),!",
+        "WRITE $PIECE(record,\"|\",3),!",
+        "WRITE $PIECE(record,\"|\",4),!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "memory": {
+            "record": "Alex|Boston||21"
+          },
+          "output": "",
+          "explain": "Four pieces exist, including an empty third piece."
+        },
+        {
+          "line": 1,
+          "memory": {
+            "record": "Alex|Boston||21"
+          },
+          "output": "Boston\n",
+          "explain": "Select the second piece."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "record": "Alex|Boston||21"
+          },
+          "output": "Boston\n\n",
+          "explain": "The third piece is empty; WRITE still emits a newline."
+        },
+        {
+          "line": 3,
+          "memory": {
+            "record": "Alex|Boston||21"
+          },
+          "output": "Boston\n\n21\n",
+          "explain": "The fourth piece has value 21."
+        }
+      ],
+      "question": "Which piece is empty?",
+      "choices": [
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "why": "Adjacent delimiters preserve the empty third field.",
+      "task": "Try selecting pieces 2 through 4.",
+      "lab": "strings",
+      "minutes": 9,
+      "practice": "Predict the result, step through the example, then change the inputs in the linked visual laboratory.",
+      "reference": "functions.html",
+      "id": "34"
+    },
+    {
+      "title": "Count and visit fields",
+      "topic": "$LENGTH / $PIECE",
+      "goal": "Visit every field in a delimited record.",
+      "intro": "With a nonempty delimiter, $LENGTH returns the number of pieces. A FOR loop can visit each one, including empty pieces. A delimiter that does not occur gives one piece; even an empty string has one piece for a nonempty delimiter.",
+      "code": [
+        "SET record=\"red||blue\"",
+        "WRITE $LENGTH(record,\"|\"),!",
+        "FOR i=1:1:$LENGTH(record,\"|\") WRITE i,\":\",$PIECE(record,\"|\",i),!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "memory": {
+            "record": "red||blue"
+          },
+          "output": "",
+          "explain": "Store the record."
+        },
+        {
+          "line": 1,
+          "memory": {
+            "record": "red||blue"
+          },
+          "output": "3\n",
+          "explain": "There are three pieces."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "record": "red||blue",
+            "i": 1
+          },
+          "output": "3\n1:red\n",
+          "explain": "Visit the first piece."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "record": "red||blue",
+            "i": 2
+          },
+          "output": "3\n1:red\n2:\n",
+          "explain": "Visit the empty piece."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "record": "red||blue",
+            "i": 3
+          },
+          "output": "3\n1:red\n2:\n3:blue\n",
+          "explain": "Visit the last piece."
+        }
+      ],
+      "question": "How many pieces are in \"red||blue\" using |?",
+      "choices": [
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "why": "Empty pieces count.",
+      "task": "List a record containing four pieces.",
+      "lab": "strings",
+      "minutes": 9,
+      "practice": "Predict the result, step through the example, then change the inputs in the linked visual laboratory.",
+      "reference": "functions.html",
+      "id": "35"
+    },
+    {
+      "title": "Update part of a record",
+      "topic": "SET $PIECE / SET $EXTRACT",
+      "goal": "Replace a field or character range without replacing the whole value.",
+      "intro": "SET can target $PIECE or $EXTRACT as well as a variable. The forms here replace an existing piece or one existing character. Other positions remain unchanged. More advanced extension and padding behavior is outside this exercise.",
+      "code": [
+        "SET record=\"Alex|Boston|21\"",
+        "SET $PIECE(record,\"|\",2)=\"Chicago\"",
+        "WRITE record,!",
+        "SET $EXTRACT(record,1)=\"a\"",
+        "WRITE record,!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "memory": {
+            "record": "Alex|Boston|21"
+          },
+          "output": "",
+          "explain": "Start with three fields."
+        },
+        {
+          "line": 1,
+          "memory": {
+            "record": "Alex|Chicago|21"
+          },
+          "output": "",
+          "explain": "Replace only the city."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "record": "Alex|Chicago|21"
+          },
+          "output": "Alex|Chicago|21\n",
+          "explain": "Display the updated record."
+        },
+        {
+          "line": 3,
+          "memory": {
+            "record": "alex|Chicago|21"
+          },
+          "output": "Alex|Chicago|21\n",
+          "explain": "Replace the first character."
+        },
+        {
+          "line": 4,
+          "memory": {
+            "record": "alex|Chicago|21"
+          },
+          "output": "Alex|Chicago|21\nalex|Chicago|21\n",
+          "explain": "The rest of the record remains intact."
+        }
+      ],
+      "question": "What does SET $PIECE(record,\"|\",2)=\"Chicago\" change?",
+      "choices": [
+        "The entire record",
+        "The second piece",
+        "The delimiter"
+      ],
+      "answer": 1,
+      "why": "SET targets the chosen part of the variable.",
+      "task": "Replace an existing piece with a new value.",
+      "lab": "strings",
+      "minutes": 9,
+      "practice": "Predict the result, step through the example, then change the inputs in the linked visual laboratory.",
+      "reference": "commands.html#set",
+      "id": "36"
+    },
+    {
+      "title": "Transform characters",
+      "topic": "$TRANSLATE",
+      "goal": "Replace or remove characters using a mapping.",
+      "intro": "$TRANSLATE maps each character in its second argument to the corresponding character in its third argument. If a mapped character has no replacement, it is removed. Other characters remain unchanged. The first occurrence of a duplicate source character determines its mapping.",
+      "code": [
+        "SET text=\"a-b-a\"",
+        "WRITE $TRANSLATE(text,\"ab\",\"AB\"),!",
+        "WRITE $TRANSLATE(text,\"-\",\"\"),!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "memory": {
+            "text": "a-b-a"
+          },
+          "output": "",
+          "explain": "Start with five characters."
+        },
+        {
+          "line": 1,
+          "memory": {
+            "text": "a-b-a"
+          },
+          "output": "A-B-A\n",
+          "explain": "Replace a with A and b with B; leave hyphens."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "text": "a-b-a"
+          },
+          "output": "A-B-A\naba\n",
+          "explain": "A missing replacement removes hyphens."
+        }
+      ],
+      "question": "What is $TRANSLATE(\"a-b\",\"-\",\"\")?",
+      "choices": [
+        "ab",
+        "a b",
+        "a-b"
+      ],
+      "answer": 0,
+      "why": "The hyphen has no replacement and is removed.",
+      "task": "Create a simple character mapping.",
+      "lab": "strings",
+      "minutes": 9,
+      "practice": "Predict the result, step through the example, then change the inputs in the linked visual laboratory.",
+      "reference": "functions.html",
+      "id": "37"
+    },
+    {
+      "title": "Choose a value",
+      "topic": "$SELECT",
+      "goal": "Return a value based on the first true condition.",
+      "intro": "$SELECT examines condition:value pairs in order and returns the value from the first true condition. A final 1:value pair supplies a fallback. Without a true condition, YottaDB reports an error. This is an expression, not the IF command.",
+      "code": [
+        "SET score=7",
+        "SET label=$SELECT(score>10:\"High\",score>5:\"Middle\",1:\"Low\")",
+        "WRITE label,!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "memory": {
+            "score": 7
+          },
+          "output": "",
+          "explain": "Initialize the score."
+        },
+        {
+          "line": 1,
+          "memory": {
+            "score": 7,
+            "label": "Middle"
+          },
+          "output": "",
+          "explain": "The first test is false; the second is true."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "score": 7,
+            "label": "Middle"
+          },
+          "output": "Middle\n",
+          "explain": "Display the selected value."
+        }
+      ],
+      "question": "Which value is selected when score is 11?",
+      "choices": [
+        "High",
+        "Middle",
+        "Low"
+      ],
+      "answer": 0,
+      "why": "The first true condition wins even if later conditions are also true.",
+      "task": "Try scores at the boundaries 5 and 10.",
+      "lab": "patterns",
+      "minutes": 9,
+      "practice": "Predict the result, step through the example, then change the inputs in the linked visual laboratory.",
+      "reference": "functions.html",
+      "id": "38"
+    },
+    {
+      "title": "Recognize a format",
+      "topic": "Pattern matching (?)",
+      "goal": "Test the shape of an entire value.",
+      "intro": "A pattern describes the shape of a value. In the example 3N means exactly three numeric characters. 1U2N means one uppercase letter followed by two numeric characters. The ? operator returns 1 if the whole value matches and 0 otherwise. The lab uses ASCII characters and only a few fixed patterns.",
+      "code": [
+        "WRITE \"123\"?3N,!",
+        "WRITE \"A12\"?1U2N,!",
+        "WRITE \"1234\"?3N,!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "memory": {},
+          "output": "1\n",
+          "explain": "Exactly three numeric characters match."
+        },
+        {
+          "line": 1,
+          "memory": {},
+          "output": "1\n1\n",
+          "explain": "One uppercase letter and two digits match."
+        },
+        {
+          "line": 2,
+          "memory": {},
+          "output": "1\n1\n0\n",
+          "explain": "Four digits do not match exactly three."
+        }
+      ],
+      "question": "Which value matches 1U2N?",
+      "choices": [
+        "AB1",
+        "A12",
+        "a12"
+      ],
+      "answer": 1,
+      "why": "The first character must be uppercase, followed by two digits.",
+      "task": "Test values against a fixed pattern.",
+      "lab": "patterns",
+      "minutes": 9,
+      "practice": "Predict the result, step through the example, then change the inputs in the linked visual laboratory.",
+      "reference": "langfeat.html",
+      "id": "39"
+    },
+    {
+      "title": "Build a record formatter",
+      "topic": "Project",
+      "goal": "Combine field selection, validation and formatting in a reusable routine.",
+      "intro": "A small program can turn a delimited record into a readable sentence. This example checks the number of fields and the three-digit code, then formats a fictional record. Save as SSTFORMAT.m. It is not a general CSV parser and does not handle quoted delimiters.",
+      "code": [
+        "SSTFORMAT",
+        " NEW record",
+        " SET record=\"Alex|Boston|123\"",
+        " WRITE $$format(record),!",
+        " QUIT",
+        "format(record)",
+        " IF $LENGTH(record,\"|\")'=3 QUIT \"Invalid fields\"",
+        " IF $PIECE(record,\"|\",3)'?3N QUIT \"Invalid code\"",
+        " QUIT $PIECE(record,\"|\",1)_\" lives in \"_$PIECE(record,\"|\",2)"
+      ],
+      "frames": [
+        {
+          "line": 1,
+          "memory": {},
+          "output": "",
+          "explain": "Protect the caller's record variable."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "record": "Alex|Boston|123"
+          },
+          "output": "",
+          "explain": "Store a sample record."
+        },
+        {
+          "line": 3,
+          "memory": {
+            "record": "Alex|Boston|123"
+          },
+          "output": "",
+          "explain": "Invoke format with the record value."
+        },
+        {
+          "line": 6,
+          "memory": {
+            "record": "Alex|Boston|123"
+          },
+          "output": "",
+          "explain": "There are three fields, so continue."
+        },
+        {
+          "line": 7,
+          "memory": {
+            "record": "Alex|Boston|123"
+          },
+          "output": "",
+          "explain": "The code matches three digits."
+        },
+        {
+          "line": 8,
+          "memory": {
+            "record": "Alex|Boston|123"
+          },
+          "output": "",
+          "explain": "Return the formatted sentence."
+        },
+        {
+          "line": 3,
+          "memory": {
+            "record": "Alex|Boston|123"
+          },
+          "output": "Alex lives in Boston\n",
+          "explain": "WRITE displays the returned string."
+        }
+      ],
+      "question": "What should happen if the code is \"12\"?",
+      "choices": [
+        "Return Invalid code",
+        "Return a valid sentence",
+        "Automatically add a digit"
+      ],
+      "answer": 0,
+      "why": "The pattern requires exactly three digits.",
+      "task": "Change the code to 12 and predict the error result.",
+      "lab": "patterns",
+      "minutes": 9,
+      "practice": "Predict the result, step through the example, then change the inputs in the linked visual laboratory.",
+      "reference": "functions.html",
+      "id": "40"
+    },
+    {
+      "title": "Design a record",
+      "topic": "Data modeling",
+      "goal": "Choose an identifier and separate fields.",
+      "intro": "A record groups related facts. Use a stable identifier rather than a title as the key; titles can change. Separate fields let you retrieve or update one fact without parsing the others.",
+      "code": [
+        "SET journal(\"J001\",\"title\")=\"A walk\"",
+        "SET journal(\"J001\",\"body\")=\"Noticed the trees\"",
+        "WRITE journal(\"J001\",\"title\"),!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "memory": {
+            "journal(\"J001\",\"title\")": "A walk"
+          },
+          "output": "",
+          "explain": "Create the title field."
+        },
+        {
+          "line": 1,
+          "memory": {
+            "journal(\"J001\",\"title\")": "A walk",
+            "journal(\"J001\",\"body\")": "Noticed the trees"
+          },
+          "output": "",
+          "explain": "Add a separate body field."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "journal(\"J001\",\"title\")": "A walk",
+            "journal(\"J001\",\"body\")": "Noticed the trees"
+          },
+          "output": "A walk\n",
+          "explain": "Retrieve only the title."
+        }
+      ],
+      "question": "Which value should remain stable when a title changes?",
+      "choices": [
+        "Record identifier",
+        "Title",
+        "Body"
+      ],
+      "answer": 0,
+      "why": "The identifier locates the record independently of its contents.",
+      "task": "Sketch two records with separate fields.",
+      "lab": "application",
+      "minutes": 12,
+      "practice": "Predict the result and explore the linked lab before practicing in a disposable learning environment.",
+      "reference": "langfeat.html",
+      "id": "41"
+    },
+    {
+      "title": "Create a record safely",
+      "topic": "Create",
+      "goal": "Check existence before assigning fields.",
+      "intro": "Create should not silently overwrite an existing record. $DATA detects a node or descendants. This local example demonstrates the rule in one process; concurrent database writers need coordinated locking or transactions.",
+      "code": [
+        "SET journal(\"J001\",\"title\")=\"Original\"",
+        "IF $DATA(journal(\"J001\")) WRITE \"Already exists\",!",
+        "ELSE  SET journal(\"J001\",\"title\")=\"New\"",
+        "WRITE journal(\"J001\",\"title\"),!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "memory": {
+            "journal(\"J001\",\"title\")": "Original"
+          },
+          "output": "",
+          "explain": "A record already exists."
+        },
+        {
+          "line": 1,
+          "memory": {
+            "journal(\"J001\",\"title\")": "Original"
+          },
+          "output": "Already exists\n",
+          "explain": "The branch has descendants."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "journal(\"J001\",\"title\")": "Original"
+          },
+          "output": "Already exists\n",
+          "explain": "ELSE is skipped."
+        },
+        {
+          "line": 3,
+          "memory": {
+            "journal(\"J001\",\"title\")": "Original"
+          },
+          "output": "Already exists\nOriginal\n",
+          "explain": "The original is preserved."
+        }
+      ],
+      "question": "What should create do if the identifier already exists?",
+      "choices": [
+        "Overwrite it",
+        "Report a conflict",
+        "Delete it"
+      ],
+      "answer": 1,
+      "why": "Create and update have different contracts.",
+      "task": "Try a duplicate ID in the application lab.",
+      "lab": "application",
+      "minutes": 12,
+      "practice": "Predict the result and explore the linked lab before practicing in a disposable learning environment.",
+      "reference": "langfeat.html",
+      "id": "42"
+    },
+    {
+      "title": "Retrieve a record",
+      "topic": "Read",
+      "goal": "Handle missing records explicitly.",
+      "intro": "A lookup should distinguish missing records from existing records with empty fields. $DATA checks the record branch, and $GET reads a field safely.",
+      "code": [
+        "SET journal(\"J001\",\"title\")=\"A walk\"",
+        "WRITE $DATA(journal(\"J002\")),!",
+        "WRITE $GET(journal(\"J002\",\"title\"),\"Missing\"),!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "memory": {
+            "journal(\"J001\",\"title\")": "A walk"
+          },
+          "output": "",
+          "explain": "Only J001 exists."
+        },
+        {
+          "line": 1,
+          "memory": {
+            "journal(\"J001\",\"title\")": "A walk"
+          },
+          "output": "0\n",
+          "explain": "J002 is missing."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "journal(\"J001\",\"title\")": "A walk"
+          },
+          "output": "0\nMissing\n",
+          "explain": "Use the fallback."
+        }
+      ],
+      "question": "Does $GET create the missing title?",
+      "choices": [
+        "Yes",
+        "No",
+        "Only for globals"
+      ],
+      "answer": 1,
+      "why": "Reading a fallback does not write data.",
+      "task": "Look up a nonexistent ID.",
+      "lab": "application",
+      "minutes": 12,
+      "practice": "Predict the result and explore the linked lab before practicing in a disposable learning environment.",
+      "reference": "langfeat.html",
+      "id": "43"
+    },
+    {
+      "title": "Update and delete deliberately",
+      "topic": "Update / Delete",
+      "goal": "Change a field and remove a chosen record.",
+      "intro": "Update requires an existing identifier. KILL removes the selected branch and descendants. A sibling record remains intact. In a real application confirm destructive operations.",
+      "code": [
+        "SET journal(\"J001\",\"title\")=\"Old\",journal(\"J002\",\"title\")=\"Keep\"",
+        "SET journal(\"J001\",\"title\")=\"Updated\"",
+        "KILL journal(\"J001\")",
+        "WRITE $GET(journal(\"J001\",\"title\"),\"Missing\"),!,journal(\"J002\",\"title\"),!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "memory": {
+            "journal(\"J001\",\"title\")": "Old",
+            "journal(\"J002\",\"title\")": "Keep"
+          },
+          "output": "",
+          "explain": "Create two records."
+        },
+        {
+          "line": 1,
+          "memory": {
+            "journal(\"J001\",\"title\")": "Updated",
+            "journal(\"J002\",\"title\")": "Keep"
+          },
+          "output": "",
+          "explain": "Update the first title."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "journal(\"J002\",\"title\")": "Keep"
+          },
+          "output": "",
+          "explain": "Remove only J001."
+        },
+        {
+          "line": 3,
+          "memory": {
+            "journal(\"J002\",\"title\")": "Keep"
+          },
+          "output": "Missing\nKeep\n",
+          "explain": "Verify both outcomes."
+        }
+      ],
+      "question": "Which branch remains after KILL journal(\"J001\")?",
+      "choices": [
+        "J001",
+        "J002",
+        "Neither"
+      ],
+      "answer": 1,
+      "why": "Only the selected subtree is removed.",
+      "task": "Update then delete a fictional entry.",
+      "lab": "application",
+      "minutes": 12,
+      "practice": "Predict the result and explore the linked lab before practicing in a disposable learning environment.",
+      "reference": "langfeat.html",
+      "id": "44"
+    },
+    {
+      "title": "Validate before writing",
+      "topic": "Validation",
+      "goal": "Reject malformed input before changing storage.",
+      "intro": "Define a contract: identifiers use J followed by three digits. Validate before writing. The full project also limits title and body length and excludes its output delimiter.",
+      "code": [
+        "SET id=\"J01\",title=\"A walk\"",
+        "IF id'?1\"J\"3N WRITE \"Invalid ID\",!",
+        "ELSE  SET journal(id,\"title\")=title",
+        "WRITE $DATA(journal),!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "memory": {
+            "id": "J01",
+            "title": "A walk"
+          },
+          "output": "",
+          "explain": "The identifier has only two digits."
+        },
+        {
+          "line": 1,
+          "memory": {
+            "id": "J01",
+            "title": "A walk"
+          },
+          "output": "Invalid ID\n",
+          "explain": "Reject the malformed ID."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "id": "J01",
+            "title": "A walk"
+          },
+          "output": "Invalid ID\n",
+          "explain": "No assignment takes place."
+        },
+        {
+          "line": 3,
+          "memory": {
+            "id": "J01",
+            "title": "A walk"
+          },
+          "output": "Invalid ID\n0\n",
+          "explain": "The tree is unchanged."
+        }
+      ],
+      "question": "When should validation happen?",
+      "choices": [
+        "After writing",
+        "Before writing",
+        "Only during deletion"
+      ],
+      "answer": 1,
+      "why": "Reject invalid input without mutation.",
+      "task": "Try J001 and J01 in the lab.",
+      "lab": "application",
+      "minutes": 12,
+      "practice": "Predict the result and explore the linked lab before practicing in a disposable learning environment.",
+      "reference": "langfeat.html",
+      "id": "45"
+    },
+    {
+      "title": "Separate responsibilities",
+      "topic": "Application structure",
+      "goal": "Separate validation, storage and presentation.",
+      "intro": "A routine can delegate work to smaller named entry points. The caller decides how to display a returned result. Save as SSTLAYERS.m.",
+      "code": [
+        "SSTLAYERS",
+        " SET title=\"A walk\"",
+        " WRITE $$valid(title),!",
+        " QUIT",
+        "valid(title)",
+        " IF title=\"\" QUIT \"Invalid title\"",
+        " QUIT \"OK\""
+      ],
+      "frames": [
+        {
+          "line": 1,
+          "memory": {
+            "title": "A walk"
+          },
+          "output": "",
+          "explain": "Collect the input."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "title": "A walk"
+          },
+          "output": "",
+          "explain": "Call validation."
+        },
+        {
+          "line": 5,
+          "memory": {
+            "title": "A walk"
+          },
+          "output": "",
+          "explain": "The title is not empty."
+        },
+        {
+          "line": 6,
+          "memory": {},
+          "output": "",
+          "explain": "Return OK."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "title": "A walk"
+          },
+          "output": "OK\n",
+          "explain": "Presentation displays the result."
+        }
+      ],
+      "question": "Why return a status instead of displaying it inside validation?",
+      "choices": [
+        "The caller can choose how to present it",
+        "It creates a global",
+        "It removes the need for validation"
+      ],
+      "answer": 0,
+      "why": "Separate responsibilities make functions reusable.",
+      "task": "Add a length check.",
+      "lab": "application",
+      "minutes": 12,
+      "practice": "Predict the result and explore the linked lab before practicing in a disposable learning environment.",
+      "reference": "langfeat.html",
+      "id": "46"
+    },
+    {
+      "title": "Coordinate competing processes",
+      "topic": "LOCK",
+      "goal": "Understand cooperative locking and timeout.",
+      "intro": "LOCK coordinates processes that follow the same convention; it does not automatically prevent data access. Incremental LOCK +name:timeout attempts acquisition, and $TEST reports success for the timed form. Release an acquired lock with LOCK -name. The example assumes no competing holder. Save as SSTLOCK.m.",
+      "code": [
+        "SSTLOCK",
+        " LOCK +^SSTLearn(\"lesson47\"):1",
+        " IF $TEST WRITE \"Acquired\",! LOCK -^SSTLearn(\"lesson47\")",
+        " ELSE  WRITE \"Busy\",!",
+        " QUIT"
+      ],
+      "frames": [
+        {
+          "line": 1,
+          "memory": {
+            "$TEST": 1
+          },
+          "output": "",
+          "explain": "Assume the lock is available."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "$TEST": 1
+          },
+          "output": "Acquired\n",
+          "explain": "Display success and release the lock."
+        },
+        {
+          "line": 3,
+          "memory": {
+            "$TEST": 1
+          },
+          "output": "Acquired\n",
+          "explain": "Skip the alternative."
+        }
+      ],
+      "question": "Does LOCK prevent a process that ignores the convention from writing?",
+      "choices": [
+        "Yes",
+        "No",
+        "Only for local variables"
+      ],
+      "answer": 1,
+      "why": "Locks coordinate cooperating processes.",
+      "task": "Explore the two-process lock simulation.",
+      "lab": "reliability",
+      "minutes": 12,
+      "practice": "Predict the result and explore the linked lab before practicing in a disposable learning environment.",
+      "reference": "commands.html#lock",
+      "id": "47"
+    },
+    {
+      "title": "Commit related changes together",
+      "topic": "Transactions",
+      "goal": "Understand commit and rollback.",
+      "intro": "YottaDB transaction processing groups database changes. TSTART begins a transaction, TCOMMIT commits it and TROLLBACK discards uncommitted database changes. TSTART () is a YottaDB-supported restart form; restart rules are beyond this exercise. Use a disposable learning database. Save as SSTTX.m.",
+      "code": [
+        "SSTTX",
+        " TSTART ()",
+        " SET ^SSTLearn(\"lesson48\",\"title\")=\"A walk\"",
+        " SET ^SSTLearn(\"lesson48\",\"body\")=\"Trees\"",
+        " TROLLBACK",
+        " WRITE \"Rolled back\",!",
+        " QUIT"
+      ],
+      "frames": [
+        {
+          "line": 1,
+          "memory": {},
+          "output": "",
+          "explain": "Begin the transaction."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "pending title": "A walk"
+          },
+          "output": "",
+          "explain": "Stage the title change."
+        },
+        {
+          "line": 3,
+          "memory": {
+            "pending title": "A walk",
+            "pending body": "Trees"
+          },
+          "output": "",
+          "explain": "Stage the related body."
+        },
+        {
+          "line": 4,
+          "memory": {},
+          "output": "",
+          "explain": "Discard uncommitted changes; existing data is retained."
+        },
+        {
+          "line": 5,
+          "memory": {},
+          "output": "Rolled back\n",
+          "explain": "Report the rollback."
+        }
+      ],
+      "question": "What happens to uncommitted database changes after TROLLBACK?",
+      "choices": [
+        "They become permanent",
+        "They are discarded",
+        "They become local variables"
+      ],
+      "answer": 1,
+      "why": "Rollback discards the transaction's database changes.",
+      "task": "Compare commit and rollback.",
+      "lab": "reliability",
+      "minutes": 12,
+      "practice": "Predict the result and explore the linked lab before practicing in a disposable learning environment.",
+      "reference": "commands.html",
+      "id": "48"
+    },
+    {
+      "title": "Test a contract",
+      "topic": "Testing",
+      "goal": "Compare expected and observed outcomes.",
+      "intro": "A test supplies a known input and checks the result. Include valid input, boundary cases and rejected input. Save as SSTCHECK.m.",
+      "code": [
+        "SSTCHECK",
+        " WRITE $$valid(\"J001\")=1,!",
+        " WRITE $$valid(\"J01\")=0,!",
+        " QUIT",
+        "valid(id)",
+        " QUIT id?1\"J\"3N"
+      ],
+      "frames": [
+        {
+          "line": 1,
+          "memory": {},
+          "output": "1\n",
+          "explain": "The valid identifier produces true."
+        },
+        {
+          "line": 2,
+          "memory": {},
+          "output": "1\n1\n",
+          "explain": "The invalid identifier is correctly rejected."
+        }
+      ],
+      "question": "What does 1 in the second output mean?",
+      "choices": [
+        "The invalid ID was accepted",
+        "The rejection matched the expectation",
+        "The test was skipped"
+      ],
+      "answer": 1,
+      "why": "A test can pass by correctly rejecting invalid input.",
+      "task": "Add a test for a lowercase j.",
+      "lab": "reliability",
+      "minutes": 12,
+      "practice": "Predict the result and explore the linked lab before practicing in a disposable learning environment.",
+      "reference": "langfeat.html",
+      "id": "49"
+    },
+    {
+      "title": "Build a persistent journal",
+      "topic": "Project",
+      "goal": "Combine CRUD, validation and a persistent data model.",
+      "intro": "The downloadable SSTJOURNAL routine combines a terminal menu with reusable validation, create/update, read, delete and list entry points. It uses YottaDB transactions for database changes. Practice with fictional data in a dedicated database, never the website's actual journal. This short local example illustrates the record layout; the full routine is linked below.",
+      "code": [
+        "SET journal(\"J001\",\"title\")=\"A walk\"",
+        "SET journal(\"J001\",\"body\")=\"Noticed the trees\"",
+        "WRITE journal(\"J001\",\"title\"),\": \",journal(\"J001\",\"body\"),!"
+      ],
+      "frames": [
+        {
+          "line": 0,
+          "memory": {
+            "journal(\"J001\",\"title\")": "A walk"
+          },
+          "output": "",
+          "explain": "Create the title."
+        },
+        {
+          "line": 1,
+          "memory": {
+            "journal(\"J001\",\"title\")": "A walk",
+            "journal(\"J001\",\"body\")": "Noticed the trees"
+          },
+          "output": "",
+          "explain": "Create the body."
+        },
+        {
+          "line": 2,
+          "memory": {
+            "journal(\"J001\",\"title\")": "A walk",
+            "journal(\"J001\",\"body\")": "Noticed the trees"
+          },
+          "output": "A walk: Noticed the trees\n",
+          "explain": "Present the record."
+        }
+      ],
+      "question": "What should happen when validation fails?",
+      "choices": [
+        "Save anyway",
+        "Leave storage unchanged",
+        "Delete all entries"
+      ],
+      "answer": 1,
+      "why": "Rejected input must not change records.",
+      "task": "Download SSTJOURNAL.m.txt, save as SSTJOURNAL.m in the configured routine directory and run yottadb -run ^SSTJOURNAL. Use the project guide.",
+      "lab": "application",
+      "minutes": 12,
+      "practice": "Predict the result and explore the linked lab before practicing in a disposable learning environment.",
+      "reference": "langfeat.html",
+      "id": "50"
+    }
+  ]
+}

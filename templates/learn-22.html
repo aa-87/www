@@ -1,0 +1,32 @@
+{{> head}}
+<nav class="learn-crumb" aria-label="Breadcrumb"><a href="/learn">Learn MUMPS</a> / <a href="/learn#module-3">Program construction</a> / Lesson 22</nav>
+<section class="learn-lesson docbody" data-learn-lesson="22"><header class="learn-lesson-head"><p class="eyebrow">LESSON 22 / 50 &middot; Nested DO &middot; 10 MIN</p><h1>See the call stack</h1><p class="lead">Understand nested return points.</p><p>A call stack records active invocations. Each DO adds a level; QUIT removes that level and returns to its caller. Save as SSTNEST.m. This trace shows the conceptual stack, not an implementation-specific stack inspection command.</p></header>
+<h2>Follow the code</h2><p>Predict the output before advancing each step. Then try the exercise in your own disposable learning environment.</p><p class="note">Save this listing as <code>SSTNEST.m</code> and run <code>yottadb -run ^SSTNEST</code> from your local shell.</p>
+<div class="learn-trace"><div class="learn-code"><div class="terminalbar"><span>M / example</span><span>Read-only</span></div><pre><code><span data-learn-line="0" class="learn-code-line">SSTNEST</span>
+<span data-learn-line="1" class="learn-code-line"> DO outer</span>
+<span data-learn-line="2" class="learn-code-line"> WRITE &quot;Done&quot;,!</span>
+<span data-learn-line="3" class="learn-code-line"> QUIT</span>
+<span data-learn-line="4" class="learn-code-line">outer</span>
+<span data-learn-line="5" class="learn-code-line"> WRITE &quot;Outer&quot;,!</span>
+<span data-learn-line="6" class="learn-code-line"> DO inner</span>
+<span data-learn-line="7" class="learn-code-line"> QUIT</span>
+<span data-learn-line="8" class="learn-code-line">inner</span>
+<span data-learn-line="9" class="learn-code-line"> WRITE &quot;Inner&quot;,!</span>
+<span data-learn-line="10" class="learn-code-line"> QUIT</span></code></pre></div><div class="learn-trace-output"><div class="learn-step-controls" data-learn-step-controls hidden><button type="button" data-learn-prev>Previous step</button><span data-learn-step-status aria-live="polite"></span><button type="button" data-learn-next>Next step</button></div><details class="learn-frame" data-learn-frame="0" data-learn-line-index="1" open><summary>Step 1 &middot; Enter outer.</summary><div class="terminal"><div class="terminalbar"><span>Expected terminal output</span><span>Step 1/7</span></div><pre class="utility-output"><code>(No output yet)</code></pre></div><p class="note">No variables in this snapshot.</p></details><details class="learn-frame" data-learn-frame="1" data-learn-line-index="5"><summary>Step 2 &middot; Outer writes its message.</summary><div class="terminal"><div class="terminalbar"><span>Expected terminal output</span><span>Step 2/7</span></div><pre class="utility-output"><code>Outer
+</code></pre></div><p class="note">No variables in this snapshot.</p></details><details class="learn-frame" data-learn-frame="2" data-learn-line-index="6"><summary>Step 3 &middot; Outer calls inner.</summary><div class="terminal"><div class="terminalbar"><span>Expected terminal output</span><span>Step 3/7</span></div><pre class="utility-output"><code>Outer
+</code></pre></div><p class="note">No variables in this snapshot.</p></details><details class="learn-frame" data-learn-frame="3" data-learn-line-index="9"><summary>Step 4 &middot; Inner writes its message.</summary><div class="terminal"><div class="terminalbar"><span>Expected terminal output</span><span>Step 4/7</span></div><pre class="utility-output"><code>Outer
+Inner
+</code></pre></div><p class="note">No variables in this snapshot.</p></details><details class="learn-frame" data-learn-frame="4" data-learn-line-index="10"><summary>Step 5 &middot; Return to outer.</summary><div class="terminal"><div class="terminalbar"><span>Expected terminal output</span><span>Step 5/7</span></div><pre class="utility-output"><code>Outer
+Inner
+</code></pre></div><p class="note">No variables in this snapshot.</p></details><details class="learn-frame" data-learn-frame="5" data-learn-line-index="7"><summary>Step 6 &middot; Return to main.</summary><div class="terminal"><div class="terminalbar"><span>Expected terminal output</span><span>Step 6/7</span></div><pre class="utility-output"><code>Outer
+Inner
+</code></pre></div><p class="note">No variables in this snapshot.</p></details><details class="learn-frame" data-learn-frame="6" data-learn-line-index="2"><summary>Step 7 &middot; Main resumes.</summary><div class="terminal"><div class="terminalbar"><span>Expected terminal output</span><span>Step 7/7</span></div><pre class="utility-output"><code>Outer
+Inner
+Done
+</code></pre></div><p class="note">No variables in this snapshot.</p></details></div></div><p class="note">Guided trace, not a live execution. Snapshots represent the example's intended state.</p>
+<h2>Check your understanding</h2><p><strong>Which call returns first?</strong></p><ol><li>outer</li><li>inner</li><li>main</li></ol><details class="learn-answer"><summary>Reveal answer</summary><p><strong>inner.</strong> The most recent active call returns first.</p></details>
+<h2>Try it yourself</h2><p>Draw the call stack at each step.</p><p>Use a disposable learning database for global writes, deletes, transactions or locks. <a href="/learn#setup">Local setup</a> &middot; <a href="https://docs.yottadb.com/ProgrammersGuide/langfeat.html">YottaDB reference</a></p>
+<div class="learn-completion"><button type="button" data-learn-complete hidden>Mark lesson complete</button><p class="note" data-learn-lesson-status aria-live="polite"></p></div>
+<nav class="actions learn-next" aria-label="Lesson navigation"><a class="secondary" href="/learn/lesson/21">&#8592; Previous lesson</a><a class="secondary" href="/learn">All lessons</a><a class="primary" href="/learn/lesson/23">Next lesson &#8594;</a></nav></section>
+<script src="/public/learn.js" defer></script>
+{{> foot}}

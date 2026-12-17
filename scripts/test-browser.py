@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Optional Playwright check: static SSR fixture or isolated live portal."""
+import argparse, html, http.server, json, os, pathlib, re, threading, urllib.parse
+from playwright.sync_api import sync_playwright, expect
+from audit import expand, PAGES, ORIGIN, ROOT
+
+parser=argparse.ArgumentParser()
+parser.add_argument("--live",action="store_true")
+args=parser.parse_args()
+class Fixture(http.server.SimpleHTTPRequestHandler):
+    def __init__(self,*a,**kw): super().__init__(*a,directory=str(ROOT),**kw)
+    def do_GET(self):
+        path=urllib.parse.urlsplit(self.path).path
+        if path in PAGES:
+            body=expand(PAGES[path])
+            title=re.search(r'<h1[^>]*>(.*?)</h1>',body,re.S)[1]
+            title=html.unescape(re.sub(r'<[^>]+>',' ',title)).strip()
+            if "{{" in title: title=PAGES[path]
+            body=re.sub(r'{{#canonical}}(.*?){{/canonical}}',lambda m:m[1].replace('{{.}}',ORIGIN+path),body,flags=re.S)
+            body=re.sub(r'{{#noindex}}.*?{{/noindex}}','',body,flags=re.S)
+            body=body.replace('{{title}}',html.escape(title)).replace('{{description}}','Fixture metadata for '+PAGES[path]).replace('{{version}}','1.0')
+            body=re.sub(r'{{[^{}]*}}','',body)
+            raw=body.encode();self.send_response(200);self.send_header('Content-Type','text/html; charset=utf-8');self.send_header('Content-Length',str(len(raw)));self.end_headers();self.wfile.write(raw)
+        elif path.startswith('/public/'): super().do_GET()
+        elif path.startswith('/learn/lesson/'): self.send_error(404)
+        else: self.send_error(404)
+    def log_message(self,*a): pass
+server=None
+if args.live: base='http://127.0.0.1:9080'
+else:
+    server=http.server.ThreadingHTTPServer(('127.0.0.1',0),Fixture);threading.Thread(target=server.serve_forever,daemon=True).start();base='http://127.0.0.1:'+str(server.server_port)
+try:
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_BIN'),args=['--no-sandbox'])
+        page=browser.new_page(viewport={'width':1280,'height':900})
+        errors=[];page.on('pageerror',lambda e: errors.append(str(e)))
+        page.goto(base+'/')
+        page.evaluate("window.shellMarker=123; window.headerNode=document.querySelector('.mast')")
+        def assert_shell(path):
+            expect(page).to_have_url(base+path)
+            page.wait_for_function("document.getElementById('main').getAttribute('aria-busy') === 'false'")
+            assert page.evaluate("window.shellMarker===123 && document.querySelector('.mast')===window.headerNode")
+            expect(page.locator('link[rel=canonical]')).to_have_attribute('href',ORIGIN+path)
+        page.locator('.nav-learn').click();assert_shell('/learn')
+        expect(page.locator('[data-learn-count]')).to_have_text('0 of 50 lessons completed')
+        expect(page.locator('[data-learn-link]')).to_have_count(50)
+        page.locator('[data-learn-link="03"]').click();assert_shell('/learn/lesson/03')
+        expect(page.locator('[data-learn-step-status]')).to_have_text('Step 1 / 3')
+        page.locator('[data-learn-next]').click();expect(page.locator('[data-learn-step-status]')).to_have_text('Step 2 / 3')
+        page.locator('[data-learn-next]').click();expect(page.locator('[data-learn-frame="2"]')).to_contain_text('Alex')
+        page.locator('[data-learn-complete]').click();expect(page.locator('[data-learn-complete]')).to_have_attribute('aria-pressed','true')
+        page.go_back();assert_shell('/learn');expect(page.locator('[data-learn-count]')).to_have_text('1 of 50 lessons completed')
+        page.go_forward();assert_shell('/learn/lesson/03');expect(page.locator('[data-learn-complete]')).to_have_attribute('aria-pressed','true')
+        page.locator('.nav-build summary').click();page.locator('.nav-menu a[href="/academy"]').click();assert_shell('/academy')
+        expect(page.locator('#academy-progress-text')).to_have_text('0 of 50 lessons completed')
+        page.locator('[data-lesson-link="install"]').click();assert_shell('/academy/install');expect(page.locator('#academy-complete')).to_be_visible()
+        page.locator('.nav-engineering').click();assert_shell('/engineering')
+        page.locator('main a[href="/engineering/readiness"]').first.click();assert_shell('/engineering/readiness')
+        expect(page.locator('#readiness-reset')).to_be_visible()
+        page.locator('.nav-build summary').click();page.locator('.nav-menu a[href="/lab"]').click();assert_shell('/lab')
+        expect(page.locator('#lab-step')).to_contain_text('1 /')
+        page.locator('#lab-next').click();expect(page.locator('#lab-step')).to_contain_text('2 /')
+        page.locator('.nav-learn').click();assert_shell('/learn');expect(page.locator('[data-learn-count]')).to_have_text('1 of 50 lessons completed')
+        page.locator('.nav-reference').click();assert_shell('/reference')
+        assert not errors,errors
+        for width in (360,390,768,1280):
+            page.set_viewport_size({'width':width,'height':850})
+            page.goto(base+'/learn/lesson/03')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),f'horizontal overflow at {width}'
+            page.locator('.nav-build summary').click();expect(page.locator('.nav-menu a[href="/academy"]')).to_be_visible()
+            page.keyboard.press('Escape')
+        plain=browser.new_page(java_script_enabled=False,viewport={'width':390,'height':850})
+        plain.goto(base+'/learn')
+        expect(plain.locator('[data-learn-link]')).to_have_count(50)
+        plain.locator('[data-learn-link="03"]').click()
+        expect(plain.locator('h1')).to_have_text('Remember a value')
+        plain.locator('[data-learn-frame="2"] summary').click();expect(plain.locator('[data-learn-frame="2"] .utility-output')).to_contain_text('Alex')
+        plain.locator('.learn-answer summary').click();expect(plain.locator('.learn-answer p')).to_be_visible()
+        browser.close()
+        print('PASS: navigation, metadata, back/forward, both courses, checklist, lab, mobile widths and no-JS lessons')
+finally:
+    if server: server.shutdown()

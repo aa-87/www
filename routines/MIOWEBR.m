@@ -147,6 +147,57 @@ CAT(A)
  SET A(136,"template")="util-base64url",A(136,"path")="/utilities/base64url"
  SET A(137,"template")="util-forms",A(137,"path")="/utilities/forms"
  SET A(138,"template")="util-helpers",A(138,"path")="/utilities/helpers"
+ SET A(139,"template")="learn",A(139,"path")="/learn"
+ SET A(140,"template")="learn-01",A(140,"path")="/learn/lesson/01"
+ SET A(141,"template")="learn-02",A(141,"path")="/learn/lesson/02"
+ SET A(142,"template")="learn-03",A(142,"path")="/learn/lesson/03"
+ SET A(143,"template")="learn-04",A(143,"path")="/learn/lesson/04"
+ SET A(144,"template")="learn-05",A(144,"path")="/learn/lesson/05"
+ SET A(145,"template")="learn-06",A(145,"path")="/learn/lesson/06"
+ SET A(146,"template")="learn-07",A(146,"path")="/learn/lesson/07"
+ SET A(147,"template")="learn-08",A(147,"path")="/learn/lesson/08"
+ SET A(148,"template")="learn-09",A(148,"path")="/learn/lesson/09"
+ SET A(149,"template")="learn-10",A(149,"path")="/learn/lesson/10"
+ SET A(150,"template")="learn-11",A(150,"path")="/learn/lesson/11"
+ SET A(151,"template")="learn-12",A(151,"path")="/learn/lesson/12"
+ SET A(152,"template")="learn-13",A(152,"path")="/learn/lesson/13"
+ SET A(153,"template")="learn-14",A(153,"path")="/learn/lesson/14"
+ SET A(154,"template")="learn-15",A(154,"path")="/learn/lesson/15"
+ SET A(155,"template")="learn-16",A(155,"path")="/learn/lesson/16"
+ SET A(156,"template")="learn-17",A(156,"path")="/learn/lesson/17"
+ SET A(157,"template")="learn-18",A(157,"path")="/learn/lesson/18"
+ SET A(158,"template")="learn-19",A(158,"path")="/learn/lesson/19"
+ SET A(159,"template")="learn-20",A(159,"path")="/learn/lesson/20"
+ SET A(160,"template")="learn-21",A(160,"path")="/learn/lesson/21"
+ SET A(161,"template")="learn-22",A(161,"path")="/learn/lesson/22"
+ SET A(162,"template")="learn-23",A(162,"path")="/learn/lesson/23"
+ SET A(163,"template")="learn-24",A(163,"path")="/learn/lesson/24"
+ SET A(164,"template")="learn-25",A(164,"path")="/learn/lesson/25"
+ SET A(165,"template")="learn-26",A(165,"path")="/learn/lesson/26"
+ SET A(166,"template")="learn-27",A(166,"path")="/learn/lesson/27"
+ SET A(167,"template")="learn-28",A(167,"path")="/learn/lesson/28"
+ SET A(168,"template")="learn-29",A(168,"path")="/learn/lesson/29"
+ SET A(169,"template")="learn-30",A(169,"path")="/learn/lesson/30"
+ SET A(170,"template")="learn-31",A(170,"path")="/learn/lesson/31"
+ SET A(171,"template")="learn-32",A(171,"path")="/learn/lesson/32"
+ SET A(172,"template")="learn-33",A(172,"path")="/learn/lesson/33"
+ SET A(173,"template")="learn-34",A(173,"path")="/learn/lesson/34"
+ SET A(174,"template")="learn-35",A(174,"path")="/learn/lesson/35"
+ SET A(175,"template")="learn-36",A(175,"path")="/learn/lesson/36"
+ SET A(176,"template")="learn-37",A(176,"path")="/learn/lesson/37"
+ SET A(177,"template")="learn-38",A(177,"path")="/learn/lesson/38"
+ SET A(178,"template")="learn-39",A(178,"path")="/learn/lesson/39"
+ SET A(179,"template")="learn-40",A(179,"path")="/learn/lesson/40"
+ SET A(180,"template")="learn-41",A(180,"path")="/learn/lesson/41"
+ SET A(181,"template")="learn-42",A(181,"path")="/learn/lesson/42"
+ SET A(182,"template")="learn-43",A(182,"path")="/learn/lesson/43"
+ SET A(183,"template")="learn-44",A(183,"path")="/learn/lesson/44"
+ SET A(184,"template")="learn-45",A(184,"path")="/learn/lesson/45"
+ SET A(185,"template")="learn-46",A(185,"path")="/learn/lesson/46"
+ SET A(186,"template")="learn-47",A(186,"path")="/learn/lesson/47"
+ SET A(187,"template")="learn-48",A(187,"path")="/learn/lesson/48"
+ SET A(188,"template")="learn-49",A(188,"path")="/learn/lesson/49"
+ SET A(189,"template")="learn-50",A(189,"path")="/learn/lesson/50"
  QUIT
 META(NAME,DATA)
  NEW A,I,P
@@ -156,6 +207,7 @@ META(NAME,DATA)
  FOR  SET I=$ORDER(A(I)) QUIT:'I  QUIT:P'=""  IF NAME=A(I,"template") SET P=A(I,"path")
  IF P="" SET DATA("noindex")=1 QUIT
  SET DATA("canonical")="https://mumps.io"_P
+ SET DATA("description")=$$DESC^MIOWEBSEO(NAME,$GET(DATA("description")))
  QUIT
 PRIVACY(DEV,CONF,REQ,CTX)
  DO PAGE^MIOWEB(.DEV,.CONF,.CTX,"privacy","Privacy and local preferences","How MUMPS.IO handles browser preferences and deployment data")
@@ -206,13 +258,14 @@ CONTEXT(OUT,FULL)
  SET OUT=OUT_"> Developer portal for MIOWS, the native HTTP/1.1 and WebSocket server for YottaDB M developers."_$CHAR(10)
  SET OUT=OUT_""_$CHAR(10)
  SET OUT=OUT_"Website version: 1.0. Upstream source pin: 89eddb3a664b3e3e8f6f957beb4a71d4b0511555."_$CHAR(10)
- SET OUT=OUT_"Audience: intermediate and advanced M developers."_$CHAR(10)
+ SET OUT=OUT_"Audience: first-time programmers and experienced M developers."_$CHAR(10)
  SET OUT=OUT_""_$CHAR(10)
  SET OUT=OUT_"## Core resources"_$CHAR(10)
  SET OUT=OUT_"- [Getting started](https://mumps.io/start): installation and first application."_$CHAR(10)
  SET OUT=OUT_"- [Documentation](https://mumps.io/guide): 16 pinned technical guides."_$CHAR(10)
  SET OUT=OUT_"- [API reference](https://mumps.io/reference): 35 entries and shared array contracts."_$CHAR(10)
- SET OUT=OUT_"- [Academy](https://mumps.io/academy): 50 lessons across eight modules."_$CHAR(10)
+ SET OUT=OUT_"- [Learn MUMPS](https://mumps.io/learn): 50 beginner lessons in M, guided terminal traces and exercises; no MIOWS required."_$CHAR(10)
+ SET OUT=OUT_"- [Developer Academy](https://mumps.io/academy): 50 MIOWS lessons across eight modules."_$CHAR(10)
  SET OUT=OUT_"- [Laboratory](https://mumps.io/lab): bounded native demonstrations."_$CHAR(10)
  SET OUT=OUT_"- [Applications](https://mumps.io/examples): examples and downloadable starter."_$CHAR(10)
  SET OUT=OUT_"- [Engineering](https://mumps.io/engineering): dated CI evidence, compatibility and deployment guidance."_$CHAR(10)
@@ -375,4 +428,56 @@ CONTEXT(OUT,FULL)
  SET OUT=OUT_"- https://mumps.io/reference/contracts"_$CHAR(10)
  SET OUT=OUT_""_$CHAR(10)
  SET OUT=OUT_"This is a navigation and interface summary, not a replacement for the complete upstream source or documentation."_$CHAR(10)
+ SET OUT=OUT_""_$CHAR(10)
+ SET OUT=OUT_"## Learn MUMPS beginner curriculum"_$CHAR(10)
+ SET OUT=OUT_"- Your first instruction: https://mumps.io/learn/lesson/01"_$CHAR(10)
+ SET OUT=OUT_"- Values and quotation marks: https://mumps.io/learn/lesson/02"_$CHAR(10)
+ SET OUT=OUT_"- Remember a value: https://mumps.io/learn/lesson/03"_$CHAR(10)
+ SET OUT=OUT_"- Change information: https://mumps.io/learn/lesson/04"_$CHAR(10)
+ SET OUT=OUT_"- Calculate with expressions: https://mumps.io/learn/lesson/05"_$CHAR(10)
+ SET OUT=OUT_"- Receive information: https://mumps.io/learn/lesson/06"_$CHAR(10)
+ SET OUT=OUT_"- Ask a question: https://mumps.io/learn/lesson/07"_$CHAR(10)
+ SET OUT=OUT_"- Make a decision: https://mumps.io/learn/lesson/08"_$CHAR(10)
+ SET OUT=OUT_"- Repeat an instruction: https://mumps.io/learn/lesson/09"_$CHAR(10)
+ SET OUT=OUT_"- Your first saved routine: https://mumps.io/learn/lesson/10"_$CHAR(10)
+ SET OUT=OUT_"- Give information an address: https://mumps.io/learn/lesson/11"_$CHAR(10)
+ SET OUT=OUT_"- Build a tree of information: https://mumps.io/learn/lesson/12"_$CHAR(10)
+ SET OUT=OUT_"- Leave room for missing information: https://mumps.io/learn/lesson/13"_$CHAR(10)
+ SET OUT=OUT_"- Remove a branch: https://mumps.io/learn/lesson/14"_$CHAR(10)
+ SET OUT=OUT_"- Inspect a node: https://mumps.io/learn/lesson/15"_$CHAR(10)
+ SET OUT=OUT_"- Read an optional value: https://mumps.io/learn/lesson/16"_$CHAR(10)
+ SET OUT=OUT_"- Visit keys in order: https://mumps.io/learn/lesson/17"_$CHAR(10)
+ SET OUT=OUT_"- Two kinds of memory: https://mumps.io/learn/lesson/18"_$CHAR(10)
+ SET OUT=OUT_"- Remember between processes: https://mumps.io/learn/lesson/19"_$CHAR(10)
+ SET OUT=OUT_"- Build a contact directory: https://mumps.io/learn/lesson/20"_$CHAR(10)
+ SET OUT=OUT_"- Call a named block: https://mumps.io/learn/lesson/21"_$CHAR(10)
+ SET OUT=OUT_"- See the call stack: https://mumps.io/learn/lesson/22"_$CHAR(10)
+ SET OUT=OUT_"- Share a local variable: https://mumps.io/learn/lesson/23"_$CHAR(10)
+ SET OUT=OUT_"- Protect a caller's value: https://mumps.io/learn/lesson/24"_$CHAR(10)
+ SET OUT=OUT_"- Give a routine an argument: https://mumps.io/learn/lesson/25"_$CHAR(10)
+ SET OUT=OUT_"- Let a routine update a variable: https://mumps.io/learn/lesson/26"_$CHAR(10)
+ SET OUT=OUT_"- Return an answer: https://mumps.io/learn/lesson/27"_$CHAR(10)
+ SET OUT=OUT_"- Compose small functions: https://mumps.io/learn/lesson/28"_$CHAR(10)
+ SET OUT=OUT_"- Find and repair a mistake: https://mumps.io/learn/lesson/29"_$CHAR(10)
+ SET OUT=OUT_"- Build a reusable calculator: https://mumps.io/learn/lesson/30"_$CHAR(10)
+ SET OUT=OUT_"- Count the characters: https://mumps.io/learn/lesson/31"_$CHAR(10)
+ SET OUT=OUT_"- Select characters by position: https://mumps.io/learn/lesson/32"_$CHAR(10)
+ SET OUT=OUT_"- Locate a word: https://mumps.io/learn/lesson/33"_$CHAR(10)
+ SET OUT=OUT_"- Separate a record into fields: https://mumps.io/learn/lesson/34"_$CHAR(10)
+ SET OUT=OUT_"- Count and visit fields: https://mumps.io/learn/lesson/35"_$CHAR(10)
+ SET OUT=OUT_"- Update part of a record: https://mumps.io/learn/lesson/36"_$CHAR(10)
+ SET OUT=OUT_"- Transform characters: https://mumps.io/learn/lesson/37"_$CHAR(10)
+ SET OUT=OUT_"- Choose a value: https://mumps.io/learn/lesson/38"_$CHAR(10)
+ SET OUT=OUT_"- Recognize a format: https://mumps.io/learn/lesson/39"_$CHAR(10)
+ SET OUT=OUT_"- Build a record formatter: https://mumps.io/learn/lesson/40"_$CHAR(10)
+ SET OUT=OUT_"- Design a record: https://mumps.io/learn/lesson/41"_$CHAR(10)
+ SET OUT=OUT_"- Create a record safely: https://mumps.io/learn/lesson/42"_$CHAR(10)
+ SET OUT=OUT_"- Retrieve a record: https://mumps.io/learn/lesson/43"_$CHAR(10)
+ SET OUT=OUT_"- Update and delete deliberately: https://mumps.io/learn/lesson/44"_$CHAR(10)
+ SET OUT=OUT_"- Validate before writing: https://mumps.io/learn/lesson/45"_$CHAR(10)
+ SET OUT=OUT_"- Separate responsibilities: https://mumps.io/learn/lesson/46"_$CHAR(10)
+ SET OUT=OUT_"- Coordinate competing processes: https://mumps.io/learn/lesson/47"_$CHAR(10)
+ SET OUT=OUT_"- Commit related changes together: https://mumps.io/learn/lesson/48"_$CHAR(10)
+ SET OUT=OUT_"- Test a contract: https://mumps.io/learn/lesson/49"_$CHAR(10)
+ SET OUT=OUT_"- Build a persistent journal: https://mumps.io/learn/lesson/50"_$CHAR(10)
  QUIT

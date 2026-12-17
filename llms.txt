@@ -3,13 +3,14 @@
 > Developer portal for MIOWS, the native HTTP/1.1 and WebSocket server for YottaDB M developers.
 
 Website version: 1.0. Upstream source pin: 89eddb3a664b3e3e8f6f957beb4a71d4b0511555.
-Audience: intermediate and advanced M developers.
+Audience: first-time programmers and experienced M developers.
 
 ## Core resources
 - [Getting started](https://mumps.io/start): installation and first application.
 - [Documentation](https://mumps.io/guide): 16 pinned technical guides.
 - [API reference](https://mumps.io/reference): 35 entries and shared array contracts.
-- [Academy](https://mumps.io/academy): 50 lessons across eight modules.
+- [Learn MUMPS](https://mumps.io/learn): 50 beginner lessons in M, guided terminal traces and exercises; no MIOWS required.
+- [Developer Academy](https://mumps.io/academy): 50 MIOWS lessons across eight modules.
 - [Laboratory](https://mumps.io/lab): bounded native demonstrations.
 - [Applications](https://mumps.io/examples): examples and downloadable starter.
 - [Engineering](https://mumps.io/engineering): dated CI evidence, compatibility and deployment guidance.

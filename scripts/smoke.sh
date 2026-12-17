@@ -159,7 +159,7 @@ grep -Fq 'rel="canonical" href="https://mumps.io/"' "$tmp/home"
 grep -Fq 'property="og:title"' "$tmp/home"
 grep -Fq 'Developer portal / 1.0' "$tmp/home"
 curl -fsS --max-time 10 "$base/sitemap.xml" > "$tmp/sitemap"
-test "$(grep -o '<loc>' "$tmp/sitemap" | wc -l)" -eq 138
+test "$(grep -o '<loc>' "$tmp/sitemap" | wc -l)" -eq 189
 curl -fsS --max-time 10 "$base/robots.txt" | grep -F 'Sitemap: https://mumps.io/sitemap.xml' >/dev/null
 curl -fsS --max-time 10 "$base/llms.txt" | grep -F 'Website version: 1.0' >/dev/null
 curl -fsS --max-time 10 "$base/llms-full.txt" | grep -F '/academy/capstone' >/dev/null

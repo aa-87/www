@@ -7,6 +7,7 @@ import pathlib
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -26,17 +27,27 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids, self.links, self.canon, self.h1 = [], [], [], 0
         self.main = 0
+        self.meta, self.title, self.in_title = {}, "", False
         self.feed(html)
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if "id" in a: self.ids.append(a["id"])
         if tag == "h1": self.h1 += 1
         if tag == "main": self.main += 1
+        if tag == "title": self.in_title = True
+        if tag == "meta":
+            key = a.get("name") or a.get("property")
+            if key: self.meta[key] = a.get("content", "")
         if tag == "link" and a.get("rel") == "canonical": self.canon.append(a.get("href"))
         if tag in ("a", "link", "script", "img", "form"):
             u = a.get("href") or a.get("src") or a.get("action")
             if u: self.links.append(u)
         if tag == "img": check("alt" in a, "image missing alt: " + str(a.get("src")))
+
+    def handle_endtag(self, tag):
+        if tag == "title": self.in_title = False
+    def handle_data(self, data):
+        if self.in_title: self.title += data
 
 def expand(name, stack=()):
     if name in stack:
@@ -65,7 +76,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true", help="check private loopback server on port 9080")
     args = parser.parse_args()
-    check(len(PAGES)==len(manifest["pages"])==138, "page count or duplicate route")
+    check(len(PAGES)==len(manifest["pages"])==189, "page count or duplicate route")
     catalog = (ROOT/"routines/MIOWEBR.m").read_text()
     actual = re.findall(r'SET A\(\d+,"template"\)="([^"]+)",A\(\d+,"path"\)="([^"]+)"', catalog)
     check(dict((p,t) for t,p in actual)==PAGES and len(actual)==len(PAGES), "M catalog drift")
@@ -79,6 +90,12 @@ def main():
         check(page.main==1, path+" expected one main")
         check(len(page.ids)==len(set(page.ids)), path+" duplicate id")
     check_links(pages)
+    learn_source = expand("learn")
+    check(len(re.findall(r'data-learn-link="\d{2}"',learn_source))==50, "beginner course index")
+    for i in range(1,51):
+        lesson = expand(f"learn-{i:02}")
+        check("Expected terminal output" in lesson and "Reveal answer" in lesson and "Try it yourself" in lesson, f"lesson {i} incomplete")
+        check(f'/learn/lesson/{i:02}' in (ROOT/"llms-full.txt").read_text(),f"lesson {i} missing context")
     if args.live:
         base = "http://127.0.0.1:9080"
         def get(path):
@@ -98,7 +115,22 @@ def main():
             check(page.canon==[ORIGIN+path], path+" canonical mismatch")
             check(page.h1==1 and page.main==1, path+" rendered structure")
             check(len(page.ids)==len(set(page.ids)), path+" duplicate rendered id")
+            check(bool(page.title.strip()) and page.title.endswith(" | MUMPS.IO"), path+" missing title")
+            description = page.meta.get("description", "")
+            check(20 <= len(description) <= 160, path+" missing or unbounded description")
+            check(page.meta.get("og:title")==page.title==page.meta.get("twitter:title"), path+" social title mismatch")
+            check(page.meta.get("og:description")==description==page.meta.get("twitter:description"), path+" social description mismatch")
+            check(page.meta.get("og:url")==ORIGIN+path, path+" social URL mismatch")
+            check("noindex" not in page.meta.get("robots",""), path+" canonical page noindex")
+        descriptions = collections.Counter(p.meta.get("description") for p in rendered.values())
+        check(all(n==1 for n in descriptions.values()), "duplicate canonical descriptions")
         check_links(rendered, True)
+        for invalid in ("/learn/lesson/00", "/learn/lesson/51", "/learn/lesson/1", "/learn/lesson/not-a-lesson"):
+            try:
+                get(invalid)
+                check(False, invalid+" should return 404")
+            except urllib.error.HTTPError as exc:
+                check(exc.code==404, invalid+" should return 404")
         for path in ("/search?q=MIOTPL","/reference?q=MIOTPL","/examples/live/blog","/examples/live/contacts"):
             body,_ = get(path)
             check('content="noindex, follow"' in body, path+" missing noindex")

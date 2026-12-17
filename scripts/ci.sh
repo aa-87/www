@@ -6,6 +6,8 @@ pin=89eddb3a664b3e3e8f6f957beb4a71d4b0511555
 mkdir -p test-results
 python3 scripts/audit.py | tee test-results/audit.log
 python3 scripts/build-utilities.py --check
+python3 scripts/build-learn.py --check
+python3 scripts/build-seo.py --check
 bash -n scripts/smoke.sh scripts/smoke-utilities.sh
 python3 -m py_compile scripts/audit.py scripts/benchmark.py
 for js in public/*.js; do node --check "$js"; done
@@ -35,6 +37,7 @@ set -u
 [[ "${ydb_gbldir:-}" == "$work/"* ]] || { echo "Refusing non-isolated database"; exit 2; }
 export ydb_routines="$work/site/routines ${ydb_routines:-}"
 export gtmroutines="$ydb_routines"
+MIO_LEARNING_DATABASE=YES node "$root/scripts/test-learn-native.cjs" | tee "$root/test-results/learn-native.log"
 yottadb -version
 printf 'Character mode: %s\n' "${ydb_chset:-M}"
 : > "$root/test-results/compile.log"
@@ -61,6 +64,6 @@ done
 curl -fsS --max-time 5 http://127.0.0.1:9080/ >/dev/null
 # Rate limits are part of the server; pace full-site checks with a conservative pause.
 bash scripts/smoke-utilities.sh 2>&1 | tee "$root/test-results/utilities-http.log"
-MIO_UTILITIES_CHECKED=1 bash scripts/smoke.sh 2>&1 | tee "$root/test-results/smoke.log"
 python3 scripts/audit.py --live | tee "$root/test-results/live-audit.log"
+MIO_UTILITIES_CHECKED=1 bash scripts/smoke.sh 2>&1 | tee "$root/test-results/smoke.log"
 echo "PASS: portal release checks"

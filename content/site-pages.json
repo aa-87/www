@@ -553,6 +553,210 @@
     {
       "template": "util-helpers",
       "path": "/utilities/helpers"
+    },
+    {
+      "template": "learn",
+      "path": "/learn"
+    },
+    {
+      "template": "learn-01",
+      "path": "/learn/lesson/01"
+    },
+    {
+      "template": "learn-02",
+      "path": "/learn/lesson/02"
+    },
+    {
+      "template": "learn-03",
+      "path": "/learn/lesson/03"
+    },
+    {
+      "template": "learn-04",
+      "path": "/learn/lesson/04"
+    },
+    {
+      "template": "learn-05",
+      "path": "/learn/lesson/05"
+    },
+    {
+      "template": "learn-06",
+      "path": "/learn/lesson/06"
+    },
+    {
+      "template": "learn-07",
+      "path": "/learn/lesson/07"
+    },
+    {
+      "template": "learn-08",
+      "path": "/learn/lesson/08"
+    },
+    {
+      "template": "learn-09",
+      "path": "/learn/lesson/09"
+    },
+    {
+      "template": "learn-10",
+      "path": "/learn/lesson/10"
+    },
+    {
+      "template": "learn-11",
+      "path": "/learn/lesson/11"
+    },
+    {
+      "template": "learn-12",
+      "path": "/learn/lesson/12"
+    },
+    {
+      "template": "learn-13",
+      "path": "/learn/lesson/13"
+    },
+    {
+      "template": "learn-14",
+      "path": "/learn/lesson/14"
+    },
+    {
+      "template": "learn-15",
+      "path": "/learn/lesson/15"
+    },
+    {
+      "template": "learn-16",
+      "path": "/learn/lesson/16"
+    },
+    {
+      "template": "learn-17",
+      "path": "/learn/lesson/17"
+    },
+    {
+      "template": "learn-18",
+      "path": "/learn/lesson/18"
+    },
+    {
+      "template": "learn-19",
+      "path": "/learn/lesson/19"
+    },
+    {
+      "template": "learn-20",
+      "path": "/learn/lesson/20"
+    },
+    {
+      "template": "learn-21",
+      "path": "/learn/lesson/21"
+    },
+    {
+      "template": "learn-22",
+      "path": "/learn/lesson/22"
+    },
+    {
+      "template": "learn-23",
+      "path": "/learn/lesson/23"
+    },
+    {
+      "template": "learn-24",
+      "path": "/learn/lesson/24"
+    },
+    {
+      "template": "learn-25",
+      "path": "/learn/lesson/25"
+    },
+    {
+      "template": "learn-26",
+      "path": "/learn/lesson/26"
+    },
+    {
+      "template": "learn-27",
+      "path": "/learn/lesson/27"
+    },
+    {
+      "template": "learn-28",
+      "path": "/learn/lesson/28"
+    },
+    {
+      "template": "learn-29",
+      "path": "/learn/lesson/29"
+    },
+    {
+      "template": "learn-30",
+      "path": "/learn/lesson/30"
+    },
+    {
+      "template": "learn-31",
+      "path": "/learn/lesson/31"
+    },
+    {
+      "template": "learn-32",
+      "path": "/learn/lesson/32"
+    },
+    {
+      "template": "learn-33",
+      "path": "/learn/lesson/33"
+    },
+    {
+      "template": "learn-34",
+      "path": "/learn/lesson/34"
+    },
+    {
+      "template": "learn-35",
+      "path": "/learn/lesson/35"
+    },
+    {
+      "template": "learn-36",
+      "path": "/learn/lesson/36"
+    },
+    {
+      "template": "learn-37",
+      "path": "/learn/lesson/37"
+    },
+    {
+      "template": "learn-38",
+      "path": "/learn/lesson/38"
+    },
+    {
+      "template": "learn-39",
+      "path": "/learn/lesson/39"
+    },
+    {
+      "template": "learn-40",
+      "path": "/learn/lesson/40"
+    },
+    {
+      "template": "learn-41",
+      "path": "/learn/lesson/41"
+    },
+    {
+      "template": "learn-42",
+      "path": "/learn/lesson/42"
+    },
+    {
+      "template": "learn-43",
+      "path": "/learn/lesson/43"
+    },
+    {
+      "template": "learn-44",
+      "path": "/learn/lesson/44"
+    },
+    {
+      "template": "learn-45",
+      "path": "/learn/lesson/45"
+    },
+    {
+      "template": "learn-46",
+      "path": "/learn/lesson/46"
+    },
+    {
+      "template": "learn-47",
+      "path": "/learn/lesson/47"
+    },
+    {
+      "template": "learn-48",
+      "path": "/learn/lesson/48"
+    },
+    {
+      "template": "learn-49",
+      "path": "/learn/lesson/49"
+    },
+    {
+      "template": "learn-50",
+      "path": "/learn/lesson/50"
     }
   ]
 }

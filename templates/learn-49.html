@@ -1,0 +1,19 @@
+{{> head}}
+<nav class="learn-crumb" aria-label="Breadcrumb"><a href="/learn">Learn MUMPS</a> / <a href="/learn#module-5">Complete application development</a> / Lesson 49</nav>
+<section class="learn-lesson docbody" data-learn-lesson="49"><header class="learn-lesson-head"><p class="eyebrow">LESSON 49 / 50 &middot; Testing &middot; 12 MIN</p><h1>Test a contract</h1><p class="lead">Compare expected and observed outcomes.</p><p>A test supplies a known input and checks the result. Include valid input, boundary cases and rejected input. Save as SSTCHECK.m.</p></header>
+<h2>Follow the code</h2><p>Predict the output before advancing each step. Then try the exercise in your own disposable learning environment.</p><p class="note">Save this listing as <code>SSTCHECK.m</code> and run <code>yottadb -run ^SSTCHECK</code> from your local shell.</p>
+<div class="learn-trace"><div class="learn-code"><div class="terminalbar"><span>M / example</span><span>Read-only</span></div><pre><code><span data-learn-line="0" class="learn-code-line">SSTCHECK</span>
+<span data-learn-line="1" class="learn-code-line"> WRITE $$valid(&quot;J001&quot;)=1,!</span>
+<span data-learn-line="2" class="learn-code-line"> WRITE $$valid(&quot;J01&quot;)=0,!</span>
+<span data-learn-line="3" class="learn-code-line"> QUIT</span>
+<span data-learn-line="4" class="learn-code-line">valid(id)</span>
+<span data-learn-line="5" class="learn-code-line"> QUIT id?1&quot;J&quot;3N</span></code></pre></div><div class="learn-trace-output"><div class="learn-step-controls" data-learn-step-controls hidden><button type="button" data-learn-prev>Previous step</button><span data-learn-step-status aria-live="polite"></span><button type="button" data-learn-next>Next step</button></div><details class="learn-frame" data-learn-frame="0" data-learn-line-index="1" open><summary>Step 1 &middot; The valid identifier produces true.</summary><div class="terminal"><div class="terminalbar"><span>Expected terminal output</span><span>Step 1/2</span></div><pre class="utility-output"><code>1
+</code></pre></div><p class="note">No variables in this snapshot.</p></details><details class="learn-frame" data-learn-frame="1" data-learn-line-index="2"><summary>Step 2 &middot; The invalid identifier is correctly rejected.</summary><div class="terminal"><div class="terminalbar"><span>Expected terminal output</span><span>Step 2/2</span></div><pre class="utility-output"><code>1
+1
+</code></pre></div><p class="note">No variables in this snapshot.</p></details></div></div><p class="note">Guided trace, not a live execution. Snapshots represent the example's intended state.</p>
+<h2>Check your understanding</h2><p><strong>What does 1 in the second output mean?</strong></p><ol><li>The invalid ID was accepted</li><li>The rejection matched the expectation</li><li>The test was skipped</li></ol><details class="learn-answer"><summary>Reveal answer</summary><p><strong>The rejection matched the expectation.</strong> A test can pass by correctly rejecting invalid input.</p></details>
+<h2>Try it yourself</h2><p>Add a test for a lowercase j.</p><p>Use a disposable learning database for global writes, deletes, transactions or locks. <a href="/learn#setup">Local setup</a> &middot; <a href="https://docs.yottadb.com/ProgrammersGuide/langfeat.html">YottaDB reference</a></p>
+<div class="learn-completion"><button type="button" data-learn-complete hidden>Mark lesson complete</button><p class="note" data-learn-lesson-status aria-live="polite"></p></div>
+<nav class="actions learn-next" aria-label="Lesson navigation"><a class="secondary" href="/learn/lesson/48">&#8592; Previous lesson</a><a class="secondary" href="/learn">All lessons</a><a class="primary" href="/learn/lesson/50">Next lesson &#8594;</a></nav></section>
+<script src="/public/learn.js" defer></script>
+{{> foot}}

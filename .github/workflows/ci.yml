@@ -28,3 +28,15 @@ jobs:
           name: portal-verification
           path: test-results/*.log
           if-no-files-found: warn
+
+  browser:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install test-only browser dependencies
+        run: |
+          python3 -m pip install playwright==1.51.1
+          python3 -m playwright install --with-deps chromium
+      - name: Test SSR shell and progressive navigation
+        run: python3 scripts/test-browser.py

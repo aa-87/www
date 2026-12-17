@@ -1,5 +1,11 @@
 # Website changelog
 
+## Pre-release 1.0 refinements
+
+- Add the standalone 50-lesson Learn MUMPS course and simplify primary navigation.
+- Progressively enhance SSR navigation, browser history and metadata updates without a client router or new runtime dependencies.
+- Expand the canonical sitemap and unique page descriptions.
+
 ## 1.0
 - Release discovery: canonical URLs, social metadata, sitemap, robots and portal LLM context.
 - Privacy notice and accessibility refinements.

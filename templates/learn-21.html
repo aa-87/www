@@ -1,0 +1,30 @@
+{{> head}}
+<nav class="learn-crumb" aria-label="Breadcrumb"><a href="/learn">Learn MUMPS</a> / <a href="/learn#module-3">Program construction</a> / Lesson 21</nav>
+<section class="learn-lesson docbody" data-learn-lesson="21"><header class="learn-lesson-head"><p class="eyebrow">LESSON 21 / 50 &middot; DO / QUIT &middot; 10 MIN</p><h1>Call a named block</h1><p class="lead">Follow a subroutine call and return.</p><p>A label names an entry point in a routine. DO transfers control to that entry point and remembers where to return. QUIT without an argument returns from the call. Save this as SSTCALL.m. The first QUIT prevents execution from falling through into the next label.</p></header>
+<h2>Follow the code</h2><p>Predict the output before advancing each step. Then try the exercise in your own disposable learning environment.</p><p class="note">Save this listing as <code>SSTCALL.m</code> and run <code>yottadb -run ^SSTCALL</code> from your local shell.</p>
+<div class="learn-trace"><div class="learn-code"><div class="terminalbar"><span>M / example</span><span>Read-only</span></div><pre><code><span data-learn-line="0" class="learn-code-line">SSTCALL</span>
+<span data-learn-line="1" class="learn-code-line"> WRITE &quot;Start&quot;,!</span>
+<span data-learn-line="2" class="learn-code-line"> DO greet</span>
+<span data-learn-line="3" class="learn-code-line"> WRITE &quot;End&quot;,!</span>
+<span data-learn-line="4" class="learn-code-line"> QUIT</span>
+<span data-learn-line="5" class="learn-code-line">greet</span>
+<span data-learn-line="6" class="learn-code-line"> WRITE &quot;Hello&quot;,!</span>
+<span data-learn-line="7" class="learn-code-line"> QUIT</span></code></pre></div><div class="learn-trace-output"><div class="learn-step-controls" data-learn-step-controls hidden><button type="button" data-learn-prev>Previous step</button><span data-learn-step-status aria-live="polite"></span><button type="button" data-learn-next>Next step</button></div><details class="learn-frame" data-learn-frame="0" data-learn-line-index="1" open><summary>Step 1 &middot; Begin at the main entry.</summary><div class="terminal"><div class="terminalbar"><span>Expected terminal output</span><span>Step 1/6</span></div><pre class="utility-output"><code>Start
+</code></pre></div><p class="note">No variables in this snapshot.</p></details><details class="learn-frame" data-learn-frame="1" data-learn-line-index="2"><summary>Step 2 &middot; DO remembers the next instruction.</summary><div class="terminal"><div class="terminalbar"><span>Expected terminal output</span><span>Step 2/6</span></div><pre class="utility-output"><code>Start
+</code></pre></div><p class="note">No variables in this snapshot.</p></details><details class="learn-frame" data-learn-frame="2" data-learn-line-index="6"><summary>Step 3 &middot; Execute greet.</summary><div class="terminal"><div class="terminalbar"><span>Expected terminal output</span><span>Step 3/6</span></div><pre class="utility-output"><code>Start
+Hello
+</code></pre></div><p class="note">No variables in this snapshot.</p></details><details class="learn-frame" data-learn-frame="3" data-learn-line-index="7"><summary>Step 4 &middot; Return to the caller.</summary><div class="terminal"><div class="terminalbar"><span>Expected terminal output</span><span>Step 4/6</span></div><pre class="utility-output"><code>Start
+Hello
+</code></pre></div><p class="note">No variables in this snapshot.</p></details><details class="learn-frame" data-learn-frame="4" data-learn-line-index="3"><summary>Step 5 &middot; Resume after DO.</summary><div class="terminal"><div class="terminalbar"><span>Expected terminal output</span><span>Step 5/6</span></div><pre class="utility-output"><code>Start
+Hello
+End
+</code></pre></div><p class="note">No variables in this snapshot.</p></details><details class="learn-frame" data-learn-frame="5" data-learn-line-index="4"><summary>Step 6 &middot; Return from the main routine.</summary><div class="terminal"><div class="terminalbar"><span>Expected terminal output</span><span>Step 6/6</span></div><pre class="utility-output"><code>Start
+Hello
+End
+</code></pre></div><p class="note">No variables in this snapshot.</p></details></div></div><p class="note">Guided trace, not a live execution. Snapshots represent the example's intended state.</p>
+<h2>Check your understanding</h2><p><strong>Where does execution resume after greet returns?</strong></p><ol><li>At the first line</li><li>After DO greet</li><li>At greet again</li></ol><details class="learn-answer"><summary>Reveal answer</summary><p><strong>After DO greet.</strong> DO preserves a return point.</p></details>
+<h2>Try it yourself</h2><p>Add a second greeting call.</p><p>Use a disposable learning database for global writes, deletes, transactions or locks. <a href="/learn#setup">Local setup</a> &middot; <a href="https://docs.yottadb.com/ProgrammersGuide/langfeat.html">YottaDB reference</a></p>
+<div class="learn-completion"><button type="button" data-learn-complete hidden>Mark lesson complete</button><p class="note" data-learn-lesson-status aria-live="polite"></p></div>
+<nav class="actions learn-next" aria-label="Lesson navigation"><a class="secondary" href="/learn/lesson/20">&#8592; Previous lesson</a><a class="secondary" href="/learn">All lessons</a><a class="primary" href="/learn/lesson/22">Next lesson &#8594;</a></nav></section>
+<script src="/public/learn.js" defer></script>
+{{> foot}}

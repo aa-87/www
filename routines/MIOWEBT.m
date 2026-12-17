@@ -18,6 +18,7 @@ MIOWEBT ; Run only in a disposable inactive database
  DO ENGT^MIOWEBGT(.CONF)
  DO RELT^MIOWEBRT(.CONF)
  DO ROUTES^MIOWEBUT(.CONF)
+ DO LEARNT^MIOWEBNT(.CONF)
  WRITE "MIOWEBT complete",!
  QUIT
 DOCST
