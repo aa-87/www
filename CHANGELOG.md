@@ -2,6 +2,8 @@
 
 ## Pre-release 1.0 refinements
 
+- Add Playground to the compact top navigation and turn its WebSocket console into an editable endpoint, connect/send/disconnect workbench with bounded multi-message native echo.
+
 - Add a live native playground with an adapted MIOPLGD editor, JSON codec console, opt-in WebSocket echo and educational HS256 signing and verification. Preserve the five-link header and original fixed laboratory.
 
 - Distinguish the MUMPS programming language from the MIOWS web server with equally prominent homepage pathways, a dedicated canonical /miows product overview, and separate developer topics. Keep the full desktop header on one line.

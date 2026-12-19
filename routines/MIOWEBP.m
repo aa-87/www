@@ -11,8 +11,8 @@ REG(CONF)
  SET ORIGIN=$ZTRNLNM("MIO_PLAYGROUND_WS_ORIGIN")
  SET CONF("playground","origin")=ORIGIN
  IF ORIGIN'="" DO
- . ; The existing lab uses these same limits when enabled.
- . SET CONF("websocket","idleTimeoutSeconds")=5
+ . ; Preserve the fixed lab idle limit if it is also enabled.
+ . SET CONF("websocket","idleTimeoutSeconds")=$SELECT($GET(CONF("lab","wsOrigin"))'="":5,1:15)
  . SET CONF("websocket","maxFrameBytes")=1024
  . SET CONF("websocket","maxMessageBytes")=1024
  . DO WS^MIO("/playground/socket","MESSAGE^MIOWEBP")
@@ -175,5 +175,7 @@ MESSAGE(DEV,CONF,REQ,CTX)
  SET PAY=$GET(CTX("payload"))
  IF PAY=""!($ZLENGTH(PAY)>256)!'$$ASCII^MIOWEBPJ(PAY) DO SENDCLOSE^MIOWS(.DEV,"Invalid message",1008) QUIT
  DO SENDTEXT^MIOWS(.DEV,PAY)
- DO SENDCLOSE^MIOWS(.DEV,"",1000)
+ SET CTX("playground","messages")=+$GET(CTX("playground","messages"))+1
+ IF CTX("playground","messages")>=8 DO SENDCLOSE^MIOWS(.DEV,"Message limit reached",1000) QUIT
+ SET CTX("stop")=0
  QUIT

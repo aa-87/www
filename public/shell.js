@@ -4,7 +4,7 @@
 if(!window.fetch||!window.DOMParser||!window.history.pushState||!window.AbortController)return;
 var main=document.getElementById('main');if(!main)return;
 var paths=/^\/(?:$|(?:learn|developers|miows|playground|start|guide|examples|about|academy|reference|engineering|utilities|docs|lab|privacy|search)(?:\/[^/]+)*)$/;
-var allowed=new Set(['/public/academy.js','/public/engineering.js','/public/lab.js','/public/learn.js','/public/playground.js']);
+var allowed=new Set(['/public/academy.js','/public/engineering.js','/public/lab.js','/public/learn.js','/public/playground.js?v=2']);
 var registry=new Map(),pendingScripts=new Map(),initialized=new WeakMap();
 function currentScripts(root){return Array.from(root.querySelectorAll('script[src], [data-mio-script]')).map(function(s){return s.getAttribute('data-mio-script')||s.getAttribute('src');});}
 function activate(src){

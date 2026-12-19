@@ -37,7 +37,7 @@ done
 # The header revision must be served through both cached and fresh asset URLs.
 for asset in site.css shell.js docs.js; do
   curl -fsS --max-time 10 "$base/public/$asset" > "$tmp/asset-original"
-  revision=playground-1
+  revision=playground-2
   curl -fsS --max-time 10 "$base/public/$asset?v=$revision" > "$tmp/asset-versioned"
   cmp "$tmp/asset-original" "$tmp/asset-versioned"
 done
@@ -148,6 +148,10 @@ test -s "$tmp/academy-js"
 status=$(curl -sS --max-time 10 -o "$tmp/body" -w '%{http_code}' "$base/academy/not-a-lesson")
 test "$status" = 404
 grep -Fxq 'Lesson not found' "$tmp/body"
+# Direct Playground discovery and versioned console.
+grep -Fq 'class="nav-utilities" href="/utilities">Utilities</a><a class="nav-playground" href="/playground">Playground</a><a class="nav-engineering"' "$tmp/home"
+curl -fsS --max-time 10 "$base/public/playground.js?v=2" > "$tmp/playground-js"
+test -s "$tmp/playground-js"
 # Engineering discovery: highlighted nav, hero and all eight resource shortcuts.
 grep -Fq 'class="nav-engineering" href="/engineering">Engineering' "$tmp/home"
 grep -Fq 'class="primary" href="/engineering">Engineering Center' "$tmp/home"

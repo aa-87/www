@@ -11,7 +11,7 @@ class Fixture(http.server.SimpleHTTPRequestHandler):
     def __init__(self,*a,**kw): super().__init__(*a,directory=str(ROOT),**kw)
     def do_GET(self):
         path=urllib.parse.urlsplit(self.path).path
-        if path == '/playground/socket':
+        if path in ('/playground/socket','/playground/socket-fixture'):
             # Test-only real RFC6455 echo fixture. Native WebSockets are separately
             # tested in the isolated YottaDB portal job.
             self.protocol_version="HTTP/1.1"
@@ -25,15 +25,22 @@ class Fixture(http.server.SimpleHTTPRequestHandler):
             self.send_header("Sec-WebSocket-Accept",accept)
             self.end_headers()
             self.connection.settimeout(8)
-            h=self.rfile.read(2)
-            if len(h)!=2 or h[0]!=0x81 or not h[1]&0x80 or h[1]&127>=126:
-                self.close_connection=True;return
-            mask=self.rfile.read(4)
-            payload=bytes(v^mask[i%4] for i,v in enumerate(self.rfile.read(h[1]&127)))
-            self.wfile.write(bytes([0x81,len(payload)])+payload+b"\x88\x02\x03\xe8")
-            self.wfile.flush()
-            # Give Chromium time to acknowledge the close frame.
-            try: self.rfile.read(2)
+            try:
+                for _ in range(8):
+                    h=self.rfile.read(2)
+                    if len(h)!=2 or not h[1]&0x80 or h[1]&127>=126: break
+                    mask=self.rfile.read(4)
+                    payload=bytes(v^mask[i%4] for i,v in enumerate(self.rfile.read(h[1]&127)))
+                    if h[0]==0x88:
+                        self.wfile.write(bytes([0x88,len(payload)])+payload)
+                        self.wfile.flush()
+                        break
+                    if h[0]!=0x81: break
+                    self.wfile.write(bytes([0x81,len(payload)])+payload)
+                    self.wfile.flush()
+                else:
+                    self.wfile.write(b"\x88\x02\x03\xe8")
+                    self.wfile.flush()
             except OSError: pass
             self.close_connection=True
             return
@@ -97,7 +104,8 @@ try:
         page.route('**/playground/socket-status',lambda route:route.fulfill(status=200,content_type='text/plain',body='disabled'))
         page.locator('#live-playground a.primary').click();assert_shell('/playground')
         expect(page.locator('main h1')).to_have_text('Write it. Run it.')
-        expect(page.locator('.nav-developers')).to_have_attribute('aria-current','location')
+        expect(page.locator('.nav-playground')).to_have_attribute('aria-current','page')
+        assert page.locator('.nav-developers').get_attribute('aria-current') is None
         page.wait_for_function("document.querySelector('main').dataset.playReady==='1'")
         page.locator('#play-preset').select_option('invoice')
         assert 'invoice.number' in page.locator('#play-template').input_value()
@@ -118,14 +126,41 @@ try:
         assert page.locator('#play-jwt-token').input_value()!='header.payload.signature'
         page.locator('[data-play-run="jwt-verify"]').click()
         expect(page.locator('#play-jwt-output')).to_have_text('Signature mismatch.')
-        page.locator('#play-ws-send').click()
+        endpoint=base.replace('http','ws',1)+'/playground/socket'
+        server_input=page.locator('#play-ws-server')
+        expect(server_input).to_have_value(endpoint)
+        expect(page.locator('#play-ws-send')).to_be_disabled()
+        server_input.fill('https://example.invalid')
+        page.locator('#play-ws-connect').click()
+        expect(page.locator('#play-ws-status')).to_contain_text('Enter a valid')
+        server_input.fill(endpoint)
+        page.locator('#play-ws-connect').click()
         expect(page.locator('#play-ws-status')).to_have_text('Disabled by operator')
         page.unroute('**/playground/socket-status')
         page.route('**/playground/socket-status',lambda route:route.fulfill(status=200,content_type='text/plain',body='enabled'))
-        page.locator('#play-ws-message').fill('Hello browser fixture')
-        page.locator('#play-ws-send').click()
-        expect(page.locator('#play-ws-output')).to_contain_text('< Hello browser fixture')
+        page.locator('#play-ws-connect').click()
+        expect(page.locator('#play-ws-status')).to_have_text('Connected')
+        expect(server_input).to_be_disabled()
+        expect(page.locator('#play-ws-send')).to_be_enabled()
+        expect(page.locator('#play-ws-output')).not_to_contain_text('Hello from MIOWS!')
+        for message in ('Hello browser fixture','Second message'):
+            page.locator('#play-ws-message').fill(message)
+            page.locator('#play-ws-send').click()
+            expect(page.locator('#play-ws-output')).to_contain_text('< '+message)
+        page.locator('#play-ws-close').click()
         expect(page.locator('#play-ws-status')).to_have_text('Closed normally')
+        expect(page.locator('#play-ws-send')).to_be_disabled()
+        expect(server_input).to_be_enabled()
+        if not args.live:
+            page.route('**/playground/socket-status',lambda route:route.abort())
+            server_input.fill(endpoint+'-fixture')
+            page.locator('#play-ws-connect').click()
+            expect(page.locator('#play-ws-status')).to_have_text('Connected')
+            page.locator('#play-ws-message').fill('Custom endpoint')
+            page.locator('#play-ws-send').click()
+            expect(page.locator('#play-ws-output')).to_contain_text('< Custom endpoint')
+            page.locator('#play-ws-close').click()
+            expect(page.locator('#play-ws-status')).to_have_text('Closed normally')
         for width in (320,390,768,1280):
             page.set_viewport_size({'width':width,'height':850})
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),f'playground overflow at {width}'
@@ -166,7 +201,8 @@ try:
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),f'horizontal overflow at {width}'
             nav=page.locator('.primary-nav')
             links=nav.locator('a')
-            expect(links).to_have_count(5)
+            expect(links).to_have_count(6)
+            assert links.all_text_contents()==["Learn MUMPS","For Developers","API Reference","Utilities","Playground","Engineering"]
             assert nav.locator('details').count()==0
             bounds=[]
             for link in links.all():
@@ -174,7 +210,7 @@ try:
                 box=link.bounding_box()
                 assert 44<=box['height']<=48, (width,box)
                 bounds.append(box)
-            # All five links are on precisely the same line, with no overlap.
+            # All six links are on precisely the same line, with no overlap.
             assert max(b['y'] for b in bounds)-min(b['y'] for b in bounds)<=1,(width,bounds)
             assert all(b['x']-(a['x']+a['width'])>=7 for a,b in zip(bounds,bounds[1:])),(width,bounds)
             fits=nav.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
@@ -203,6 +239,9 @@ try:
             nav.locator('.nav-engineering').click()
             expect(page).to_have_url(base+'/engineering')
             expect(page.locator('main h1')).to_be_in_viewport()
+            nav.locator('.nav-playground').click()
+            expect(page).to_have_url(base+'/playground')
+            expect(page.locator('main h1')).to_have_text('Write it. Run it.')
             page.locator('.nav-developers').click()
             expect(page).to_have_url(base+'/developers')
             page.wait_for_function("document.getElementById('main').getAttribute('aria-busy') === 'false'")

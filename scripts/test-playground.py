@@ -88,13 +88,20 @@ def frame(f):
     if n==126:n=struct.unpack("!H",f.read(2))[0]
     elif n==127:n=struct.unpack("!Q",f.read(8))[0]
     return head[0]&15,f.read(n)
-for origin,op,msg,code in [(BASE,1,b"Hello native MIOWS",1000),("https://untrusted.invalid",1,b"no",1008),(BASE,2,b"binary",1003)]:
+s,f=connect(BASE)
+with s,f:
+    for number in range(8):
+        msg=f"Hello native MIOWS {number+1}".encode()
+        send(s,msg)
+        assert frame(f)==(1,msg)
+    opcode,payload=frame(f)
+    assert opcode==8 and struct.unpack("!H",payload[:2])[0]==1000,(opcode,payload)
+for origin,op,msg,code in [("https://untrusted.invalid",1,b"no",1008),(BASE,2,b"binary",1003),(BASE,1,b"",1008)]:
     time.sleep(.15)
     s,f=connect(origin)
     with s,f:
         send(s,msg,op)
-        if code==1000: assert frame(f)==(1,msg)
         opcode,payload=frame(f)
         assert opcode==8 and struct.unpack("!H",payload[:2])[0]==code,(opcode,payload)
 assert run("template","Still working","{}")=="Still working"
-print("PASS: live MIOTPL, strict JSON gate, native codecs, independent JWT HMAC, claim and tamper checks, real WebSocket echo/origin/binary rejection")
+print("PASS: live MIOTPL, strict JSON gate, native codecs, independent JWT HMAC, claim and tamper checks, real multi-message WebSocket echo/limit/origin/binary rejection")

@@ -2,7 +2,8 @@
 
 Open `/playground` for four independent, real native operations. The existing
 `/lab` is unchanged. The homepage, MIOWS overview, Developer Center, laboratory
-and footer link to the playground without enlarging the primary navigation.
+and footer link to the playground. The primary navigation places Playground
+between Utilities and Engineering on the same compact row.
 Pages are rendered by MIOTPL, retain canonical metadata and work with the
 progressive SSR shell. JavaScript is required for the editable consoles only.
 
@@ -95,10 +96,20 @@ For a disposable localhost instance use `http://127.0.0.1:9080`. Restart the
 site after changing this environment variable. `/playground/socket-status`
 returns enabled/disabled; `/playground/socket` is registered only when enabled.
 The existing lab's separate environment flag and route remain independent.
-When enabled, the playground uses the same 5-second idle and 1024-byte
-frame/message limits as the opt-in laboratory. The native handler checks Origin
-at message time, only accepts one 1–256 byte ASCII text message, echoes it
-verbatim, and closes normally. It rejects a mismatched origin and binary frames.
+When enabled, the playground uses a 15-second idle limit (5 seconds if the
+fixed laboratory is also enabled) and 1024-byte frame/message limits. The
+native handler checks Origin at message time, echoes up to eight 1–256 byte
+ASCII text messages on the same connection, then closes normally. It rejects
+a mismatched origin, invalid message size/content and binary frames.
+
+The editable server URL defaults to the native same-origin echo endpoint.
+Connect, Send message and Disconnect are independent actions. A custom
+ws:// or wss:// address is connected directly from the browser on explicit
+user action, not through a backend relay; HTTPS pages require wss://. URLs
+with credentials or fragments are rejected. Custom endpoints must permit the
+browser Origin and may log messages. Only use trusted endpoints and synthetic
+data. The browser closes the session after 60 seconds, on navigation, or
+when the user disconnects. The transcript is bounded and never renders HTML.
 
 **Before enabling publicly**, configure the trusted TLS reverse proxy to permit
 an Upgrade on exactly /playground/socket only for the configured Origin, reject

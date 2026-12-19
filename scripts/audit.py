@@ -93,6 +93,8 @@ def main():
     header = (ROOT/"templates/head.html").read_text()
     check('class="nav-build"' not in header, "obsolete Build menu")
     check('href="/learn">Learn MUMPS' in header and 'href="/developers">For Developers' in header, "direct audience navigation")
+    nav = re.search(r'<nav class="primary-nav"[^>]*>(.*?)</nav>', header, re.S)
+    check(nav is not None and re.findall(r'href="([^"]+)"', nav[1]) == ["/learn","/developers","/reference","/utilities","/playground","/engineering"], "six ordered direct primary links")
     home = (ROOT/"templates/home.html").read_text()
     check('id="learn-mumps"' in home and 'id="miows-web-server"' in home, "separate homepage language and server pathways")
     check('href="/miows">Explore MIOWS' in home, "prominent MIOWS product link")
