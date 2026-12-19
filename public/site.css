@@ -181,10 +181,16 @@ html.mio-loading .mast::after{content:"";position:absolute;pointer-events:none;b
  .mast nav.primary-nav a{padding-inline:clamp(7px,.75vw,11px)}
 }
 /* Six direct links must fit tablet widths without hiding a destination. */
-@media(min-width:721px) and (max-width:1120px){
+@media(min-width:721px) and (max-width:1199px){
  .mast nav.primary-nav{gap:8px}
  .mast nav.primary-nav a{font-size:14px;padding-inline:4px}
  .mast nav.primary-nav :is(.nav-learn,.nav-developers){font-size:15px}
+}
+@media(min-width:1024px) and (max-width:1199px){
+ .mast{gap:8px}
+ .mast .brand{font-size:22px}
+ .mast .brand small{font-size:10px}
+ .mast #theme{font-size:13px;padding-inline:7px}
 }
 
 .miows-card{border-color:var(--accent);border-top:4px solid var(--accent)}
