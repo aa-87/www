@@ -120,10 +120,12 @@ JSON(OP,INPUT,OUT,ERR)
  NEW DATA,REF,CHUNKS,E,I,V
  IF '$$DECODE(INPUT,"json",.DATA,.ERR) QUIT 0
  SET OUT=""
- IF OP="json-decode" DO  QUIT 1
+ IF OP="json-decode" DO  QUIT (ERR="")
  . SET REF="DATA"
- . FOR  SET REF=$QUERY(@REF) QUIT:REF=""  SET V=$GET(@REF),OUT=OUT_REF_" = """_$$ESC^MIOJSON2(V)_""""_$CHAR(10)
- . IF OUT="" SET OUT="(No scalar nodes in native M array.)"
+ . FOR  SET REF=$QUERY(@REF) QUIT:REF=""  DO  QUIT:ERR'=""
+ . . SET V=$GET(@REF),OUT=OUT_REF_" = """_$$ESC^MIOJSON2(V)_""""_$CHAR(10)
+ . . IF $ZLENGTH(OUT)>24576 SET OUT="",ERR="Decoded tree exceeds the sandbox output limit."
+ . IF OUT="",ERR="" SET OUT="(No scalar nodes in native M array.)"
  DO ENCODE^MIOJSON2($NAME(DATA),$NAME(CHUNKS),$NAME(E))
  IF $GET(E(0)) SET ERR="Native JSON encoder rejected this tree." QUIT 0
  SET I=0 FOR  SET I=$ORDER(CHUNKS(I)) QUIT:'I  SET OUT=OUT_CHUNKS(I)

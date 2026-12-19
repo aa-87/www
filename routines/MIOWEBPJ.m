@@ -39,6 +39,10 @@ OBJECT(T,S,D,E)
  NEW K,SEEN,OK,C,P,RAW
  SET S("p")=S("p")+1,OK=1
  DO WS(.T,.S)
+ ; The pinned decoder uses a single property-mode flag, not a stack.
+ ; A nested empty object leaves it in property mode, so later array values
+ ; can be misread as indirect-reference names. Reject before native decode.
+ IF $EXTRACT(T,S("p"))="}",D>1 SET E="Nested empty objects are not supported by the pinned codec sandbox." QUIT 0
  IF $EXTRACT(T,S("p"))="}" SET S("p")=S("p")+1 QUIT 1
  FOR  DO  QUIT:'OK!(C="}")
  . SET C=""

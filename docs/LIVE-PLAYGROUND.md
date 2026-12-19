@@ -52,7 +52,9 @@ native decoder constructs indirect references from property names, so keys must
 be simple identifiers starting with a letter or underscore, up to 32 characters
 (letters, numbers, underscore and hyphen thereafter). Duplicate keys, escaped
 keys, non-object roots, unsafe escapes, malformed syntax, overly large exponent,
-overly deep/wide input are rejected before native decoding. Use ASCII, including
+overly deep/wide input are rejected before native decoding. Nested empty objects are also rejected: the pinned
+decoder property-mode state is not scoped to each container, and an empty
+object can misclassify a later value as an indirect-reference name. Use ASCII, including
 ordinary JSON whitespace and supported escapes; ASCII printable Unicode escapes
 are accepted. Maximum 4096 bytes, 8 levels, 96 values/containers, 8 array items,
 512 source characters per string, 24 per number and exponent magnitude <=12.

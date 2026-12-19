@@ -43,7 +43,7 @@ for tpl,ctx in [
 fixture='{"name":"Ada","items":["a","b"],"active":true}'
 assert 'DATA("name") = "Ada"' in run("json-decode",fixture)
 assert json.loads(run("json-encode",fixture))==json.loads(fixture)
-for bad in ['{"a":tru}', '{"a":1,"a":2}', '{"a":1,}', '{"a":1 "b":2}', r'{"a\u0022":1}', '{"a":[1,2,3,4,5,6,7,8,9]}','{"a":1e99}']:
+for bad in ['{"a":tru}', '{"a":1,"a":2}', '{"a":1,}', '{"a":1 "b":2}', r'{"a\u0022":1}', '{"a":[1,2,3,4,5,6,7,8,9]}','{"a":1e99}','{"a":[{},"unsafe name",1]}']:
     run("json-decode",bad,status=400)
 request("/playground/run/json-decode",b"input=x&input=y",400)
 request("/playground/run/json-decode",b"input=%GG",400)
