@@ -36,7 +36,7 @@ async function run(op){
   if(res.ok&&op==='jwt-sign'){$('play-jwt-token').value=msg;result(cat,'Token generated on the server. Select Verify token to check its signature and time claims.');}
   else result(cat,msg.slice(0,24576)||'(empty output)');
   state(cat,res.ok?'Completed · HTTP '+res.status:'Rejected · HTTP '+res.status);
- }catch(e){if(!disposed){state(cat,'Request failed');result(cat,'No native response received. Check connectivity and retry.');}}
+ }catch(e){if(!disposed&&requests.get(cat)===abort){state(cat,'Request failed');result(cat,'No native response received. Check connectivity and retry.');}}
  finally{clearTimeout(timer);if(requests.get(cat)===abort){requests.delete(cat);if(!disposed)busy(cat,false);}}
 }
 async function copy(value,cat){try{await navigator.clipboard.writeText(value);if(!disposed)state(cat,'Copied');}catch(e){if(!disposed)state(cat,'Clipboard unavailable; select and copy the text.');}}
@@ -76,7 +76,9 @@ $('play-jwt-tamper').addEventListener('click',function(){
 $('play-ws-send').addEventListener('click',wsSend);
 $('play-ws-close').addEventListener('click',function(){stopWS();wsLog('> DISCONNECT');wsState('Disconnected');});
 $('play-ws-clear').addEventListener('click',function(){$('play-ws-output').textContent='No connection yet.';});
-function dispose(){disposed=true;requests.forEach(function(a){a.abort();});requests.clear();stopWS();}
+function cancelRequests(){requests.forEach(function(a,cat){a.abort();busy(cat,false);state(cat,'Request cancelled');});requests.clear();var wasOpen=wsBusy;stopWS();if(wasOpen&&!disposed)wsState('Disconnected');}
+function onHide(e){if(e.persisted)cancelRequests();else dispose();}
+function dispose(){disposed=true;cancelRequests();document.removeEventListener('mio:before-swap',dispose);window.removeEventListener('pagehide',onHide);}
 document.addEventListener('mio:before-swap',dispose,{once:true});
-window.addEventListener('pagehide',dispose,{once:true});
+window.addEventListener('pagehide',onHide);
 }));

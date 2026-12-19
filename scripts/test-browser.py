@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Optional Playwright check: static SSR fixture or isolated live portal."""
-import argparse, html, http.server, json, os, pathlib, re, threading, urllib.parse
+import argparse, base64, hashlib, html, http.server, json, os, pathlib, re, threading, urllib.parse
 from playwright.sync_api import sync_playwright, expect
 from audit import expand, PAGES, ORIGIN, ROOT
 
@@ -11,6 +11,32 @@ class Fixture(http.server.SimpleHTTPRequestHandler):
     def __init__(self,*a,**kw): super().__init__(*a,directory=str(ROOT),**kw)
     def do_GET(self):
         path=urllib.parse.urlsplit(self.path).path
+        if path == '/playground/socket':
+            # Test-only real RFC6455 echo fixture. Native WebSockets are separately
+            # tested in the isolated YottaDB portal job.
+            self.protocol_version="HTTP/1.1"
+            if self.headers.get("Upgrade","").lower()!="websocket":
+                self.send_error(400);return
+            key=self.headers["Sec-WebSocket-Key"]
+            accept=base64.b64encode(hashlib.sha1((key+"258EAFA5-E914-47DA-95CA-C5AB0DC85B11").encode()).digest()).decode()
+            self.send_response_only(101)
+            self.send_header("Upgrade","websocket")
+            self.send_header("Connection","Upgrade")
+            self.send_header("Sec-WebSocket-Accept",accept)
+            self.end_headers()
+            self.connection.settimeout(8)
+            h=self.rfile.read(2)
+            if len(h)!=2 or h[0]!=0x81 or not h[1]&0x80 or h[1]&127>=126:
+                self.close_connection=True;return
+            mask=self.rfile.read(4)
+            payload=bytes(v^mask[i%4] for i,v in enumerate(self.rfile.read(h[1]&127)))
+            self.wfile.write(bytes([0x81,len(payload)])+payload+b"\x88\x02\x03\xe8")
+            self.wfile.flush()
+            # Give Chromium time to acknowledge the close frame.
+            try: self.rfile.read(2)
+            except OSError: pass
+            self.close_connection=True
+            return
         if path in PAGES:
             body=expand(PAGES[path])
             title=re.search(r'<h1[^>]*>(.*?)</h1>',body,re.S)[1]
@@ -96,12 +122,6 @@ try:
         expect(page.locator('#play-ws-status')).to_have_text('Disabled by operator')
         page.unroute('**/playground/socket-status')
         page.route('**/playground/socket-status',lambda route:route.fulfill(status=200,content_type='text/plain',body='enabled'))
-        def echo_socket(ws):
-            def echo(message):
-                ws.send(message)
-                ws.close(code=1000,reason='')
-            ws.on_message(echo)
-        page.route_web_socket('**/playground/socket',echo_socket)
         page.locator('#play-ws-message').fill('Hello browser fixture')
         page.locator('#play-ws-send').click()
         expect(page.locator('#play-ws-output')).to_contain_text('< Hello browser fixture')
