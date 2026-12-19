@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 root=$PWD
-pin=e2f3fb5900972ecb3b4fa38ae25ecac4933c0bdf
+pin=b85c795b3c61250472f4042145c5e4e48cae385f
 mkdir -p test-results
 python3 scripts/audit.py | tee test-results/audit.log
 python3 scripts/build-utilities.py --check

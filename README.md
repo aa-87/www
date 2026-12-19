@@ -11,7 +11,7 @@ git clone https://github.com/aa-87/www.git
 cd www
 mkdir -p vendor tmp
 git clone https://github.com/aa-87/MIOWS.git vendor/MIOWS
-git -C vendor/MIOWS checkout e2f3fb5900972ecb3b4fa38ae25ecac4933c0bdf
+git -C vendor/MIOWS checkout b85c795b3c61250472f4042145c5e4e48cae385f
 source /opt/yottadb/current/ydb_env_set
 export ydb_routines="$PWD/routines $PWD/vendor/MIOWS/routines $ydb_routines"
 yottadb -run serve^MIOWEB
