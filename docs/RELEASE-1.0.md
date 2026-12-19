@@ -4,7 +4,7 @@ Status: release implementation; deployment and final acceptance remain operator 
 
 ## Before deploying
 
-- [ ] Inspect current website commit and pinned MIOWS revision (89eddb3a664b3e3e8f6f957beb4a71d4b0511555).
+- [ ] Inspect current website commit and pinned MIOWS runtime revision (e2f3fb5900972ecb3b4fa38ae25ecac4933c0bdf). The curated documentation and recorded evidence remain pinned to 89eddb3a664b3e3e8f6f957beb4a71d4b0511555.
 - [ ] Run the Portal release verification workflow and inspect logs.
 - [ ] Run source and live audits and all native/HTTP checks on a private staging instance.
 - [ ] Verify standalone utilities guide transcripts against native MIOWEBUT, setup steps, page copy controls and prominent navigation.

@@ -2,6 +2,8 @@
 
 ## Pre-release 1.0 refinements
 
+- Pin the binary-safe native static file fix in MIOWS and verify the actual starter ZIP with byte-exact downloads, HEAD, range and ETag checks in UTF-8 CI.
+
 - Add Playground to the compact top navigation and turn its WebSocket console into an editable endpoint, connect/send/disconnect workbench with bounded multi-message native echo.
 
 - Add a live native playground with an adapted MIOPLGD editor, JSON codec console, opt-in WebSocket echo and educational HS256 signing and verification. Preserve the five-link header and original fixed laboratory.

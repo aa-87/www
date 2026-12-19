@@ -126,9 +126,27 @@ for pair in 'examples/unknown:404' 'examples/live/secure:404' 'examples/live/blo
   status=$(curl -sS --max-time 10 -o "$tmp/body" -w '%{http_code}' "$base/${pair%:*}")
   test "$status" = "${pair##*:}"
 done
-curl -fsS --max-time 10 "$base/public/downloads/miows-starter.zip" > "$tmp/starter.zip"
+# A real ZIP contains non-UTF-8 bytes; test the original archive and metadata,
+# not a text fixture, and retain the same 10-second network deadline.
+starter="$base/public/downloads/miows-starter.zip"
+curl -fsS --max-time 10 -D "$tmp/zip.headers" "$starter" > "$tmp/starter.zip"
 cmp "$tmp/starter.zip" public/downloads/miows-starter.zip
 if command -v unzip >/dev/null 2>&1; then unzip -tq "$tmp/starter.zip"; fi
+size=$(wc -c < public/downloads/miows-starter.zip | tr -d '[:space:]')
+tr -d '\r' < "$tmp/zip.headers" > "$tmp/zip.headers.txt"
+grep -Eix 'Content-Type: application/zip' "$tmp/zip.headers.txt"
+grep -Eix "Content-Length: $size" "$tmp/zip.headers.txt"
+etag=$(sed -n 's/^[Ee][Tt][Aa][Gg]: //p' "$tmp/zip.headers.txt")
+test -n "$etag"
+curl -fsSI --max-time 10 "$starter" | tr -d '\r' > "$tmp/zip.head"
+grep -Eix "Content-Length: $size" "$tmp/zip.head"
+status=$(curl -fsS --max-time 10 -H 'Range: bytes=0-31' -D "$tmp/zip.range.headers" -o "$tmp/zip.range" -w '%{http_code}' "$starter")
+test "$status" = 206
+tr -d '\r' < "$tmp/zip.range.headers" | grep -Eix "Content-Range: bytes 0-31/$size"
+head -c 32 public/downloads/miows-starter.zip | cmp - "$tmp/zip.range"
+status=$(curl -fsS --max-time 10 -H "If-None-Match: $etag" -o "$tmp/zip.304" -w '%{http_code}' "$starter")
+test "$status" = 304
+test ! -s "$tmp/zip.304"
 grep -Fq 'id="developer-academy"' "$tmp/home"
 curl -fsS --max-time 10 "$base/academy" > "$tmp/academy"
 test "$(grep -o 'data-lesson-link=' "$tmp/academy" | wc -l)" -eq 50
