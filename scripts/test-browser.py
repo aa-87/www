@@ -94,6 +94,18 @@ try:
         expect(page.locator('#play-jwt-output')).to_have_text('Signature mismatch.')
         page.locator('#play-ws-send').click()
         expect(page.locator('#play-ws-status')).to_have_text('Disabled by operator')
+        page.unroute('**/playground/socket-status')
+        page.route('**/playground/socket-status',lambda route:route.fulfill(status=200,content_type='text/plain',body='enabled'))
+        def echo_socket(ws):
+            def echo(message):
+                ws.send(message)
+                ws.close(code=1000,reason='')
+            ws.on_message(echo)
+        page.route_web_socket('**/playground/socket',echo_socket)
+        page.locator('#play-ws-message').fill('Hello browser fixture')
+        page.locator('#play-ws-send').click()
+        expect(page.locator('#play-ws-output')).to_contain_text('< Hello browser fixture')
+        expect(page.locator('#play-ws-status')).to_have_text('Closed normally')
         for width in (320,390,768,1280):
             page.set_viewport_size({'width':width,'height':850})
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),f'playground overflow at {width}'

@@ -11,7 +11,7 @@ CHECK(TEXT,MODE,ERR)
  IF $EXTRACT(TEXT,S("p"))'="{" SET ERR="Use a JSON object at the root." QUIT 0
  IF '$$VALUE(.TEXT,.S,1,.ERR) QUIT 0
  DO WS(.TEXT,.S)
- IF S("p")'=$LENGTH(TEXT)+1 SET ERR="Unexpected trailing JSON content." QUIT 0
+ IF S("p")'=($LENGTH(TEXT)+1) SET ERR="Unexpected trailing JSON content." QUIT 0
  QUIT 1
 ASCII(TEXT)
  NEW I,B,OK
