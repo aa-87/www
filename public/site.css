@@ -88,7 +88,7 @@ a:hover{text-decoration:underline}
 
 /* Shared SSR application shell and beginner learning path. */
 [hidden]{display:none!important}
-/* All five destinations share one compact, direct-link navigation row.
+/* All six destinations share one compact, direct-link navigation row.
    On narrow screens, only this row scrolls horizontally; the page never does. */
 .mast{position:relative;display:block;padding:0;border-bottom:1px solid var(--line)}
 .mast-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 0 5px}
@@ -180,6 +180,13 @@ html.mio-loading .mast::after{content:"";position:absolute;pointer-events:none;b
  .mast #theme{order:2;flex:none}
  .mast nav.primary-nav a{padding-inline:clamp(7px,.75vw,11px)}
 }
+/* Six direct links must fit tablet widths without hiding a destination. */
+@media(min-width:721px) and (max-width:1120px){
+ .mast nav.primary-nav{gap:8px}
+ .mast nav.primary-nav a{font-size:14px;padding-inline:4px}
+ .mast nav.primary-nav :is(.nav-learn,.nav-developers){font-size:15px}
+}
+
 .miows-card{border-color:var(--accent);border-top:4px solid var(--accent)}
 .path-banner{display:flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid var(--line);background:var(--panel);padding:20px 24px;margin-top:24px}
 .path-banner.miows-card{border-top:4px solid var(--accent)}
