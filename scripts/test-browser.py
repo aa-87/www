@@ -50,6 +50,57 @@ try:
         page.locator('.hero a[href="/start"]').click();assert_shell('/start')
         page.go_back();assert_shell('/miows')
         page.go_back();assert_shell('/')
+        # Test UI behavior with deterministic fixture responses. Actual native endpoints
+        # are separately exercised by test-playground.py against YottaDB.
+        seen=[]
+        def play_response(route):
+            op=route.request.url.rsplit('/',1)[-1]
+            data=urllib.parse.parse_qs(route.request.post_data or '',keep_blank_values=True)
+            seen.append((op,data))
+            if op=='template':
+                route.fulfill(status=200,content_type='text/plain',body='<script>window.playInjection=1</script>')
+            elif op=='json-decode':
+                route.fulfill(status=200,content_type='text/plain',body='DATA("name") = "Ada"')
+            elif op=='json-encode':
+                route.fulfill(status=200,content_type='text/plain',body='{"name":"Ada"}')
+            elif op=='jwt-sign':
+                route.fulfill(status=200,content_type='text/plain',body='header.payload.signature')
+            else:
+                route.fulfill(status=400,content_type='text/plain',body='Signature mismatch.')
+        page.route('**/playground/run/*',play_response)
+        page.route('**/playground/socket-status',lambda route:route.fulfill(status=200,content_type='text/plain',body='disabled'))
+        page.locator('#live-playground a.primary').click();assert_shell('/playground')
+        expect(page.locator('main h1')).to_have_text('Write it. Run it.')
+        expect(page.locator('.nav-developers')).to_have_attribute('aria-current','location')
+        page.wait_for_function("document.querySelector('main').dataset.playReady==='1'")
+        page.locator('#play-preset').select_option('invoice')
+        assert 'invoice.number' in page.locator('#play-template').input_value()
+        page.locator('#play-template').fill('{{value}}')
+        page.locator('#play-context').fill('{"value":"test"}')
+        page.locator('[data-play-run="template"]').click()
+        expect(page.locator('#play-template-output')).to_have_text('<script>window.playInjection=1</script>')
+        assert page.evaluate('window.playInjection===undefined')
+        assert seen[-1]==('template',{'input':['{{value}}'],'context':['{"value":"test"}']})
+        page.locator('#play-json-input').fill('{"name":"Ada"}')
+        page.locator('[data-play-run="json-decode"]').click()
+        expect(page.locator('#play-json-output')).to_have_text('DATA("name") = "Ada"')
+        page.locator('[data-play-run="json-encode"]').click()
+        expect(page.locator('#play-json-output')).to_have_text('{"name":"Ada"}')
+        page.locator('[data-play-run="jwt-sign"]').click()
+        expect(page.locator('#play-jwt-token')).to_have_value('header.payload.signature')
+        page.locator('#play-jwt-tamper').click()
+        assert page.locator('#play-jwt-token').input_value()!='header.payload.signature'
+        page.locator('[data-play-run="jwt-verify"]').click()
+        expect(page.locator('#play-jwt-output')).to_have_text('Signature mismatch.')
+        page.locator('#play-ws-send').click()
+        expect(page.locator('#play-ws-status')).to_have_text('Disabled by operator')
+        for width in (320,390,768,1280):
+            page.set_viewport_size({'width':width,'height':850})
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),f'playground overflow at {width}'
+        page.set_viewport_size({'width':1280,'height':900})
+        page.go_back();assert_shell('/')
+        page.go_forward();assert_shell('/playground')
+        page.wait_for_function("document.querySelector('main').dataset.playReady==='1'")
         page.locator('.nav-learn').click();assert_shell('/learn')
         expect(page.locator('[data-learn-count]')).to_have_text('0 of 50 lessons completed')
         expect(page.locator('[data-learn-link]')).to_have_count(50)

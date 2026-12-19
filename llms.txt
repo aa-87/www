@@ -13,6 +13,7 @@ Audience: first-time programmers and experienced M developers.
 - [Learn MUMPS](https://mumps.io/learn): 50 language lessons for newcomers, programmers learning M and developers refreshing fundamentals; no MIOWS required.
 - [For Developers](https://mumps.io/developers): intermediate and advanced language topics, standalone native utilities, and MIOWS development.
 - [Developer Academy](https://mumps.io/academy): 50 MIOWS lessons across eight modules.
+- [Live playground](https://mumps.io/playground): bounded MIOTPL, JSON, WebSocket and demonstration JWT operations.
 - [Laboratory](https://mumps.io/lab): bounded native demonstrations.
 - [Applications](https://mumps.io/examples): examples and downloadable starter.
 - [Engineering](https://mumps.io/engineering): dated CI evidence, compatibility and deployment guidance.

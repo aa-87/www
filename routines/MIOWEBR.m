@@ -200,6 +200,7 @@ CAT(A)
  SET A(189,"template")="learn-50",A(189,"path")="/learn/lesson/50"
  SET A(190,"template")="developers",A(190,"path")="/developers"
  SET A(191,"template")="miows",A(191,"path")="/miows"
+ SET A(192,"template")="playground",A(192,"path")="/playground"
  QUIT
 META(NAME,DATA)
  NEW A,I,P
@@ -249,6 +250,8 @@ ROBOTXT(OUT)
  SET OUT=OUT_"Disallow: /lab/run"_$CHAR(10)
  SET OUT=OUT_"Disallow: /lab/sample/"_$CHAR(10)
  SET OUT=OUT_"Disallow: /lab/socket"_$CHAR(10)
+ SET OUT=OUT_"Disallow: /playground/run/"_$CHAR(10)
+ SET OUT=OUT_"Disallow: /playground/socket"_$CHAR(10)
  SET OUT=OUT_"Disallow: /examples/live/hello"_$CHAR(10)
  SET OUT=OUT_"Disallow: /examples/live/rest"_$CHAR(10)
  SET OUT=OUT_"Sitemap: https://mumps.io/sitemap.xml"_$CHAR(10)
@@ -270,6 +273,7 @@ CONTEXT(OUT,FULL)
  SET OUT=OUT_"- [Learn MUMPS](https://mumps.io/learn): 50 language lessons for newcomers, programmers learning M and developers refreshing fundamentals; no MIOWS required."_$CHAR(10)
  SET OUT=OUT_"- [For Developers](https://mumps.io/developers): intermediate and advanced language topics, standalone native utilities, and MIOWS development."_$CHAR(10)
  SET OUT=OUT_"- [Developer Academy](https://mumps.io/academy): 50 MIOWS lessons across eight modules."_$CHAR(10)
+ SET OUT=OUT_"- [Live playground](https://mumps.io/playground): bounded MIOTPL, JSON, WebSocket and demonstration JWT operations."_$CHAR(10)
  SET OUT=OUT_"- [Laboratory](https://mumps.io/lab): bounded native demonstrations."_$CHAR(10)
  SET OUT=OUT_"- [Applications](https://mumps.io/examples): examples and downloadable starter."_$CHAR(10)
  SET OUT=OUT_"- [Engineering](https://mumps.io/engineering): dated CI evidence, compatibility and deployment guidance."_$CHAR(10)

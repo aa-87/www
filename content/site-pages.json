@@ -765,6 +765,10 @@
     {
       "template": "miows",
       "path": "/miows"
+    },
+    {
+      "template": "playground",
+      "path": "/playground"
     }
   ]
 }

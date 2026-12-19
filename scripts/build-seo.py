@@ -12,6 +12,7 @@ def clean(t):
     return " ".join(unicodedata.normalize("NFKD",t).encode("ascii","ignore").decode().split())
 override={
 "home":"Learn the MUMPS programming language independently, or build HTTP, WebSocket and server-rendered applications with the open-source MIOWS web server.",
+"playground":"Try MIOTPL templates, native JSON encoding and decoding, a live WebSocket echo, and HS256 demonstration JWT signing and verification on MIOWS.",
 "miows":"Discover MIOWS, the MIT-licensed native MUMPS web server for YottaDB. Build HTTP APIs, server-rendered websites and real-time WebSocket applications.",
 "learn":"Learn the MUMPS (M) programming language with 50 lessons, guided terminal traces, memory snapshots and projects. No web server required.",
 "developers":"Explore intermediate and advanced MUMPS language topics, standalone native libraries and a separate MIOWS web development pathway.",

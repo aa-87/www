@@ -76,7 +76,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true", help="check private loopback server on port 9080")
     args = parser.parse_args()
-    check(len(PAGES)==len(manifest["pages"])==191, "page count or duplicate route")
+    check(len(PAGES)==len(manifest["pages"])==192, "page count or duplicate route")
     catalog = (ROOT/"routines/MIOWEBR.m").read_text()
     actual = re.findall(r'SET A\(\d+,"template"\)="([^"]+)",A\(\d+,"path"\)="([^"]+)"', catalog)
     check(dict((p,t) for t,p in actual)==PAGES and len(actual)==len(PAGES), "M catalog drift")
@@ -104,6 +104,10 @@ def main():
     check('id="intermediate-title"' in developers and 'id="advanced-title"' in developers, "developer pathways")
     for route in ("/miows","/start","/guide","/academy","/lab","/examples","/reference"):
         check(f'href="{route}"' in developers, "developer destination "+route)
+    playground = expand("playground")
+    for panel in ("miotpl","ws","json","jwt"):
+        check(f'id="play-{panel}"' in playground, "live playground panel "+panel)
+    check('href="/playground">Open live playground' in home, "homepage playground link")
     learn_source = expand("learn")
     check(len(re.findall(r'data-learn-link="\d{2}"',learn_source))==50, "beginner course index")
     for i in range(1,51):

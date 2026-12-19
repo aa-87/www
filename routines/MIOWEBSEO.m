@@ -192,4 +192,5 @@ DESC(NAME,FALLBACK)
  IF NAME="learn-50" QUIT "MUMPS beginner lesson 50: Build a persistent journal. Combine CRUD, validation and a persistent data model."
  IF NAME="developers" QUIT "Explore intermediate and advanced MUMPS language topics, standalone native libraries and a separate MIOWS web development pathway."
  IF NAME="miows" QUIT "Discover MIOWS, the MIT-licensed native MUMPS web server for YottaDB. Build HTTP APIs, server-rendered websites and real-time WebSocket applications."
+ IF NAME="playground" QUIT "Try MIOTPL templates, native JSON encoding and decoding, a live WebSocket echo, and HS256 demonstration JWT signing and verification on MIOWS."
  QUIT FALLBACK

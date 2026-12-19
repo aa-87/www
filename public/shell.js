@@ -3,8 +3,8 @@
 'use strict';
 if(!window.fetch||!window.DOMParser||!window.history.pushState||!window.AbortController)return;
 var main=document.getElementById('main');if(!main)return;
-var paths=/^\/(?:$|(?:learn|developers|miows|start|guide|examples|about|academy|reference|engineering|utilities|docs|lab|privacy|search)(?:\/[^/]+)*)$/;
-var allowed=new Set(['/public/academy.js','/public/engineering.js','/public/lab.js','/public/learn.js']);
+var paths=/^\/(?:$|(?:learn|developers|miows|playground|start|guide|examples|about|academy|reference|engineering|utilities|docs|lab|privacy|search)(?:\/[^/]+)*)$/;
+var allowed=new Set(['/public/academy.js','/public/engineering.js','/public/lab.js','/public/learn.js','/public/playground.js']);
 var registry=new Map(),pendingScripts=new Map(),initialized=new WeakMap();
 function currentScripts(root){return Array.from(root.querySelectorAll('script[src], [data-mio-script]')).map(function(s){return s.getAttribute('data-mio-script')||s.getAttribute('src');});}
 function activate(src){
@@ -20,7 +20,7 @@ function load(src){
  pendingScripts.set(src,p);return p;
 }
 var activeURL=new URL(location.href),controller=null,pendingURL=null,serial=0,scrollTimer=0;
-function canUse(url){return url.origin===location.origin&&/^https?:$/.test(url.protocol)&&paths.test(url.pathname)&&!url.pathname.startsWith('/lab/')&&!/^\/examples\/live\/(?:hello|rest)(?:\/|$)/.test(url.pathname);}
+function canUse(url){return url.origin===location.origin&&/^https?:$/.test(url.protocol)&&paths.test(url.pathname)&&!url.pathname.startsWith('/lab/')&&!url.pathname.startsWith('/playground/')&&!/^\/examples\/live\/(?:hello|rest)(?:\/|$)/.test(url.pathname);}
 function samePage(a,b){return a.pathname===b.pathname&&a.search===b.search;}
 function saveScroll(){
  if(!samePage(new URL(location.href),activeURL))return;

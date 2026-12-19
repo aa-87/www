@@ -97,7 +97,7 @@ The native test exercises 37 fixed examples and verifies their results, plus lay
 
 ## Version 1.0 release
 
-The native release catalog enumerates 191 canonical HTML pages. /sitemap.xml, /robots.txt, /llms.txt, /llms-full.txt and /privacy are served by M routines. Search results and synthetic live HTML views are noindex. The canonical origin is fixed to https://mumps.io rather than derived from request headers. The full LLM file is a portal index, not a complete source bundle.
+The native release catalog enumerates 192 canonical HTML pages. /sitemap.xml, /robots.txt, /llms.txt, /llms-full.txt and /privacy are served by M routines. Search results and synthetic live HTML views are noindex. The canonical origin is fixed to https://mumps.io rather than derived from request headers. The full LLM file is a portal index, not a complete source bundle.
 
 Run `python3 scripts/audit.py` for source checks and `python3 scripts/audit.py --live` against the private loopback instance. The isolated CI runner compiles, checks native assertions and completion markers, exercises HTTP routes and validates rendered metadata. Python and Node are development tools only. Inspect actual workflow results before accepting the release; implementation alone is not a successful run.
 
@@ -110,3 +110,17 @@ Start at /learn; 50 language foundations lessons welcome newcomers, developers l
 Progress uses the separate localStorage key `mio-learn-progress-v1`. Every lesson and answer is readable without JavaScript. The browser enhances internal HTML links with same-origin SSR fetches, keeps the header and theme in place, updates title, canonical and social metadata, supports browser history and falls back to ordinary navigation. API calls, downloads, external links and form submissions are not intercepted. No new production dependencies or community sign-up.
 
 Maintain the curriculum in `content/learn-curriculum.json` and regenerate with `python3 scripts/build-learn.py`. The generated native M route uses only a fixed lesson ID allowlist. Update `content/site-pages.json` and the native release catalog if adding pages. Generate the trusted per-page descriptions with `python3 scripts/build-seo.py`. Run both scripts with `--check`, `python3 scripts/audit.py` and the native CI suite. For optional browser testing with Python Playwright and Chromium installed, run `python3 scripts/test-browser.py` against its static SSR fixture, or `python3 scripts/test-browser.py --live` against the isolated running portal.
+
+## Live playground
+
+Visit /playground for an editable MIOTPL template and JSON context, JSON-to-M
+array decoding and native encoding, a one-message WebSocket echo console,
+and public-key demonstration HS256 JWT signing and time-claim verification.
+The page adopts the existing SSR shell without adding a sixth top-level
+navigation item. It adapts the MIOOS MIOPLGD workflow and examples but omits
+its shared mutable library and unsafe-by-default public features.
+See [the live playground guide](docs/LIVE-PLAYGROUND.md) for limits, API,
+source attribution, and deployment requirements. WebSocket access is opt-in
+after the reverse proxy is configured to enforce a trusted Origin, connection
+limits and TLS; HTTP operations need appropriate rate limits. Do not enter
+production secrets, JWTs or other sensitive data.

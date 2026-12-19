@@ -30,7 +30,7 @@ cp "$work"/upstream/routines/*.m "$work/site/routines/"
 cp -R "$root"/templates "$root"/public "$root"/content "$root"/scripts "$root"/llms.txt "$root"/llms-full.txt "$work/site/"
 cd "$work/site"
 set +u
-unset ydb_gbldir gtmgbldir ydb_routines gtmroutines ydb_tmp gtm_tmp MIO_API_KEY MIO_LAB_WS_ORIGIN MWS_CONF
+unset ydb_gbldir gtmgbldir ydb_routines gtmroutines ydb_tmp gtm_tmp MIO_API_KEY MIO_LAB_WS_ORIGIN MIO_PLAYGROUND_WS_ORIGIN MWS_CONF
 export ydb_dir="$work/ydb"
 source "${YDB_ENV_SET:-/opt/yottadb/current/ydb_env_set}"
 set -u
@@ -54,6 +54,7 @@ yottadb -run MIOWEBT >"$root/test-results/native.log" 2>&1 || { cat "$root/test-
 cat "$root/test-results/native.log"
 if grep -Ei 'FAIL:|%(YDB|GTM)-[EF]-|MUMPS error' "$root/test-results/native.log"; then exit 1; fi
 grep -Fxq 'MIOWEBT complete' "$root/test-results/native.log"
+export MIO_PLAYGROUND_WS_ORIGIN=http://127.0.0.1:9080
 yottadb -run serve^MIOWEB >"$root/test-results/server.log" 2>&1 &
 pid=$!
 for attempt in $(seq 1 30); do
@@ -62,6 +63,7 @@ for attempt in $(seq 1 30); do
   sleep 1
 done
 curl -fsS --max-time 5 http://127.0.0.1:9080/ >/dev/null
+python3 scripts/test-playground.py | tee "$root/test-results/playground-http.log"
 # Rate limits are part of the server; pace full-site checks with a conservative pause.
 bash scripts/smoke-utilities.sh 2>&1 | tee "$root/test-results/utilities-http.log"
 python3 scripts/audit.py --live | tee "$root/test-results/live-audit.log"
